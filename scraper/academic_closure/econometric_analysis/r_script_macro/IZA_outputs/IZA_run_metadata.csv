@@ -1,0 +1,15 @@
+setting,value
+workbook,IZA_members.xlsx
+sheet,Members
+country_key,work_iso3
+members,2336
+unresolved_members,1
+wb_api,https://api.worldbank.org/v2
+wb_start_year,2000
+wb_end_year,2025
+refresh_wb,FALSE
+adjustment,BH
+sample_n,300
+sample_seed,20261024
+run_utc,2026-10-24 14:36:27 UTC
+economies_retrieved_utc,2026-10-24 14:23:48 UTC

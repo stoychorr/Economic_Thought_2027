@@ -1,0 +1,26 @@
+{
+  "genealogy_list_size": 26416,
+  "affiliate_match": {
+    "evidence URL": 88,
+    "not in genealogy": 188,
+    "name match": 33,
+    "ambiguous": 1
+  },
+  "affiliates_with_dept": 278,
+  "departments": 127,
+  "dept_source": {
+    "genealogy": 115,
+    "ranking map": 99,
+    "institution map": 64,
+    "nan": 32
+  },
+  "comparison_alumni": 579,
+  "alumni_with_advisor_section": 579,
+  "alumni_with_any_advisor": 507,
+  "validation_genealogy_sourced_affiliates": 62,
+  "validation_advisor_surname_agrees": 61,
+  "matched_advisors_in_genealogy": 111,
+  "advisor_student_links": 632,
+  "openalex_matched": 282,
+  "network_requests": 2325
+}

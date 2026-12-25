@@ -1,0 +1,633 @@
+advisor_iza_id,advisor_name,advisor_gen_id,student_gen_id,student_name,student_year,student_dept,student_is_listed_affiliate,student_nep
+2429,"Nugent, Jeffrey B.",pnu99,pho432,Lance Howe,2002.0,deuscus,False,"{""exp"": 7, ""cbe"": 6, ""soc"": 5}"
+2429,"Nugent, Jeffrey B.",pnu99,pol224,Glauco A. S. Oliveira,2009.0,deuscus,False,{}
+2429,"Nugent, Jeffrey B.",pnu99,pbh204,Tushar Bharati,2018.0,deuscus,True,"{""edu"": 5, ""exp"": 5, ""hea"": 5, ""lab"": 5}"
+246,"Winter-Ebmer, Rudolf",pwi7,pha188,Martin Halla,2007.0,vlinzat,False,"{""dem"": 38, ""lab"": 36, ""hea"": 32, ""eur"": 20, ""ure"": 16, ""ias"": 14, ""pbe"": 14, ""law"": 11, ""mig"": 11, ""his"": 10, ""soc"": 9, ""age"": 8, ""evo"": 7, ""geo"": 7, ""pol"": 7, ""pub"": 6, ""cdm"": 5, ""exp"": 5, ""gro"": 5, ""iue"": 5, ""lma"": 5}"
+246,"Winter-Ebmer, Rudolf",pwi7,pzi139,Ivan Zilic,2017.0,vlinzat,False,"{""tra"": 6, ""eur"": 5}"
+246,"Winter-Ebmer, Rudolf",pwi7,pah166,Alexander Ahammer,2018.0,vlinzat,True,"{""hea"": 38, ""lab"": 21, ""eur"": 17, ""lma"": 13, ""age"": 10, ""bec"": 5, ""dem"": 5}"
+1348,"Schönberg, Uta",psc340,pra965,Anna Raute,2014.0,cmucluk,False,"{""eur"": 7}"
+1348,"Schönberg, Uta",psc340,phe656,Ines Helm,2016.0,cmucluk,True,"{""ure"": 6}"
+1348,"Schönberg, Uta",psc340,pba1438,Sukanya Basu,2010.0,edrocus,False,{}
+1348,"Schönberg, Uta",psc340,pmo1072,Myra Mohnen,2017.0,deucluk,False,"{""ene"": 5, ""ino"": 5}"
+6832,"Baert, Stijn",pba1112,pde1492,Year? Louise Margot Devos,,ferugbe,False,"{""lab"": 7, ""lma"": 5, ""ure"": 4, ""eur"": 3, ""mid"": 3}"
+6832,"Baert, Stijn",pba1112,pva971,Eva Van Belle,2018.0,ferugbe,False,"{""exp"": 6, ""lma"": 5}"
+6832,"Baert, Stijn",pba1112,pne363,Brecht Neyt,2020.0,ferugbe,False,"{""lma"": 10, ""exp"": 7, ""ore"": 4, ""ure"": 4}"
+6832,"Baert, Stijn",pba1112,pva962,Hannah Van Borm,2021.0,ferugbe,False,"{""lma"": 6, ""exp"": 5, ""lab"": 3}"
+6832,"Baert, Stijn",pba1112,pam227,Simon Amez,2021.0,ferugbe,False,"{""edu"": 10, ""ure"": 10}"
+6832,"Baert, Stijn",pba1112,pst914,Philippe Sterkens,2023.0,ferugbe,False,"{""exp"": 8, ""lma"": 7, ""lab"": 5}"
+6832,"Baert, Stijn",pba1112,pmo1263,Eline Moens,2025.0,ferugbe,False,"{""lma"": 15, ""exp"": 9, ""hrm"": 9, ""eur"": 6, ""lab"": 6}"
+6832,"Baert, Stijn",pba1112,pdu567,Kristen du Bois Jr.,2025.0,ferugbe,False,{}
+6832,"Baert, Stijn",pba1112,pli1302,Louis Lippens,2023.0,varugbe,True,"{""exp"": 18, ""ure"": 16, ""lab"": 15, ""lma"": 15}"
+3123,"Oreopoulos, Philip",por38,pla913,Jean-William Laliberte,2018.0,deutoca,True,"{""lab"": 5, ""pbe"": 5}"
+3056,"Urzua, Sergio",pur49,ppr270,Maria Fernanda Prada,2014.0,deumdus,False,{}
+3056,"Urzua, Sergio",pur49,psa603,Miguel A Sarzosa,2015.0,deumdus,False,{}
+3056,"Urzua, Sergio",pur49,pma2677,Carlos Madeira,2009.0,denwuus,False,"{""env"": 13, ""ban"": 10, ""mon"": 10, ""agr"": 6, ""cba"": 6, ""fdg"": 5}"
+3056,"Urzua, Sergio",pur49,pte192,Cristina Tealdi,2011.0,denwuus,False,"{""eur"": 14, ""lab"": 14, ""dge"": 8, ""mig"": 5}"
+7631,"Brodeur, Abel",pbr467,pfo358,Fabien Forge,2020.0,deottca,False,"{""agr"": 2, ""env"": 2, ""int"": 1, ""ore"": 1}"
+7631,"Brodeur, Abel",pbr467,pco986,Nikolai Cook,2020.0,deottca,False,"{""sog"": 17, ""exp"": 14, ""ene"": 5, ""env"": 5}"
+7631,"Brodeur, Abel",pbr467,pha1239,Joanne Haddad,2020.0,deottca,False,"{""his"": 12, ""lab"": 8}"
+7631,"Brodeur, Abel",pbr467,pwr42,Taylor Wright,2022.0,deottca,True,"{""lma"": 7}"
+7631,"Brodeur, Abel",pbr467,pka1427,Lamis Kattan,2022.0,deottca,False,"{""his"": 8, ""hea"": 4, ""soc"": 4}"
+7631,"Brodeur, Abel",pbr467,pya729,Kareman Yassin,2023.0,deottca,False,"{""ene"": 6, ""env"": 4, ""ecm"": 2}"
+2247,"Askenazy, Philippe",pas3,pbr415,Thomas Breda,2011.0,eeparfr,False,"{""eur"": 15, ""lab"": 15, ""bec"": 9, ""edu"": 9, ""pbe"": 8, ""gen"": 6, ""ure"": 6, ""dem"": 5}"
+2247,"Askenazy, Philippe",pas3,ple453,Rémy Lecat (Remy Lecat),2013.0,eeparfr,False,"{""eff"": 18, ""mac"": 13, ""bec"": 12, ""sbm"": 10, ""fdg"": 9, ""env"": 8, ""agr"": 7, ""ene"": 7, ""cfn"": 6, ""ent"": 6, ""eur"": 6, ""ure"": 6, ""gro"": 5}"
+2247,"Askenazy, Philippe",pas3,pga606,Andrea Garnero,2015.0,eeparfr,False,"{""eur"": 17, ""lma"": 16, ""lab"": 12, ""hrm"": 11, ""com"": 9, ""eff"": 9, ""reg"": 7, ""bec"": 5}"
+2247,"Askenazy, Philippe",pas3,pes138,Verónica Escudero (Veronica Escudero),2018.0,eeparfr,False,"{""dev"": 6}"
+2247,"Askenazy, Philippe",pas3,pbr789,Clément Brébion (Clement Brebion),2019.0,eeparfr,True,"{""eur"": 5, ""hea"": 2, ""ias"": 2, ""lab"": 2, ""pbe"": 2, ""ure"": 2}"
+2247,"Askenazy, Philippe",pas3,pmo393,Eva Moreno Galbis,2004.0,imuclbe,False,"{""lab"": 14, ""eur"": 8, ""mig"": 7}"
+2247,"Askenazy, Philippe",pas3,pro1447,Baptiste Roux,2026.0,ehessfr,False,"{""inv"": 1}"
+10325,"Foged, Mette",pfo242,,At unknown department:,,,False,
+10325,"Foged, Mette",pfo242,pha1458,Linea Hasager,2020.0,,False,"{""mig"": 7, ""lab"": 5, ""lma"": 4, ""ure"": 4, ""hea"": 3}"
+2105,"Siedler, Thomas",psi152,pma1173,Jan Marcus,2013.0,fwtubde,False,"{""hea"": 16, ""eur"": 12, ""edu"": 10, ""ure"": 8, ""dem"": 6, ""ger"": 5, ""lab"": 5}"
+2105,"Siedler, Thomas",psi152,pei40,Peter Eibich,2015.0,sodiwde,True,"{""age"": 18, ""hea"": 14, ""eur"": 13, ""lab"": 7, ""dem"": 6, ""ias"": 5, ""lma"": 5}"
+3187,"Ziebarth, Nicolas R.",pzi50,pjo315,Lauren Eden Jones,2014.0,dpcorus,False,{}
+3187,"Ziebarth, Nicolas R.",pzi50,pro886,Kyle Rozema,2015.0,dpcorus,False,{}
+3187,"Ziebarth, Nicolas R.",pzi50,pei40,Peter Eibich,2015.0,sodiwde,True,"{""age"": 18, ""hea"": 14, ""eur"": 13, ""lab"": 7, ""dem"": 6, ""ias"": 5, ""lma"": 5}"
+3187,"Ziebarth, Nicolas R.",pzi50,pkr278,Christian Krekel,2017.0,eeparfr,False,"{""hap"": 43, ""hea"": 26, ""env"": 20, ""ure"": 19, ""eur"": 16, ""ene"": 14, ""exp"": 10, ""edu"": 9, ""spo"": 9, ""ltv"": 8, ""hpe"": 6, ""reg"": 6}"
+2340,"Behaghel, Luc",pbe252,pkh452,Laura Khoury,2019.0,eeparfr,True,"{""eur"": 4, ""hea"": 4, ""law"": 4, ""ias"": 3, ""ure"": 3}"
+739,"Rapoport, Hillel",pra576,pod56,Cecily Oden-Defoort,2007.0,fslilfr,False,{}
+739,"Rapoport, Hillel",pra576,pha885,Johann Daniel Harnoss,2014.0,eeparfr,False,"{""mig"": 6}"
+739,"Rapoport, Hillel",pra576,psa1720,Sulin Sardoschau,2018.0,eeparfr,False,"{""ure"": 4, ""lab"": 3, ""mig"": 3, ""eur"": 2}"
+739,"Rapoport, Hillel",pra576,poz106,Cem Ozguzel,2019.0,eeparfr,True,"{""ure"": 12, ""int"": 11, ""eur"": 9, ""ara"": 8, ""geo"": 7, ""lab"": 6, ""mig"": 6}"
+739,"Rapoport, Hillel",pra576,pfe566,Martin Fernandez,2020.0,eeparfr,True,{}
+1039,"Maurin, Eric",pma182,,At unknown department:,,,False,
+1039,"Maurin, Eric",pma182,psi891,Sara Signorelli,2021.0,,True,"{""ict"": 6, ""bec"": 5, ""tid"": 3, ""eff"": 2, ""int"": 2, ""lab"": 2}"
+1039,"Maurin, Eric",pma182,pco1048,Caroline Coly,2022.0,,False,{}
+1039,"Maurin, Eric",pma182,pou20,Amine Charles-Louis Ouazad,2008.0,eeparfr,False,"{""ure"": 15, ""env"": 5}"
+1039,"Maurin, Eric",pma182,pav51,Francesco Avvisati,2011.0,eeparfr,False,"{""ure"": 6, ""edu"": 5}"
+1039,"Maurin, Eric",pma182,pgu376,Nina Guyon,2012.0,eeparfr,False,{}
+1039,"Maurin, Eric",pma182,ply55,Son Thierry Ly,2014.0,eeparfr,False,"{""edu"": 6}"
+1039,"Maurin, Eric",pma182,pri294,Arnaud Riegert,2016.0,eeparfr,False,{}
+1039,"Maurin, Eric",pma182,pbr762,Simon Briole,2019.0,eeparfr,False,"{""ure"": 9, ""eur"": 6, ""neu"": 6, ""edu"": 5}"
+1039,"Maurin, Eric",pma182,pba1752,Cyprien Batut,2020.0,eeparfr,False,"{""lma"": 5, ""eur"": 4, ""his"": 4, ""com"": 3}"
+1039,"Maurin, Eric",pma182,pge254,Simon Georges-Kot,2020.0,eeparfr,False,{}
+994,"Borghans, Lex",pbo190,pwe394,Caroline Wehner,2018.0,femaanl,False,{}
+994,"Borghans, Lex",pbo190,pve448,Annelore Marie-Claire Verhagen,2022.0,femaanl,True,{}
+2250,"Golsteyn, Bart H.H.",pgo157,pve448,Annelore Marie-Claire Verhagen,2022.0,femaanl,True,{}
+598,"Falk, Armin",pfa48,pal241,Steffen Altmann,2009.0,wfbonde,False,"{""exp"": 30, ""cbe"": 18, ""lab"": 11, ""eur"": 8, ""soc"": 5}"
+194,"Riphahn, Regina T.",pri51,pda402,Wolfgang Dauth,2012.0,vierlde,False,"{""ure"": 25, ""eur"": 24, ""geo"": 18, ""int"": 18, ""lab"": 17, ""lma"": 14, ""hrm"": 7, ""tid"": 6, ""ger"": 5}"
+194,"Riphahn, Regina T.",pri51,pzi50,Nicolas Robert Ziebarth,2011.0,fwtubde,False,"{""hea"": 80, ""ias"": 39, ""eur"": 21, ""lma"": 20, ""hrm"": 14, ""spo"": 12, ""hap"": 11, ""pbe"": 10, ""env"": 7, ""lab"": 6, ""ure"": 6, ""age"": 5}"
+1568,"Akresh, Richard",pak31,pbo338,Year? Leonardo Bonilla Mejia,,deuiuus,False,"{""edu"": 5}"
+1568,"Akresh, Richard",pak31,pca1048,Year? German Daniel Caruso,,deuiuus,False,{}
+1568,"Akresh, Richard",pak31,pha1354,Year? Daniel Halim,,deuiuus,False,"{""sea"": 3, ""dev"": 2, ""ure"": 2, ""exp"": 1, ""his"": 1, ""lab"": 1}"
+1568,"Akresh, Richard",pak31,pfe594,Year? Sofia Fernandez Guerrico,,deuiuus,True,"{""lma"": 2, ""com"": 1, ""eur"": 1, ""hrm"": 1, ""pay"": 1, ""pbe"": 1, ""ure"": 1}"
+1568,"Akresh, Richard",pak31,pma2036,Eduardo A. Carbonel,2017.0,deuiuus,False,"{""com"": 5}"
+1501,"Poutvaara, Panu",ppo31,,At unknown department:,,,False,
+1501,"Poutvaara, Panu",ppo31,pni450,Year? Till Nikolka,,,False,"{""mig"": 8}"
+1501,"Poutvaara, Panu",ppo31,pit17,Juha Ville Antero Itkonen,2015.0,valhefi,False,{}
+1501,"Poutvaara, Panu",ppo31,pka877,Ilpo Kauppinen,2015.0,vfmunde,False,"{""mig"": 11, ""int"": 6, ""lab"": 5}"
+8742,"Kline, Patrick",pkl131,pha1424,Daniel Haanwinckel,2019.0,debrkus,False,"{""lma"": 4, ""dge"": 3, ""hrm"": 2, ""iue"": 2}"
+63,"Blundell, Richard",pbl81,pma280,Maite Martinez-Granado,1998.0,deucluk,False,{}
+63,"Blundell, Richard",pbl81,pbl55,Nicholas Bloom,2001.0,deucluk,False,"{""bec"": 101, ""hrm"": 86, ""mac"": 75, ""eff"": 72, ""tid"": 56, ""ure"": 47, ""ino"": 41, ""lma"": 31, ""com"": 27, ""lab"": 22, ""cse"": 21, ""hea"": 17, ""int"": 16, ""cfn"": 13, ""ent"": 13, ""mon"": 13, ""sbm"": 13, ""dge"": 11, ""rmg"": 11, ""cwa"": 10, ""tre"": 10, ""cna"": 9, ""edu"": 8, ""eec"": 8, ""exp"": 8, ""gro"": 8, ""ipr"": 8, ""knm"": 8, ""big"": 7, ""ene"": 7, ""geo"": 6, ""ltv"": 6, ""dem"": 5, ""env"": 5, ""eur"": 5, ""his"": 5, ""ict"": 5, ""isf"": 5, ""ore"": 5, ""pay"": 5, ""pke"": 5, ""sea"": 5}"
+63,"Blundell, Richard",pbl81,pco852,Monica Costa Dias,2002.0,deucluk,False,"{""ltv"": 32, ""eur"": 17, ""dem"": 13, ""lab"": 13, ""hrm"": 11, ""pbe"": 11, ""lma"": 9, ""dge"": 6, ""ecm"": 6, ""edu"": 6, ""upt"": 6, ""hea"": 5}"
+63,"Blundell, Richard",pbl81,psi28,Barbara Sianesi,2002.0,deucluk,False,"{""lab"": 7, ""ltv"": 5}"
+63,"Blundell, Richard",pbl81,pbo502,Renata Bottazzi,2005.0,deucluk,False,"{""ure"": 7}"
+63,"Blundell, Richard",pbl81,pha329,Heike Harmgart,2005.0,deucluk,False,{}
+63,"Blundell, Richard",pbl81,pde483,Giacomo De Giorgi,2007.0,deucluk,False,"{""ure"": 15, ""mac"": 13, ""soc"": 11, ""dev"": 9, ""exp"": 9, ""ban"": 8, ""edu"": 8, ""ent"": 8, ""net"": 8, ""agr"": 6, ""bec"": 5, ""dem"": 5, ""iue"": 5}"
+63,"Blundell, Richard",pbl81,pfi119,Mario Fiorini,2007.0,deucluk,False,"{""ecm"": 5}"
+63,"Blundell, Richard",pbl81,pwa63,Matthew Wakefield,2009.0,deucluk,False,"{""ure"": 5}"
+63,"Blundell, Richard",pbl81,psh498,Andrew Shephard,2010.0,deucluk,False,{}
+63,"Blundell, Richard",pbl81,pho617,Pierre Hoonhout,2011.0,deucluk,False,{}
+63,"Blundell, Richard",pbl81,pto208,Emma Tominey,2011.0,deucluk,False,"{""lab"": 10, ""lma"": 9, ""hea"": 7, ""eur"": 6, ""ure"": 5}"
+63,"Blundell, Richard",pbl81,pet22,Ben Etheridge,2012.0,deucluk,False,"{""env"": 5, ""hea"": 5}"
+63,"Blundell, Richard",pbl81,pab130,Laura Abramovsky,2015.0,deucluk,False,"{""ino"": 7, ""dev"": 6, ""ure"": 6, ""exp"": 5, ""ipr"": 5, ""tid"": 5}"
+63,"Blundell, Richard",pbl81,poc33,Martin O'Connell,2015.0,deucluk,False,"{""agr"": 12, ""pbe"": 12, ""hea"": 11, ""com"": 9, ""pub"": 8, ""his"": 6, ""mac"": 6, ""reg"": 6, ""mkt"": 5}"
+63,"Blundell, Richard",pbl81,pte169,Gemma Tetlow,2015.0,deucluk,False,"{""age"": 13}"
+63,"Blundell, Richard",pbl81,pod30,Cormac O'Dea,2016.0,deucluk,False,"{""age"": 12, ""ltv"": 8, ""dge"": 7}"
+63,"Blundell, Richard",pbl81,pad123,Arun N. Advani,2017.0,deucluk,False,"{""pbe"": 20, ""pub"": 12, ""acc"": 9, ""isf"": 9, ""eur"": 8, ""ltv"": 8, ""cwa"": 7, ""int"": 7, ""iue"": 6, ""lab"": 6, ""sog"": 6, ""his"": 5, ""hpe"": 5}"
+63,"Blundell, Richard",pbl81,psh838,Jonathan Shaw,2017.0,deucluk,False,"{""pbe"": 12, ""dem"": 9, ""hrm"": 8, ""lab"": 8, ""ltv"": 8, ""edu"": 6, ""dge"": 5}"
+63,"Blundell, Richard",pbl81,pth301,Alexandros Theloudis,2017.0,deucluk,False,"{""lma"": 5, ""dem"": 3, ""ias"": 3, ""rmg"": 3}"
+63,"Blundell, Richard",pbl81,pde1111,Judith M. Delaney,2018.0,deucluk,False,"{""edu"": 12, ""gen"": 8, ""ure"": 8}"
+63,"Blundell, Richard",pbl81,pgu653,Ran Gu,2018.0,deucluk,False,"{""mac"": 8, ""com"": 6, ""tre"": 6, ""dge"": 3}"
+63,"Blundell, Richard",pbl81,pho681,Thomas Peter Hoe,2018.0,deucluk,False,"{""eur"": 1, ""hea"": 1}"
+63,"Blundell, Richard",pbl81,pes193,Alejandro Estefan,2019.0,deucluk,False,"{""dev"": 1, ""lma"": 1, ""pbe"": 1, ""pub"": 1}"
+63,"Blundell, Richard",pbl81,ple883,Peter Levell,2019.0,deucluk,False,"{""int"": 7, ""ltv"": 6, ""age"": 5, ""his"": 5}"
+63,"Blundell, Richard",pbl81,ppa1340,Francesca Parodi,2019.0,deucluk,False,"{""mac"": 3, ""pbe"": 2, ""age"": 1, ""dge"": 1, ""eur"": 1, ""hrm"": 1, ""isf"": 1, ""pub"": 1}"
+63,"Blundell, Richard",pbl81,pro943,Barra Roantree,2019.0,deucluk,False,"{""pbe"": 6}"
+63,"Blundell, Richard",pbl81,pcr180,Jonathan Cribb,2020.0,deucluk,False,"{""age"": 11}"
+63,"Blundell, Richard",pbl81,pst677,George Stoye,2020.0,deucluk,False,"{""age"": 6, ""eur"": 5}"
+63,"Blundell, Richard",pbl81,psa1537,Francesca Salvati,2021.0,deucluk,False,"{""exp"": 6, ""ure"": 6}"
+63,"Blundell, Richard",pbl81,pji203,Wenchao Jin,2022.0,deucluk,True,{}
+63,"Blundell, Richard",pbl81,psm177,Kate Smith,2022.0,deucluk,False,"{""pbe"": 10, ""pub"": 9, ""hea"": 8, ""agr"": 7, ""reg"": 7, ""his"": 6}"
+63,"Blundell, Richard",pbl81,ppi571,Jon Piqueras,2024.0,deucluk,True,"{""lma"": 1}"
+63,"Blundell, Richard",pbl81,pro386,Davud Rostam-Afschar,2015.0,iofubde,True,"{""pbe"": 25, ""eur"": 24, ""exp"": 21, ""lma"": 19, ""pub"": 13, ""ent"": 10, ""mac"": 8, ""reg"": 8, ""com"": 7, ""bec"": 5, ""lab"": 5, ""law"": 5, ""ure"": 5}"
+621,"Woessmann, Ludger",pwo29,,At unknown department:,,,False,
+621,"Woessmann, Ludger",pwo29,psi769,Lisa K. Simon,2019.0,,False,"{""lma"": 10, ""exp"": 9, ""hrm"": 9, ""eur"": 5}"
+621,"Woessmann, Ludger",pwo29,par611,Benjamin W. Arold,2022.0,,False,"{""ure"": 6, ""edu"": 4, ""eur"": 3, ""lma"": 2}"
+621,"Woessmann, Ludger",pwo29,pfu30,Thomas Fuchs,2007.0,ifooode,False,"{""edu"": 5}"
+621,"Woessmann, Ludger",pwo29,pla142,Stefan Lachenmaier,2007.0,ifooode,False,{}
+621,"Woessmann, Ludger",pwo29,pcz6,Nina Czernich,2011.0,ifooode,False,{}
+621,"Woessmann, Ludger",pwo29,pld2,Elke Lüdemann (Elke Luedemann),2011.0,ifooode,False,{}
+621,"Woessmann, Ludger",pwo29,ppi223,Marc Piopiunik,2011.0,ifooode,False,"{""ure"": 10, ""edu"": 7}"
+621,"Woessmann, Ludger",pwo29,psc342,Martin Schlotter,2011.0,ifooode,False,{}
+621,"Woessmann, Ludger",pwo29,pho317,Erik Hornung,2012.0,ifooode,False,"{""his"": 38, ""ure"": 14, ""gro"": 13, ""edu"": 9, ""pol"": 8, ""evo"": 7, ""cdm"": 6, ""hea"": 6, ""int"": 6, ""soc"": 6}"
+621,"Woessmann, Ludger",pwo29,pki215,Stefan Kipar,2012.0,ifooode,False,{}
+621,"Woessmann, Ludger",pwo29,pli704,Sebastian Link,2013.0,ifooode,False,"{""mac"": 18, ""eec"": 5, ""eur"": 5, ""lma"": 5}"
+621,"Woessmann, Ludger",pwo29,pfa309,Nadine Fabritz,2014.0,ifooode,False,{}
+621,"Woessmann, Ludger",pwo29,pma2014,Constantin Mang,2014.0,ifooode,False,{}
+621,"Woessmann, Ludger",pwo29,pru186,Jens Ruhose,2015.0,ifooode,False,"{""lma"": 20, ""mig"": 17, ""ure"": 17, ""edu"": 15, ""eur"": 12, ""ltv"": 8, ""int"": 7, ""lab"": 6, ""gro"": 5, ""soc"": 5}"
+621,"Woessmann, Ludger",pwo29,pwe377,Katharina Werner,2018.0,ifooode,False,"{""exp"": 40, ""eur"": 17, ""edu"": 15, ""lma"": 13, ""ure"": 9, ""pol"": 8, ""dcm"": 7, ""hrm"": 7, ""cdm"": 5}"
+621,"Woessmann, Ludger",pwo29,pzi149,Larissa Zierow,2017.0,vfmunde,False,"{""ure"": 15, ""eur"": 14, ""edu"": 11, ""lma"": 6}"
+695,"Spieß, C. Katharina",psp48,ple1085,Andreas Leibing,2024.0,fwfubde,True,"{""edu"": 8, ""eur"": 4, ""lma"": 3}"
+5960,"Marcus, Jan",pma1173,ple1085,Andreas Leibing,2024.0,fwfubde,True,"{""edu"": 8, ""eur"": 4, ""lma"": 3}"
+56,"van den Berg, Gerard J.",pva310,pwo77,Ronald P. Wolthoff,2008.0,fewvunl,False,"{""mic"": 27, ""lab"": 19, ""dge"": 13, ""mac"": 12, ""com"": 10, ""cta"": 7, ""gth"": 7, ""des"": 5}"
+3983,"Peichl, Andreas",ppe202,,At unknown department:,,,False,
+3983,"Peichl, Andreas",ppe202,psc763,Thomas Schwab,2019.0,,False,"{""ure"": 5, ""acc"": 4, ""cse"": 4, ""geo"": 4, ""ino"": 4, ""ene"": 3, ""ipr"": 3, ""sbm"": 3}"
+3983,"Peichl, Andreas",ppe202,,"No such institution is listed, please help correct this entry",,,False,
+3983,"Peichl, Andreas",ppe202,pca1315,Sebastian Camarero Garcia,2020.0,,False,"{""ent"": 6, ""eur"": 5, ""ias"": 3}"
+271,"Bauer, Thomas K.",pba151,pbr186,Jan Brenner,2008.0,ruhrgde,False,{}
+271,"Bauer, Thomas K.",pba151,phe313,Annika Herr,2009.0,ruhrgde,False,"{""com"": 10, ""hea"": 9, ""ger"": 8, ""eur"": 5, ""exp"": 5, ""ind"": 5}"
+271,"Bauer, Thomas K.",pba151,psc167,Christoph Schwierz,2009.0,ruhrgde,False,"{""hea"": 5}"
+271,"Bauer, Thomas K.",pba151,ppr241,Vivien Procher,2010.0,ruhrgde,False,{}
+271,"Bauer, Thomas K.",pba151,pba668,Daniel Baumgarten,2011.0,ruhrgde,False,"{""eur"": 8, ""int"": 7, ""lab"": 7}"
+271,"Bauer, Thomas K.",pba151,pda339,Peggy Bechara,2011.0,ruhrgde,False,"{""eur"": 6, ""lab"": 6}"
+271,"Bauer, Thomas K.",pba151,ppa532,Alfredo R. Paloyo,2011.0,ruhrgde,False,"{""edu"": 5, ""ure"": 5}"
+271,"Bauer, Thomas K.",pba151,pfl79,Regina Flake,2013.0,ruhrgde,False,{}
+271,"Bauer, Thomas K.",pba151,psi131,Mathias Sinning,2008.0,fwbocde,False,"{""lab"": 21, ""mig"": 19, ""ure"": 15, ""exp"": 13, ""edu"": 12, ""iue"": 11, ""pbe"": 8, ""cbe"": 5}"
+271,"Bauer, Thomas K.",pba151,pbr417,Julia Bredtmann,2013.0,fwbocde,False,"{""eur"": 13, ""mig"": 13, ""ure"": 12, ""lab"": 10, ""edu"": 7, ""ger"": 6, ""int"": 6, ""dem"": 5}"
+271,"Bauer, Thomas K.",pba151,pis84,Ingo E. Isphording,2013.0,fwbocde,False,"{""ger"": 12, ""eur"": 11, ""ure"": 11, ""edu"": 9, ""hrm"": 8, ""hea"": 7, ""lma"": 7, ""mig"": 7, ""lab"": 5}"
+271,"Bauer, Thomas K.",pba151,pot35,Sebastian Otten,2014.0,fwbocde,False,"{""mig"": 9, ""eur"": 6, ""lab"": 6}"
+271,"Bauer, Thomas K.",pba151,pst499,Magdalena A. Stroka,2014.0,fwbocde,False,{}
+271,"Bauer, Thomas K.",pba151,pgo183,Silja Goehlmann,2007.0,rwiesde,False,{}
+271,"Bauer, Thomas K.",pba151,pta142,Marcus Tamm,2007.0,rwiesde,False,"{""edu"": 11, ""hrm"": 8, ""lma"": 7, ""ure"": 7, ""lab"": 6}"
+271,"Bauer, Thomas K.",pba151,pgr136,Peter Grösche (Peter Groesche),2009.0,rwiesde,False,{}
+271,"Bauer, Thomas K.",pba151,psc168,Sandra Schaffner,2009.0,rwiesde,False,"{""ure"": 11, ""eur"": 10, ""lab"": 6, ""ger"": 5}"
+271,"Bauer, Thomas K.",pba151,pgr160,Katja Görlitz (Katja Goerlitz),2010.0,rwiesde,False,"{""ure"": 8, ""lma"": 7, ""edu"": 6, ""exp"": 6, ""hrm"": 6, ""lab"": 5, ""upt"": 5}"
+271,"Bauer, Thomas K.",pba151,ppe173,Jörg Ankel-Peters (Joerg Peters),2010.0,rwiesde,False,"{""ene"": 42, ""dev"": 17, ""exp"": 15, ""afr"": 12, ""env"": 12, ""agr"": 11, ""sog"": 11, ""hme"": 6, ""hpe"": 6, ""reg"": 5}"
+271,"Bauer, Thomas K.",pba151,pst190,Joel Stiebale,2010.0,rwiesde,False,"{""com"": 15, ""int"": 12, ""ind"": 11, ""ino"": 10, ""tid"": 9, ""cse"": 8, ""sbm"": 8, ""eff"": 6, ""eur"": 5}"
+271,"Bauer, Thomas K.",pba151,pvo52,Matthias Vorell,2011.0,rwiesde,False,{}
+271,"Bauer, Thomas K.",pba151,pwi212,Barbara Susanne Grave,2011.0,rwiesde,False,{}
+271,"Bauer, Thomas K.",pba151,pre257,Arndt Rüdiger Reichert (Arndt Ruediger Reichert),2012.0,rwiesde,False,"{""hea"": 10, ""exp"": 7, ""dev"": 6, ""env"": 6}"
+271,"Bauer, Thomas K.",pba151,peh14,Christoph Ehlert,2013.0,rwiesde,False,{}
+1455,"Gathmann, Christina",pga85,,At unknown department:,,,False,
+1455,"Gathmann, Christina",pga85,pos60,Steffen Osterloh,2011.0,,False,"{""mac"": 6, ""pol"": 6, ""eec"": 5}"
+2888,"Galor, Oded",pga46,pch59,Areendam Chanda,2001.0,edbrous,False,"{""dev"": 10}"
+2888,"Galor, Oded",pga46,psu40,Yoshiaki Sugimoto,2003.0,edbrous,False,{}
+2888,"Galor, Oded",pga46,pvo98,Dietrich Vollrath,2005.0,edbrous,False,"{""agr"": 5, ""dev"": 5, ""gro"": 5, ""his"": 5}"
+2888,"Galor, Oded",pga46,pki209,Se-Um Kim,2008.0,edbrous,False,{}
+2888,"Galor, Oded",pga46,pku166,Takuma Kunieda,2008.0,edbrous,False,"{""dge"": 20, ""fdg"": 17, ""mac"": 16, ""rmg"": 6}"
+2888,"Galor, Oded",pga46,pmi314,Stelios Michalopoulos,2008.0,edbrous,False,"{""his"": 32, ""evo"": 23, ""afr"": 21, ""dev"": 21, ""gro"": 19, ""ure"": 17, ""big"": 10, ""ent"": 10, ""geo"": 10, ""dem"": 8, ""cul"": 6, ""ltv"": 6, ""cse"": 5, ""hrm"": 5, ""mig"": 5}"
+2888,"Galor, Oded",pga46,pas40,Quamrul H. Ashraf,2009.0,edbrous,False,"{""evo"": 37, ""gro"": 29, ""his"": 27, ""dev"": 20, ""afr"": 13, ""cmp"": 7, ""mac"": 6}"
+2888,"Galor, Oded",pga46,pdu242,Ruben Durante,2010.0,edbrous,False,"{""pol"": 23, ""soc"": 18, ""cdm"": 15, ""cul"": 10, ""his"": 8}"
+2888,"Galor, Oded",pga46,pmi504,Petros Milionis,2010.0,edbrous,False,{}
+2888,"Galor, Oded",pga46,pva657,Carmina O. Vargas,2010.0,edbrous,False,"{""mac"": 13, ""lam"": 6, ""dge"": 5, ""mon"": 5}"
+2888,"Galor, Oded",pga46,ppa807,Christos Pargianas,2011.0,edbrous,False,{}
+2888,"Galor, Oded",pga46,pza115,Ömer Özak (Omer Ozak),2011.0,edbrous,False,"{""evo"": 66, ""gro"": 57, ""his"": 50, ""agr"": 23, ""dev"": 13, ""ure"": 11, ""cul"": 8, ""lma"": 8, ""soc"": 8, ""big"": 6, ""cna"": 6, ""dem"": 5, ""mac"": 5}"
+2888,"Galor, Oded",pga46,par394,Cemal Eren Arbatli,2012.0,edbrous,False,"{""gro"": 13, ""evo"": 11, ""his"": 9}"
+2888,"Galor, Oded",pga46,pge161,Boris Gershman,2012.0,edbrous,False,"{""evo"": 15, ""gro"": 9, ""his"": 9}"
+2888,"Galor, Oded",pga46,pfi298,Martin Fiszbein,2015.0,edbrous,False,"{""his"": 12, ""soc"": 8, ""gro"": 6, ""mig"": 5, ""ure"": 5}"
+2888,"Galor, Oded",pga46,pca1044,Gregory P. Casey,2018.0,edbrous,False,"{""gro"": 27, ""env"": 25, ""ene"": 17, ""agr"": 5, ""evo"": 5}"
+2888,"Galor, Oded",pga46,pca1355,Mario Carillo,2018.0,edbrous,False,"{""gro"": 5, ""his"": 5, ""ure"": 4, ""mig"": 3}"
+2888,"Galor, Oded",pga46,pra753,Diego Ramos-Toro,2020.0,edbrous,False,{}
+2888,"Galor, Oded",pga46,pbl276,Guillaume Blanc,2022.0,edbrous,False,"{""his"": 10, ""gro"": 8, ""dem"": 5, ""evo"": 5}"
+2888,"Galor, Oded",pga46,pzl12,Balázs Zélity (Balazs Zelity),2022.0,edbrous,False,"{""fdg"": 2, ""mac"": 2, ""opm"": 2}"
+2888,"Galor, Oded",pga46,pku738,Motohiro Kumagai,2023.0,edbrous,False,{}
+2888,"Galor, Oded",pga46,pya396,Alexander Yarkin,2023.0,edbrous,True,"{""his"": 5, ""pol"": 5}"
+2888,"Galor, Oded",pga46,pwa1100,Daniel Wainstock,2024.0,edbrous,False,"{""gro"": 13, ""evo"": 10, ""cul"": 7, ""his"": 7, ""mid"": 4}"
+2888,"Galor, Oded",pga46,pmo62,Omer Moav,1999.0,dechuil,False,"{""his"": 14, ""dev"": 11, ""evo"": 10, ""gro"": 8, ""hea"": 6, ""agr"": 5}"
+2888,"Galor, Oded",pga46,pha100,Moshe Hazan,2002.0,dechuil,False,"{""lab"": 11, ""mac"": 10, ""dem"": 7, ""hrm"": 7}"
+2888,"Galor, Oded",pga46,pbe428,Binyamin Berdugo,2004.0,dechuil,False,{}
+2888,"Galor, Oded",pga46,pgr608,Lothar Grall,2017.0,fwgiede,False,{}
+761,"Salvanes, Kjell G.",psa3,,At unknown department:,,,False,
+761,"Salvanes, Kjell G.",psa3,pal346,Annette Alstadsæter (Annette Alstadsaeter),2008.0,,False,"{""pbe"": 31, ""pub"": 15, ""acc"": 12, ""iue"": 12, ""eur"": 10, ""ure"": 7, ""edu"": 6}"
+761,"Salvanes, Kjell G.",psa3,pda1082,Antonio Dalla Zuanna (Antonio Dalla-Zuanna),2016.0,,True,"{""ure"": 5, ""lab"": 4, ""edu"": 3, ""des"": 2, ""lma"": 2}"
+761,"Salvanes, Kjell G.",psa3,pab598,Eirik Berger Abel,2024.0,,False,"{""ure"": 1}"
+761,"Salvanes, Kjell G.",psa3,pmo44,Jarle Møen (Jarle Moen),2002.0,sonhhno,False,"{""ino"": 8, ""lab"": 5, ""pbe"": 5}"
+761,"Salvanes, Kjell G.",psa3,phu182,John Arngrim Hunnes,2007.0,sonhhno,False,{}
+761,"Salvanes, Kjell G.",psa3,psr18,Erik Ø. Sørensen (Erik O. Sorensen),2006.0,nhhhhno,False,"{""exp"": 26, ""cbe"": 18, ""evo"": 9, ""hpe"": 9, ""soc"": 7, ""lab"": 6}"
+2762,"Bandiera, Oriana",pba451,,At unknown department:,,,False,
+2762,"Bandiera, Oriana",pba451,pli632,Year? Nicola Limodio,,,False,"{""ban"": 8, ""fdg"": 7, ""pay"": 6}"
+2762,"Bandiera, Oriana",pba451,pmo916,Year? Ameet Morjaria,,,False,"{""cta"": 6}"
+2762,"Bandiera, Oriana",pba451,pyu339,Wasiu Akintunde Yusuf,2017.0,,False,{}
+2762,"Bandiera, Oriana",pba451,pbe722,Year? Michael Carlos Best,,edlseuk,False,{}
+2762,"Bandiera, Oriana",pba451,pan93,Year? Kumar Aniket,,edlseuk,False,{}
+2762,"Bandiera, Oriana",pba451,psi463,Year? Prakarsh Singh,,edlseuk,False,"{""dev"": 11, ""exp"": 9, ""cse"": 7, ""hea"": 5, ""hrm"": 5, ""ure"": 5}"
+2762,"Bandiera, Oriana",pba451,pcl39,Irma Clots-Figueras,2006.0,edlseuk,False,"{""pol"": 16, ""dev"": 13, ""cdm"": 12, ""exp"": 11, ""dem"": 7, ""soc"": 7, ""ias"": 6, ""hea"": 5}"
+2762,"Bandiera, Oriana",pba451,pxu79,Guo Xu,2017.0,lsepsuk,False,"{""his"": 9, ""ure"": 6}"
+2762,"Bandiera, Oriana",pba451,pmi996,Virginia Magda Luisa Minni,2023.0,lsepsuk,True,"{""hrm"": 9, ""bec"": 8, ""lma"": 8, ""lab"": 7, ""eff"": 6}"
+2762,"Bandiera, Oriana",pba451,psm259,Andrea Smurra,2023.0,deucluk,False,{}
+137,"Ichino, Andrea",pic3,pbe98,Sascha O. Becker,2001.0,deiueit,False,"{""his"": 122, ""ure"": 38, ""lab"": 34, ""gro"": 30, ""ltv"": 22, ""evo"": 21, ""pol"": 20, ""soc"": 18, ""eur"": 17, ""int"": 15, ""exp"": 14, ""edu"": 12, ""lma"": 12, ""cul"": 10, ""eec"": 10, ""hpe"": 10, ""hrm"": 10, ""geo"": 9, ""isf"": 9, ""mig"": 9, ""cdm"": 8, ""cna"": 6, ""dem"": 6, ""net"": 6, ""bec"": 5, ""gen"": 5, ""iaf"": 5}"
+137,"Ichino, Andrea",pic3,pta97,Konstantinos Tatsiramos,2004.0,deiueit,False,"{""lab"": 27, ""ure"": 15, ""eur"": 12, ""lma"": 9, ""eec"": 8, ""ltv"": 7, ""ent"": 6, ""upt"": 6, ""ias"": 5, ""mig"": 5}"
+137,"Ichino, Andrea",pic3,pga182,Stefano Gagliarducci,2005.0,deiueit,False,"{""pol"": 16, ""cdm"": 15, ""his"": 9, ""lab"": 8, ""soc"": 6, ""env"": 5}"
+137,"Ichino, Andrea",pic3,pna56,Tommaso Nannicini,2005.0,deiueit,False,"{""pol"": 44, ""cdm"": 30, ""exp"": 16, ""soc"": 7, ""eur"": 5, ""lab"": 5}"
+137,"Ichino, Andrea",pic3,pmu68,Александр Муравьев (Alexander Muravyev),2007.0,deiueit,False,"{""tra"": 35, ""cis"": 21, ""lab"": 21, ""bec"": 10, ""cfn"": 7, ""mac"": 5}"
+137,"Ichino, Andrea",pic3,psi91,João Cerejeira (Joao Cerejeira),2007.0,deiueit,False,"{""lab"": 13, ""cba"": 10, ""eur"": 8}"
+137,"Ichino, Andrea",pic3,psa918,Marcello Sartarelli,2011.0,deiueit,False,"{""exp"": 6}"
+137,"Ichino, Andrea",pic3,phe687,Øystein M. Hernæs (Oeystein Hernaes),2015.0,deiueit,False,{}
+137,"Ichino, Andrea",pic3,pci194,Andrea Cintolesi,2019.0,deiueit,False,"{""eur"": 2, ""lab"": 2, ""lma"": 2, ""reg"": 2}"
+137,"Ichino, Andrea",pic3,pco1157,Gozde Corekcioglu,2019.0,deiueit,True,"{""hrm"": 6, ""env"": 5, ""eur"": 5}"
+137,"Ichino, Andrea",pic3,pdo426,Alice Dominici,2024.0,deiueit,True,"{""agr"": 1, ""eur"": 1, ""his"": 1, ""lma"": 1, ""mig"": 1, ""soc"": 1}"
+137,"Ichino, Andrea",pic3,pmo1538,Elia Moracci,2024.0,deiueit,False,"{""ain"": 1, ""cba"": 1, ""dcm"": 1, ""eur"": 1, ""hea"": 1, ""mon"": 1, ""pay"": 1}"
+137,"Ichino, Andrea",pic3,pka1591,Ohto Kanninen,2013.0,efiueit,False,"{""ure"": 8, ""hea"": 7, ""ias"": 7, ""lma"": 7, ""lab"": 6}"
+137,"Ichino, Andrea",pic3,pro683,Livio Romano,2013.0,efiueit,False,{}
+137,"Ichino, Andrea",pic3,pma2423,Clément Malgouyres (Clement Malgouyres),2016.0,efiueit,False,"{""ure"": 18, ""eur"": 17, ""pbe"": 12, ""bec"": 11, ""ict"": 11, ""tid"": 8, ""int"": 6, ""lma"": 6, ""pub"": 6, ""evo"": 5, ""geo"": 5, ""lab"": 5}"
+137,"Ichino, Andrea",pic3,pre92,Tommaso Reggiani,2012.0,sebolit,False,"{""exp"": 46, ""soc"": 32, ""cbe"": 20, ""hrm"": 14, ""upt"": 9, ""eur"": 8, ""ure"": 8, ""hpe"": 6, ""ict"": 6, ""pay"": 6, ""cdm"": 5, ""gth"": 5, ""his"": 5}"
+10242,"Calsamiglia, Caterina",pca150,plo550,Annalisa Loviglio,2019.0,deuabes,True,"{""edu"": 9, ""ure"": 9}"
+21478,"Llull, Joan",pll15,pta791,Augustin Tapsoba,2019.0,deuabes,False,"{""afr"": 2, ""dev"": 2, ""for"": 2, ""hea"": 2}"
+21478,"Llull, Joan",pll15,plo550,Annalisa Loviglio,2019.0,deuabes,True,"{""edu"": 9, ""ure"": 9}"
+2117,"Violante, Giovanni L.",pvi7,pim12,Giammario Impullitti,2005.0,denyuus,False,"{""int"": 33, ""ino"": 22, ""bec"": 20, ""cse"": 15, ""tid"": 15, ""dge"": 14, ""com"": 12, ""tra"": 7, ""lab"": 6, ""ipr"": 5, ""mac"": 5, ""sbm"": 5}"
+2117,"Violante, Giovanni L.",pvi7,pki134,Sagiri Kitao,2007.0,denyuus,False,"{""dge"": 31, ""age"": 17, ""mac"": 10, ""pbe"": 10, ""ias"": 9, ""lab"": 6, ""pub"": 5}"
+2117,"Violante, Giovanni L.",pvi7,pka660,Greg Warren Kaplan,2009.0,denyuus,False,"{""mac"": 43, ""dge"": 37, ""mon"": 15, ""ure"": 14, ""lma"": 9, ""lab"": 8, ""cba"": 6, ""mig"": 6, ""cmp"": 5, ""hme"": 5, ""hrm"": 5}"
+2117,"Violante, Giovanni L.",pvi7,pse282,Ofer Setty,2010.0,denyuus,False,"{""dge"": 8, ""lab"": 6}"
+2117,"Violante, Giovanni L.",pvi7,pto237,Christopher Tonetti,2013.0,denyuus,False,"{""age"": 12, ""dge"": 8, ""mac"": 7}"
+2117,"Violante, Giovanni L.",pvi7,pmo1074,Simon Mongey,2017.0,denyuus,False,"{""mac"": 28, ""dge"": 25, ""lma"": 12, ""com"": 8, ""hea"": 6}"
+2117,"Violante, Giovanni L.",pvi7,ppi33,Josep Pijoan-Mas,2002.0,deucluk,False,"{""dge"": 28, ""mac"": 15, ""bec"": 12, ""eff"": 9, ""sbm"": 8, ""hea"": 7, ""ltv"": 7, ""cfn"": 6, ""dem"": 6, ""eec"": 6, ""ent"": 6, ""lma"": 6, ""eur"": 5, ""lab"": 5, ""pbe"": 5, ""pub"": 5}"
+2117,"Violante, Giovanni L.",pvi7,pso158,Daniela Sonedda,2003.0,deucluk,True,{}
+2117,"Violante, Giovanni L.",pvi7,pga277,Giovanni Gallipoli,2007.0,deucluk,False,"{""mac"": 21, ""dge"": 19, ""edu"": 15, ""ltv"": 12, ""lab"": 8, ""lma"": 8, ""ure"": 8, ""hrm"": 6, ""age"": 5}"
+130,"Heckman, James J.",phe22,pcu47,Year? Flavio Cunha,,deuchus,False,"{""hrm"": 12, ""ltv"": 11, ""lab"": 7, ""ecm"": 5, ""exp"": 5}"
+130,"Heckman, James J.",phe22,pwa398,Year? James R. Walker,,deuchus,False,{}
+130,"Heckman, James J.",phe22,plo31,Lance Lochner,1998.0,deuchus,False,"{""lab"": 22, ""edu"": 21, ""lma"": 19, ""ltv"": 10, ""dge"": 9, ""hrm"": 8, ""ure"": 8, ""dem"": 6, ""cta"": 5, ""law"": 5, ""mac"": 5}"
+130,"Heckman, James J.",phe22,pto30,Justin Tobias,1999.0,deuchus,False,"{""ecm"": 6}"
+130,"Heckman, James J.",phe22,pvy2,Edward Vytlacil,2000.0,deuchus,False,"{""ecm"": 12, ""dcm"": 6, ""ltv"": 6}"
+130,"Heckman, James J.",phe22,pka175,Joseph P. Kaboski,2001.0,deuchus,False,"{""dge"": 19, ""mac"": 9, ""opm"": 9, ""fdg"": 8, ""lma"": 7, ""bec"": 6, ""com"": 6, ""dev"": 6, ""int"": 5, ""mfd"": 5}"
+130,"Heckman, James J.",phe22,pma383,Maurizio Mazzocco,2001.0,deuchus,False,{}
+130,"Heckman, James J.",phe22,pca130,Pedro Carneiro,2003.0,deuchus,False,"{""ltv"": 55, ""dev"": 36, ""lab"": 35, ""exp"": 34, ""ure"": 25, ""edu"": 23, ""hea"": 16, ""lam"": 15, ""lma"": 9, ""reg"": 6, ""agr"": 5, ""dem"": 5, ""ecm"": 5, ""hrm"": 5, ""mac"": 5}"
+130,"Heckman, James J.",phe22,pga85,Christina Gathmann,2004.0,deuchus,False,"{""lma"": 12, ""lab"": 11, ""dem"": 10, ""hea"": 9, ""eur"": 7, ""pol"": 6, ""cdm"": 5, ""hrm"": 5, ""mig"": 5, ""pbe"": 5}"
+130,"Heckman, James J.",phe22,pna222,Salvador Navarro,2005.0,deuchus,False,"{""ecm"": 10, ""dcm"": 9, ""ure"": 9}"
+130,"Heckman, James J.",phe22,pba703,Alessandro Barbarino,2006.0,deuchus,False,{}
+130,"Heckman, James J.",phe22,plj6,Martin Ljunge,2006.0,deuchus,False,"{""soc"": 12, ""eur"": 8, ""mig"": 8, ""hea"": 7}"
+130,"Heckman, James J.",phe22,psa796,Peter A. Savelyev,2011.0,deuchus,False,"{""edu"": 8, ""hea"": 8, ""ltv"": 5, ""neu"": 5}"
+130,"Heckman, James J.",phe22,pwi283,Benjamin Williams,2012.0,deuchus,False,{}
+130,"Heckman, James J.",phe22,pth312,Mallika Thomas,2015.0,deuchus,False,"{""edu"": 1, ""gen"": 1, ""lab"": 1, ""ure"": 1}"
+130,"Heckman, James J.",phe22,phu293,John Eric Humphries,2017.0,deuchus,False,"{""ure"": 20, ""edu"": 13, ""ltv"": 13, ""lab"": 10, ""hea"": 6, ""law"": 5, ""lma"": 5}"
+130,"Heckman, James J.",phe22,pga872,Jorge Luis Garcia,2018.0,deuchus,True,"{""ure"": 23, ""ltv"": 21, ""lab"": 16, ""exp"": 6, ""hea"": 6}"
+130,"Heckman, James J.",phe22,pki542,Jun Hyung Kim,2019.0,deuchus,True,"{""hea"": 6, ""cna"": 5, ""ure"": 4}"
+130,"Heckman, James J.",phe22,,At unknown department:,,declbus,False,
+130,"Heckman, James J.",phe22,pda348,Year? Marcelo Pedro Dabós (Marcelo Pedro Dabos),,declbus,False,{}
+130,"Heckman, James J.",phe22,ppe644,Year? Carola Pessino,,declbus,False,"{""lam"": 13, ""pbe"": 12, ""ltv"": 11, ""pub"": 6, ""iue"": 5}"
+130,"Heckman, James J.",phe22,phe348,Year? Carolyn Heinrich,,spuchus,False,"{""lab"": 7}"
+130,"Heckman, James J.",phe22,pro396,Year? Anne Beeson Royalty,,edyalus,False,{}
+184,"Pischke, Jörn-Steffen",ppi29,pgo475,Antoine Goujard,2012.0,edlseuk,False,"{""mac"": 7, ""pbe"": 5}"
+184,"Pischke, Jörn-Steffen",ppi29,pma2069,Stephan Ernst Maurer,2017.0,edlseuk,True,"{""his"": 38, ""int"": 17, ""lab"": 10, ""ene"": 8, ""ure"": 8, ""gro"": 7, ""net"": 7, ""pol"": 7, ""edu"": 6, ""hrm"": 6, ""cna"": 5, ""pke"": 5}"
+184,"Pischke, Jörn-Steffen",ppi29,pba1799,Andres Barrios-Fernández (Andres Barrios-Fernandez),2019.0,edlseuk,True,"{""ure"": 13, ""edu"": 9, ""soc"": 7}"
+184,"Pischke, Jörn-Steffen",ppi29,pbr467,Abel Brodeur,2015.0,eeparfr,False,"{""sog"": 39, ""exp"": 23, ""hea"": 21, ""his"": 17, ""lma"": 14, ""lab"": 12, ""soc"": 9, ""ure"": 9, ""ecm"": 8, ""ltv"": 8, ""pol"": 8, ""sea"": 7, ""hap"": 6, ""hpe"": 6, ""dem"": 5, ""evo"": 5, ""law"": 5, ""mig"": 5}"
+184,"Pischke, Jörn-Steffen",ppi29,pci185,Luca Citino,2020.0,celseuk,False,"{""ene"": 3, ""env"": 3, ""lab"": 2}"
+184,"Pischke, Jörn-Steffen",ppi29,,At unknown department:,,celseuk,False,
+184,"Pischke, Jörn-Steffen",ppi29,pko1057,Year? Felix Koenig,,celseuk,False,"{""int"": 6, ""mac"": 6, ""lab"": 5, ""lma"": 5}"
+184,"Pischke, Jörn-Steffen",ppi29,pst849,Year? Claudia Steinwender,,celseuk,False,"{""int"": 17, ""eff"": 14, ""cna"": 13, ""ino"": 12, ""his"": 11, ""cse"": 8, ""sog"": 8, ""tid"": 7, ""gro"": 6, ""ipr"": 5, ""tre"": 5}"
+184,"Pischke, Jörn-Steffen",ppi29,ppe172,Michele Pellizzari,2005.0,lsepsuk,False,"{""lab"": 18, ""edu"": 14, ""exp"": 8, ""lma"": 8, ""ure"": 8, ""eur"": 7, ""hrm"": 6, ""mac"": 6, ""sog"": 5}"
+184,"Pischke, Jörn-Steffen",ppi29,psa271,Orjan Sandewall,2008.0,lsepsuk,False,{}
+184,"Pischke, Jörn-Steffen",ppi29,pwa360,Fabian Waldinger,2008.0,lsepsuk,False,"{""his"": 22, ""lab"": 9, ""sog"": 9, ""soc"": 7, ""mig"": 6, ""ure"": 6, ""hrm"": 5, ""ino"": 5, ""net"": 5}"
+184,"Pischke, Jörn-Steffen",ppi29,ple315,Alexander Constantin Lembcke,2012.0,lsepsuk,False,"{""geo"": 8, ""ure"": 8, ""lab"": 7, ""eff"": 6, ""bec"": 5}"
+4625,"Dur, Robert",pdu1,,At unknown department:,,,False,
+4625,"Dur, Robert",pdu1,psc700,Year? Heiner Schmittdiel,,,False,{}
+5105,"Siegloch, Sebastian",psi414,,"No such institution is listed, please help correct this entry",,,False,
+5105,"Siegloch, Sebastian",psi414,pca1315,Sebastian Camarero Garcia,2020.0,,False,"{""ent"": 6, ""eur"": 5, ""ias"": 3}"
+263,"van Ours, Jan C.",pva54,pmi52,Pierre-Carl Michaud,2005.0,cekubnl,False,"{""age"": 96, ""hea"": 61, ""ias"": 20, ""exp"": 19, ""dge"": 14, ""fle"": 14, ""lab"": 14, ""lma"": 14, ""pbe"": 9, ""dem"": 8, ""mac"": 8, ""eec"": 6, ""pub"": 6, ""dcm"": 5, ""ltv"": 5, ""upt"": 5, ""ure"": 5}"
+263,"van Ours, Jan C.",pva54,pka206,Martin Kahanec,2006.0,cekubnl,False,"{""mig"": 60, ""lab"": 40, ""eur"": 33, ""eec"": 28, ""tra"": 23, ""int"": 17, ""ltv"": 15, ""ure"": 15, ""soc"": 6, ""hrm"": 5}"
+263,"van Ours, Jan C.",pva54,pra292,Pedro Raposo,2013.0,cekubnl,False,"{""lab"": 8, ""lma"": 7, ""eur"": 6, ""mac"": 5}"
+263,"van Ours, Jan C.",pva54,pva821,Wiljan van den Berge,2019.0,feeurnl,True,"{""eur"": 5, ""lma"": 5}"
+73,"Cahuc, Pierre",pca333,ple98,Etienne Lehmann,1998.0,madp1fr,False,"{""pbe"": 58, ""pub"": 42, ""lab"": 23, ""dge"": 15, ""acc"": 12, ""mac"": 9, ""ure"": 5}"
+73,"Cahuc, Pierre",pca333,pll22,Fabienne Llense,2010.0,eeparfr,False,{}
+73,"Cahuc, Pierre",pca333,pbe640,Clémence Berson,2012.0,eeparfr,False,"{""lma"": 7, ""lab"": 6, ""eur"": 5}"
+1117,"Leuven, Edwin",ple65,phu694,Ingrid Huitfeldt,2017.0,souiono,False,"{""eur"": 6, ""hea"": 5, ""ias"": 4, ""lma"": 4, ""hrm"": 3, ""lab"": 3}"
+329,"Berman, Eli",pbe188,pwa446,Liang Choon Wang,2010.0,deucsus,False,"{""exp"": 11, ""ure"": 9, ""edu"": 7, ""lab"": 5}"
+772,"Portugal, Pedro",ppo66,pma760,Year? Fernando Martins,,isutlpt,False,"{""cba"": 14, ""eec"": 14, ""lab"": 10, ""mac"": 10, ""hme"": 6, ""lma"": 6, ""eur"": 5, ""mon"": 5}"
+772,"Portugal, Pedro",ppo66,pva346,Jose Varejao,2001.0,fepuppt,False,"{""lab"": 16, ""ltv"": 5}"
+772,"Portugal, Pedro",ppo66,pca310,Anabela Carneiro,2003.0,fepuppt,False,"{""lab"": 15, ""ltv"": 10, ""bec"": 6, ""mac"": 6, ""ent"": 5, ""sbm"": 5}"
+772,"Portugal, Pedro",ppo66,pto342,Sonia Torres,2009.0,fepuppt,False,{}
+772,"Portugal, Pedro",ppo66,pfl125,Sonia Felix,2017.0,feunlpt,False,{}
+772,"Portugal, Pedro",ppo66,plo455,Marta C. Lopes,2019.0,feunlpt,True,{}
+27918,"Della Giusta, Marina",pde403,pmu769,Caterina Muratori,2022.0,derdguk,True,"{""edu"": 5, ""ure"": 5, ""hea"": 4, ""eur"": 3}"
+1316,"Docquier, Frédéric",pdo36,plo145,Elisabetta Lodigiani,2009.0,imuclbe,False,"{""mig"": 18, ""eur"": 7, ""dev"": 6, ""soc"": 6}"
+1316,"Docquier, Frédéric",pdo36,pma785,Luca Marchiori,2009.0,imuclbe,False,"{""dge"": 22, ""mig"": 13, ""lab"": 11, ""age"": 9, ""hrm"": 6, ""dem"": 5}"
+1316,"Docquier, Frédéric",pdo36,pne257,Ileana Cristina Neagu,2009.0,imuclbe,False,{}
+1316,"Docquier, Frédéric",pdo36,psh299,I-Ling Shen,2009.0,imuclbe,False,"{""mig"": 8, ""hrm"": 6, ""lab"": 5}"
+1316,"Docquier, Frédéric",pdo36,psa906,Sara Salomone,2011.0,imuclbe,False,{}
+1316,"Docquier, Frédéric",pdo36,par223,Andrea Ariu,2014.0,imuclbe,False,"{""int"": 23, ""bec"": 8, ""eur"": 8}"
+1316,"Docquier, Frédéric",pdo36,pau54,Amandine Aubry,2014.0,imuclbe,False,"{""int"": 7}"
+1316,"Docquier, Frédéric",pdo36,pma1335,Joël Machado Carneiro (Joel Machado Carneiro),2014.0,imuclbe,False,"{""mig"": 21, ""int"": 18, ""lab"": 10}"
+1316,"Docquier, Frédéric",pdo36,pbu450,Michał Burzyński (Michal Burzynski),2016.0,imuclbe,False,"{""mig"": 17, ""int"": 15, ""lma"": 10, ""ure"": 6, ""env"": 5}"
+1316,"Docquier, Frédéric",pdo36,pde1140,Marco Delogu,2016.0,imuclbe,False,"{""mig"": 9, ""edu"": 6, ""eur"": 6, ""upt"": 6}"
+1316,"Docquier, Frédéric",pdo36,ptu225,Riccardo Turati,2020.0,imuclbe,True,"{""mig"": 32, ""int"": 26, ""ure"": 24, ""cdm"": 14, ""gro"": 13, ""pol"": 13, ""ara"": 10, ""lab"": 10, ""soc"": 10, ""eur"": 9, ""cul"": 8, ""his"": 7}"
+1316,"Docquier, Frédéric",pdo36,pch380,Xavier Chojnicki,2004.0,fslilfr,False,"{""mig"": 9, ""age"": 7, ""dem"": 5}"
+1316,"Docquier, Frédéric",pdo36,pma24,Marfouk,2006.0,fslilfr,False,"{""mig"": 9, ""dev"": 6, ""hrm"": 5, ""lab"": 5}"
+1316,"Docquier, Frédéric",pdo36,pod56,Cecily Oden-Defoort,2007.0,fslilfr,False,{}
+1316,"Docquier, Frédéric",pdo36,pva580,Chrysovalantis Vasilakis,2013.0,iruclbe,False,"{""mig"": 12, ""gro"": 9, ""his"": 7, ""lab"": 5, ""ure"": 5}"
+1316,"Docquier, Frédéric",pdo36,pka588,Ayşegül Kayaoğlu (Aysegul Kayaoglu),2014.0,iruclbe,False,"{""mig"": 5}"
+1316,"Docquier, Frédéric",pdo36,pda973,ThuHien Dao,2018.0,iruclbe,False,{}
+1316,"Docquier, Frédéric",pdo36,ple1047,Adam Levai,2022.0,iruclbe,False,"{""law"": 5, ""int"": 4, ""lab"": 3, ""mig"": 3, ""gro"": 2, ""ure"": 2}"
+1316,"Docquier, Frédéric",pdo36,psc815,Yannik Schenk,2023.0,iruclbe,False,"{""his"": 3, ""sea"": 2, ""mfd"": 1}"
+1316,"Docquier, Frédéric",pdo36,pde1247,Christoph Deuster,2018.0,feunlpt,False,"{""env"": 6, ""mig"": 6, ""ure"": 5, ""edu"": 4, ""gro"": 4, ""lma"": 4, ""mac"": 4, ""dev"": 3, ""ore"": 3}"
+1115,"Teulings, Coen",pte85,pto504,Simon Toussaint,2025.0,triuunl,False,{}
+1115,"Teulings, Coen",pte85,pbu72,Ioan Sebastian Buhai,2008.0,feeurnl,True,"{""lab"": 9, ""bec"": 7}"
+268,"Acemoglu, Daron",pac16,,At unknown department:,,,False,
+268,"Acemoglu, Daron",pac16,pca456,Year? Dan Vu Cao,,,False,{}
+268,"Acemoglu, Daron",pac16,pga165,Gino Gancia,2003.0,,False,"{""int"": 43, ""bec"": 23, ""mac"": 21, ""opm"": 10, ""pol"": 10, ""cta"": 9, ""ino"": 8, ""lma"": 8, ""tid"": 8, ""dev"": 6, ""hrm"": 6, ""cdm"": 5, ""com"": 5, ""ppm"": 5}"
+268,"Acemoglu, Daron",pac16,por5,Jaime Ortega,1998.0,edmitus,False,{}
+268,"Acemoglu, Daron",pac16,pdu106,Maciej Konrad Dudek,1999.0,edmitus,False,{}
+268,"Acemoglu, Daron",pac16,pro585,Tanya S. Rosenblat,1999.0,edmitus,False,"{""exp"": 7, ""soc"": 5}"
+268,"Acemoglu, Daron",pac16,pag57,Mark Aguiar,1999.0,edmitus,False,"{""mac"": 23, ""dge"": 13, ""opm"": 12, ""cba"": 5}"
+268,"Acemoglu, Daron",pac16,psi44,John Simon,2000.0,edmitus,False,{}
+268,"Acemoglu, Daron",pac16,pbe413,Eric P. Bettinger,2000.0,edmitus,False,"{""edu"": 11, ""ure"": 8, ""exp"": 6, ""geo"": 5, ""lab"": 5}"
+268,"Acemoglu, Daron",pac16,pni29,Dirk Niepelt,2000.0,edmitus,False,"{""mac"": 22, ""dge"": 21, ""mon"": 17, ""pay"": 17, ""pbe"": 13, ""pub"": 11, ""cba"": 8, ""pol"": 8}"
+268,"Acemoglu, Daron",pac16,pgu126,Jonathan Guryan,2000.0,edmitus,False,"{""ure"": 11, ""edu"": 9, ""exp"": 9, ""lab"": 9}"
+268,"Acemoglu, Daron",pac16,pbr162,Fernando Broner,2000.0,edmitus,False,"{""opm"": 22, ""ifn"": 18, ""mac"": 17, ""int"": 14, ""fmk"": 13, ""cba"": 7, ""cfn"": 7, ""eec"": 6}"
+268,"Acemoglu, Daron",pac16,pas35,Adam B. Ashcraft,2001.0,edmitus,False,"{""ban"": 10, ""cba"": 7}"
+268,"Acemoglu, Daron",pac16,pbe251,Peter Benczur,2001.0,edmitus,False,"{""eec"": 12, ""mac"": 11, ""hap"": 8, ""env"": 6, ""pbe"": 6, ""tra"": 6, ""eur"": 5}"
+268,"Acemoglu, Daron",pac16,pro652,John Romalis,2001.0,edmitus,False,"{""int"": 12}"
+268,"Acemoglu, Daron",pac16,pla423,Augustin Landier,2002.0,edmitus,False,"{""ban"": 13, ""bec"": 7, ""mst"": 7, ""cba"": 6, ""fmk"": 6, ""mac"": 6, ""cfn"": 5, ""mon"": 5, ""ure"": 5}"
+268,"Acemoglu, Daron",pac16,pbl17,Hoyt Bleakley,2002.0,edmitus,False,"{""his"": 7, ""ure"": 5}"
+268,"Acemoglu, Daron",pac16,pco175,Kevin N. Cowan,2002.0,edmitus,False,"{""ifn"": 7}"
+268,"Acemoglu, Daron",pac16,pba96,Emek Basker,2002.0,edmitus,False,"{""ure"": 7, ""com"": 5}"
+268,"Acemoglu, Daron",pac16,pan181,Pol Antras,2003.0,edmitus,False,"{""int"": 55, ""bec"": 19, ""opm"": 8, ""tid"": 8, ""cse"": 7}"
+268,"Acemoglu, Daron",pac16,pam50,Manuel Amador,2003.0,edmitus,False,"{""dge"": 22, ""mac"": 18, ""mon"": 18, ""opm"": 18, ""cba"": 15, ""ban"": 5}"
+268,"Acemoglu, Daron",pac16,pra328,Claudio Enrique Raddatz,2003.0,edmitus,False,"{""ifn"": 9, ""opm"": 8, ""int"": 7, ""mac"": 6, ""dev"": 5}"
+268,"Acemoglu, Daron",pac16,ple223,Andrei A. Levchenko,2004.0,edmitus,False,"{""int"": 68, ""opm"": 51, ""bec"": 25, ""mac"": 22, ""mon"": 15, ""sbm"": 13, ""dge"": 10, ""eff"": 9, ""cba"": 7, ""mig"": 7, ""his"": 5, ""tra"": 5}"
+268,"Acemoglu, Daron",pac16,pwe308,Mark M. Westerfield,2004.0,edmitus,False,{}
+268,"Acemoglu, Daron",pac16,ple220,Ashley Lester,2005.0,edmitus,False,{}
+268,"Acemoglu, Daron",pac16,pli288,Joshua Linn,2005.0,edmitus,False,"{""ene"": 37, ""env"": 24, ""tre"": 15, ""reg"": 11, ""res"": 10}"
+268,"Acemoglu, Daron",pac16,pha932,William Hawkins,2006.0,edmitus,False,"{""dge"": 6}"
+268,"Acemoglu, Daron",pac16,pgu220,Veronica Guerrieri,2006.0,edmitus,False,"{""dge"": 9, ""mac"": 6}"
+268,"Acemoglu, Daron",pac16,pau28,Raphael Anton Auer,2006.0,edmitus,False,"{""mac"": 52, ""mon"": 52, ""opm"": 49, ""pay"": 35, ""int"": 32, ""cba"": 25, ""ban"": 22, ""eec"": 14, ""com"": 12, ""fdg"": 7, ""ifn"": 7, ""fmk"": 6, ""law"": 6, ""bec"": 5, ""eur"": 5, ""ict"": 5, ""rmg"": 5, ""sea"": 5}"
+268,"Acemoglu, Daron",pac16,pga14,Francisco A. Gallego,2006.0,edmitus,False,"{""ure"": 14, ""edu"": 11, ""lab"": 11, ""dev"": 10, ""his"": 10, ""lam"": 9, ""pke"": 7, ""pol"": 6, ""tre"": 5}"
+268,"Acemoglu, Daron",pac16,pmi428,Guy Michaels,2006.0,edmitus,False,"{""ure"": 37, ""his"": 20, ""geo"": 18, ""mac"": 12, ""lma"": 10, ""ene"": 9, ""big"": 7, ""env"": 6, ""ino"": 5}"
+268,"Acemoglu, Daron",pac16,pya107,Pierre Yared,2007.0,edmitus,False,"{""mac"": 28, ""dge"": 18, ""pbe"": 8, ""cdm"": 7, ""pol"": 7, ""cba"": 6, ""dev"": 6, ""pub"": 5}"
+268,"Acemoglu, Daron",pac16,pwa485,Patrick L. Warren,2008.0,edmitus,False,{}
+268,"Acemoglu, Daron",pac16,pak203,Ufuk Akcigit,2009.0,edmitus,False,"{""ino"": 88, ""tid"": 56, ""ent"": 50, ""sbm"": 49, ""gro"": 36, ""cse"": 34, ""ipr"": 21, ""fdg"": 20, ""com"": 19, ""bec"": 18, ""lab"": 17, ""dge"": 16, ""lma"": 16, ""mac"": 16, ""pbe"": 16, ""knm"": 15, ""ure"": 14, ""eur"": 12, ""pub"": 12, ""acc"": 11, ""eff"": 11, ""int"": 9, ""ltv"": 8, ""his"": 7, ""soc"": 7, ""tra"": 6, ""cfn"": 5, ""ene"": 5, ""env"": 5, ""pol"": 5}"
+268,"Acemoglu, Daron",pac16,psc147,Florian Scheuer,2010.0,edmitus,False,"{""pbe"": 26, ""pub"": 21, ""acc"": 8, ""cta"": 6, ""mic"": 6, ""lma"": 5}"
+268,"Acemoglu, Daron",pac16,pba1078,Sergi Basco,2010.0,edmitus,False,"{""his"": 12, ""ure"": 8, ""mac"": 7, ""fdg"": 5, ""hea"": 5}"
+268,"Acemoglu, Daron",pac16,pqu97,Pablo Querubin,2010.0,edmitus,False,"{""pol"": 7, ""his"": 5}"
+268,"Acemoglu, Daron",pac16,pfe176,Leopoldo Fergusson,2011.0,edmitus,False,"{""pol"": 17, ""cdm"": 11, ""his"": 11, ""lam"": 10, ""env"": 7, ""exp"": 7, ""soc"": 5}"
+268,"Acemoglu, Daron",pac16,psi567,Jenny Simon,2011.0,edmitus,False,{}
+268,"Acemoglu, Daron",pac16,pde1433,Melissa Dell,2012.0,edmitus,False,"{""big"": 10, ""his"": 8, ""cmp"": 6}"
+268,"Acemoglu, Daron",pac16,pla1013,Horacio Larreguy,2013.0,edmitus,False,"{""pol"": 22, ""cdm"": 21, ""exp"": 11, ""soc"": 8, ""net"": 5}"
+268,"Acemoglu, Daron",pac16,pre276,Pascual Restrepo,2016.0,edmitus,False,"{""lma"": 22, ""tid"": 22, ""ltv"": 13, ""pay"": 8, ""gro"": 7, ""ino"": 7, ""eff"": 5, ""ict"": 5}"
+268,"Acemoglu, Daron",pac16,pwa684,Sean Yixiang Wang,2022.0,edmitus,False,"{""lma"": 2, ""bec"": 1, ""ent"": 1, ""inv"": 1, ""sbm"": 1}"
+268,"Acemoglu, Daron",pac16,phe470,David Hemous,2012.0,deharus,False,"{""ino"": 30, ""ene"": 23, ""env"": 22, ""tid"": 14, ""ipr"": 12, ""res"": 12, ""reg"": 10, ""gro"": 9, ""dge"": 6, ""int"": 6, ""mac"": 5}"
+270,"Autor, David",pau9,pte108,Marko Terviö,2003.0,edmitus,False,{}
+270,"Autor, David",pau9,pki135,Barrett E. Kirwan,2005.0,edmitus,False,"{""agr"": 5}"
+270,"Autor, David",pau9,pco697,Jessica Cohen,2007.0,edmitus,False,{}
+270,"Autor, David",pau9,pla481,Jeanne Lafortune,2008.0,edmitus,False,"{""his"": 9, ""dem"": 6, ""cwa"": 5, ""mig"": 5}"
+270,"Autor, David",pau9,psm208,Christopher L. Smith,2008.0,edmitus,False,"{""lab"": 11, ""ure"": 10, ""mig"": 9}"
+270,"Autor, David",pau9,pno182,Matthew J. Notowidigdo,2010.0,edmitus,False,"{""hea"": 14, ""lab"": 13, ""ias"": 9, ""lma"": 8, ""mac"": 7, ""pbe"": 7, ""exp"": 6, ""ure"": 6, ""pub"": 5, ""upt"": 5}"
+3034,"Michaels, Guy",pmi428,pgr469,Georg Graetz,2014.0,edlseuk,False,"{""lma"": 16, ""mac"": 10, ""edu"": 5, ""eff"": 5, ""ino"": 5}"
+3034,"Michaels, Guy",pmi428,pma2069,Stephan Ernst Maurer,2017.0,edlseuk,True,"{""his"": 38, ""int"": 17, ""lab"": 10, ""ene"": 8, ""ure"": 8, ""gro"": 7, ""net"": 7, ""pol"": 7, ""edu"": 6, ""hrm"": 6, ""cna"": 5, ""pke"": 5}"
+5822,"Quintana-Domeque, Climent",pqu32,pfe342,Manuel Fernandez Sierra,2018.0,sfeixuk,False,"{""dev"": 11, ""lam"": 8, ""hea"": 6, ""law"": 6, ""lma"": 6, ""ias"": 5}"
+5822,"Quintana-Domeque, Climent",pqu32,pde1546,Dercio de Assis,2025.0,dexexuk,False,"{""hea"": 2, ""dev"": 1, ""eur"": 1, ""for"": 1, ""inv"": 1, ""law"": 1}"
+518,"Lalive, Rafael",pla4,par269,Patrick P. Arni,2011.0,deelsch,False,"{""lab"": 7, ""ger"": 6}"
+518,"Lalive, Rafael",pla4,pbr344,Beatrix Eugster,2012.0,deelsch,False,"{""ure"": 7, ""lab"": 5}"
+518,"Lalive, Rafael",pla4,pco723,Fabrizio Colella,2022.0,deelsch,False,"{""hrm"": 4, ""lab"": 3, ""spo"": 2}"
+518,"Lalive, Rafael",pla4,pka1698,Kalaivani Karunanethy,2023.0,deelsch,True,{}
+168,"Margolis, David N.",pma385,pvi26,Lars Vilhuber,1999.0,demtlca,False,"{""sog"": 5}"
+168,"Margolis, David N.",pma385,pok40,Anna Okatenko,2008.0,eeparfr,False,{}
+168,"Margolis, David N.",pma385,pbl130,Sylvie Blasco,2009.0,eeparfr,False,{}
+168,"Margolis, David N.",pma385,psa1117,Victor Saldarriaga,2023.0,eeparfr,False,{}
+6343,"Vlassopoulos, Michael",pvl11,psi621,Abu Siddique,2019.0,desotuk,True,"{""exp"": 10, ""hea"": 5, ""ure"": 4}"
+2895,"Lemieux, Thomas",ple92,pco256,Michael Bernard Coelli,2005.0,deubcca,False,"{""edu"": 8, ""lab"": 5}"
+2895,"Lemieux, Thomas",ple92,pba821,Christopher Paul Barrington-Leigh,2009.0,deubcca,False,"{""hap"": 5}"
+2895,"Lemieux, Thomas",ple92,pgu504,Pablo A. Gutiérrez C. (Pablo Gutierrez C.),2021.0,deubcca,False,{}
+2895,"Lemieux, Thomas",ple92,pvi26,Lars Vilhuber,1999.0,demtlca,False,"{""sog"": 5}"
+348,"Currie, Janet",pcu13,por73,Year? Pia Orrenius,,deuclus,False,"{""mig"": 29, ""lab"": 24, ""int"": 7, ""ure"": 7, ""mac"": 5}"
+348,"Currie, Janet",pcu13,pai9,Anna Aizer,2002.0,deuclus,False,"{""hea"": 9, ""lab"": 8, ""dem"": 6, ""edu"": 6, ""ure"": 6, ""ltv"": 5}"
+348,"Currie, Janet",pcu13,pbr169,Leah Brooks,2005.0,deuclus,False,"{""geo"": 5}"
+348,"Currie, Janet",pcu13,psl81,David Slusky,2015.0,deprius,False,"{""hea"": 24, ""law"": 5}"
+348,"Currie, Janet",pcu13,pal824,Diane Alexander,2016.0,deprius,True,"{""hea"": 11, ""ias"": 5}"
+348,"Currie, Janet",pcu13,pma2453,Fernanda Marquez-Padilla,2016.0,deprius,False,{}
+348,"Currie, Janet",pcu13,pze148,Dan Zeltzer,2016.0,deprius,False,"{""hea"": 7}"
+348,"Currie, Janet",pcu13,pas130,Muhammad Asali,2008.0,declbus,False,{}
+348,"Currie, Janet",pcu13,psi303,Emilia Simeonova,2008.0,declbus,False,"{""hea"": 13, ""edu"": 5}"
+348,"Currie, Janet",pcu13,pgo281,Joshua Goodman,2009.0,declbus,False,"{""ure"": 34, ""edu"": 32, ""lma"": 8, ""lab"": 5}"
+348,"Currie, Janet",pcu13,pko369,Ayako Kondo,2009.0,declbus,False,"{""lab"": 7, ""lma"": 5}"
+348,"Currie, Janet",pcu13,psc344,Johannes F. Schmieder,2010.0,declbus,False,"{""lab"": 25, ""pbe"": 10, ""eur"": 8, ""ias"": 7, ""lma"": 6}"
+348,"Currie, Janet",pcu13,pst664,Herdis Steingrimsdottir,2012.0,declbus,False,"{""lab"": 7, ""hea"": 5}"
+348,"Currie, Janet",pcu13,,At unknown department:,,declbus,False,
+348,"Currie, Janet",pcu13,pni297,Year? Lauren Hersch Nicholas,,declbus,False,"{""age"": 10, ""hea"": 10, ""lma"": 5}"
+348,"Currie, Janet",pcu13,pwa410,Year? W. Reed Walker,,declbus,False,"{""ene"": 28, ""env"": 28, ""res"": 13, ""reg"": 7, ""eff"": 6, ""hea"": 5, ""ure"": 5}"
+348,"Currie, Janet",pcu13,pfa228,Mehdi Farsi,2002.0,deuscus,False,"{""ene"": 22, ""eff"": 12, ""dcm"": 8, ""reg"": 8, ""env"": 7, ""eur"": 6, ""ure"": 5}"
+348,"Currie, Janet",pcu13,pli411,Wanchuan Lin,2007.0,deutxus,False,{}
+21582,"Boustan, Leah Platt",pbo332,phe236,Carlos Eduardo Hern�ndez,2016.0,deuclus,False,{}
+400,"Katz, Lawrence",pka266,,At unknown department:,,,False,
+400,"Katz, Lawrence",pka266,pty2,John H. Tyler,1998.0,,False,"{""edu"": 6}"
+400,"Katz, Lawrence",pka266,pca1332,Ben Castleman,2013.0,,False,{}
+400,"Katz, Lawrence",pka266,pad164,Anjali Adukia,2014.0,,False,"{""ure"": 7, ""cul"": 4, ""dev"": 4, ""uep"": 4}"
+400,"Katz, Lawrence",pka266,pkl126,Jeffrey Richard Kling,1998.0,edmitus,False,"{""ure"": 10, ""exp"": 8}"
+400,"Katz, Lawrence",pka266,pau9,David Autor,1999.0,ksharus,False,"{""ltv"": 56, ""lma"": 49, ""lab"": 40, ""int"": 26, ""tid"": 25, ""ure"": 24, ""geo"": 17, ""cna"": 14, ""com"": 12, ""mac"": 12, ""edu"": 10, ""ino"": 10, ""bec"": 9, ""his"": 8, ""ain"": 6, ""cse"": 6, ""hrm"": 6, ""dem"": 5, ""eff"": 5, ""ias"": 5}"
+400,"Katz, Lawrence",pka266,pdu179,Oeindrila Dube,2009.0,ksharus,False,{}
+400,"Katz, Lawrence",pka266,pde497,David J Deming,2010.0,ksharus,False,"{""lma"": 21, ""hrm"": 19, ""edu"": 17, ""exp"": 10, ""lab"": 10, ""ure"": 10, ""ain"": 8, ""eff"": 5, ""ict"": 5}"
+400,"Katz, Lawrence",pka266,pho433,John Joseph Horton,2011.0,ksharus,False,"{""exp"": 11, ""lma"": 7, ""lab"": 6, ""hrm"": 5}"
+400,"Katz, Lawrence",pka266,pdo605,Will Dobbie,2013.0,ksharus,False,"{""ure"": 10, ""law"": 8, ""lab"": 6}"
+400,"Katz, Lawrence",pka266,pco846,Sarah R. Cohodes,2015.0,ksharus,False,"{""ure"": 13, ""edu"": 12}"
+400,"Katz, Lawrence",pka266,pbe697,Marianne Bertrand,1998.0,deharus,False,"{""lab"": 18, ""exp"": 10, ""dem"": 9, ""lma"": 7, ""ltv"": 7, ""ure"": 7, ""soc"": 6, ""hea"": 5, ""hme"": 5}"
+400,"Katz, Lawrence",pka266,plu27,Erzo F.P. Luttmer,1998.0,deharus,False,"{""ias"": 7, ""age"": 6, ""lab"": 6, ""soc"": 6, ""cta"": 5, ""exp"": 5, ""hea"": 5}"
+400,"Katz, Lawrence",pka266,pmu103,Sendhil Mullainathan,1998.0,deharus,False,"{""exp"": 17, ""big"": 13, ""cmp"": 8, ""law"": 7, ""mkt"": 7, ""cwa"": 5, ""mfd"": 5}"
+400,"Katz, Lawrence",pka266,pdu194,Mark Gregory Duggan,1999.0,deharus,False,"{""hea"": 22, ""ias"": 16, ""pbe"": 11, ""lab"": 9, ""com"": 6, ""lma"": 5}"
+400,"Katz, Lawrence",pka266,pkw15,Illoong Kwon,1999.0,deharus,False,{}
+400,"Katz, Lawrence",pka266,plo320,Bridget Terry Long,2000.0,deharus,False,"{""edu"": 11}"
+400,"Katz, Lawrence",pka266,pmi499,Edward Andrew Miguel,2000.0,deharus,False,"{""dev"": 27, ""exp"": 27, ""ltv"": 22, ""hea"": 21, ""afr"": 17, ""soc"": 15, ""env"": 11, ""ure"": 11, ""pol"": 10, ""dem"": 9, ""lam"": 9, ""agr"": 8, ""ene"": 8, ""evo"": 7, ""his"": 7, ""cdm"": 6, ""neu"": 5, ""sea"": 5, ""sog"": 5}"
+400,"Katz, Lawrence",pka266,ppa129,M. Daniele Paserman,2000.0,deharus,False,"{""lab"": 13, ""pol"": 10, ""his"": 8, ""cdm"": 7, ""cwa"": 7, ""dem"": 7, ""pbe"": 6, ""edu"": 5, ""env"": 5}"
+400,"Katz, Lawrence",pka266,pko228,Jed Kolko,2000.0,deharus,False,"{""ure"": 5}"
+400,"Katz, Lawrence",pka266,pce38,Mario Centeno,2000.0,deharus,False,"{""lab"": 10}"
+400,"Katz, Lawrence",pka266,pmo1225,Alicia Sasser Modestino,2001.0,deharus,False,"{""ure"": 6, ""hea"": 5, ""lab"": 5}"
+400,"Katz, Lawrence",pka266,pja574,Mireille Jacobson,2001.0,deharus,False,"{""hea"": 8}"
+400,"Katz, Lawrence",pka266,pst145,Betsey Stevenson,2001.0,deharus,False,"{""hap"": 11, ""ltv"": 11, ""lab"": 10}"
+400,"Katz, Lawrence",pka266,pwo9,Justin Wolfers,2001.0,deharus,False,"{""fmk"": 19, ""mac"": 14, ""for"": 13, ""hap"": 11, ""ltv"": 11, ""rmg"": 9, ""bec"": 8, ""law"": 7, ""pol"": 7, ""lab"": 6, ""soc"": 6, ""cdm"": 5, ""dem"": 5}"
+400,"Katz, Lawrence",pka266,pde710,Stefano DellaVigna,2002.0,deharus,False,"{""exp"": 20, ""soc"": 14, ""pol"": 10, ""sog"": 8, ""cul"": 7, ""evo"": 7, ""dem"": 6, ""cdm"": 5, ""his"": 5, ""hpe"": 5, ""hrm"": 5, ""lab"": 5}"
+400,"Katz, Lawrence",pka266,pgo146,Nora E. Gordon,2002.0,deharus,False,"{""ure"": 11, ""edu"": 8}"
+400,"Katz, Lawrence",pka266,pch161,Raj Chetty,2003.0,deharus,False,"{""lab"": 27, ""ure"": 20, ""pbe"": 14, ""exp"": 11, ""dem"": 8, ""edu"": 8, ""mac"": 8, ""ecm"": 7, ""ino"": 7, ""pub"": 7, ""ias"": 5, ""pke"": 5, ""soc"": 5}"
+400,"Katz, Lawrence",pka266,pwa238,Tara Elizabeth Watson,2003.0,deharus,False,"{""hea"": 6, ""lab"": 5}"
+400,"Katz, Lawrence",pka266,ppo349,Cristian Pop-Eleches,2003.0,deharus,False,"{""ure"": 11, ""lab"": 10, ""edu"": 9, ""tra"": 7, ""dem"": 6, ""law"": 5}"
+400,"Katz, Lawrence",pka266,pya75,Dean Yang,2003.0,deharus,False,"{""exp"": 32, ""dev"": 28, ""mig"": 24, ""sea"": 20, ""ure"": 9, ""afr"": 8, ""soc"": 8, ""lab"": 7, ""mfd"": 7, ""agr"": 6, ""hea"": 5, ""int"": 5}"
+400,"Katz, Lawrence",pka266,pja86,Seema Jayachandran,2004.0,deharus,False,"{""exp"": 22, ""env"": 19, ""dev"": 18, ""agr"": 17, ""hea"": 15, ""ene"": 9, ""lab"": 9, ""dem"": 8, ""des"": 6, ""ent"": 6, ""cwa"": 5, ""evo"": 5, ""sea"": 5, ""soc"": 5}"
+400,"Katz, Lawrence",pka266,pol170,Benjamin Olken,2004.0,deharus,False,"{""sea"": 38, ""dev"": 27, ""exp"": 20, ""env"": 11, ""agr"": 9, ""pbe"": 9, ""hea"": 8, ""pol"": 7, ""ure"": 7, ""iue"": 5, ""pub"": 5, ""reg"": 5}"
+400,"Katz, Lawrence",pka266,pma2350,Ofer Malamud,2004.0,deharus,False,"{""edu"": 19, ""ure"": 13, ""lab"": 12, ""hrm"": 6, ""dev"": 5, ""exp"": 5}"
+400,"Katz, Lawrence",pka266,plo82,W. Adam Looney,2004.0,deharus,False,"{""pbe"": 6}"
+400,"Katz, Lawrence",pka266,pgr95,Bryan S. Graham,2005.0,deharus,False,"{""ecm"": 16, ""net"": 12, ""ore"": 6, ""ure"": 6}"
+400,"Katz, Lawrence",pka266,pwo113,Abigail Wozniak,2005.0,deharus,False,"{""lab"": 19, ""ure"": 15, ""mig"": 13, ""lma"": 10, ""edu"": 5, ""hea"": 5}"
+400,"Katz, Lawrence",pka266,pbo332,Leah Platt Boustan,2006.0,deharus,False,"{""his"": 28, ""ure"": 21, ""lab"": 20, ""mig"": 16, ""dem"": 6}"
+400,"Katz, Lawrence",pka266,pfr240,Carola Frydman,2006.0,deharus,False,"{""his"": 9, ""lab"": 5}"
+400,"Katz, Lawrence",pka266,pos39,Emily Oster,2006.0,deharus,False,"{""hea"": 10, ""dev"": 5}"
+400,"Katz, Lawrence",pka266,pja222,C. Kirabo Jackson,2007.0,deharus,False,"{""ure"": 26, ""edu"": 19, ""lab"": 18}"
+400,"Katz, Lawrence",pka266,pge116,Alexander M. Gelber,2008.0,deharus,False,"{""lab"": 6, ""pbe"": 6}"
+400,"Katz, Lawrence",pka266,pka453,Lisa B. Kahn,2008.0,deharus,False,"{""lma"": 9, ""bec"": 6, ""hrm"": 6, ""mac"": 6, ""lab"": 5}"
+400,"Katz, Lawrence",pka266,pbu249,Leonardo Bursztyn,2010.0,deharus,False,"{""exp"": 27, ""soc"": 15, ""pol"": 8, ""reg"": 7, ""sea"": 5, ""ure"": 5}"
+400,"Katz, Lawrence",pka266,pyu185,Noam Yuchtman,2010.0,deharus,False,"{""his"": 25, ""pol"": 15, ""cna"": 12, ""exp"": 11, ""gro"": 9, ""big"": 6, ""mac"": 6, ""soc"": 6, ""cdm"": 5, ""edu"": 5, ""int"": 5, ""lab"": 5}"
+400,"Katz, Lawrence",pka266,pwi239,Heidi L. Williams,2010.0,deharus,False,"{""hea"": 18, ""ino"": 13, ""ipr"": 7, ""tid"": 6, ""com"": 5}"
+400,"Katz, Lawrence",pka266,pwi228,Dainn Wie,2010.0,deharus,False,"{""sea"": 5}"
+400,"Katz, Lawrence",pka266,pfe278,Daniel Keath Fetter,2010.0,deharus,False,{}
+400,"Katz, Lawrence",pka266,pcl99,Jeffrey P. Clemens,2011.0,deharus,False,"{""hea"": 25, ""lma"": 23, ""ias"": 11, ""ino"": 6, ""inv"": 5, ""mac"": 5}"
+400,"Katz, Lawrence",pka266,pca1025,Eliana Carranza,2011.0,deharus,False,"{""exp"": 9, ""lma"": 6, ""lab"": 5, ""ure"": 5}"
+400,"Katz, Lawrence",pka266,per105,Keith M Marzilli Ericson,2011.0,deharus,False,"{""ias"": 10, ""hea"": 8, ""upt"": 8, ""com"": 5}"
+400,"Katz, Lawrence",pka266,pya379,Danny Yagan,2012.0,deharus,False,"{""pbe"": 7, ""mac"": 5, ""pub"": 5}"
+400,"Katz, Lawrence",pka266,pci93,Steve Cicala,2013.0,deharus,False,"{""ene"": 8, ""reg"": 7}"
+400,"Katz, Lawrence",pka266,pni12,Plamen V Nikolov,2013.0,deharus,False,"{""age"": 12, ""cna"": 10, ""exp"": 10, ""tra"": 9, ""dev"": 7, ""hea"": 6, ""eff"": 5, ""pbe"": 5}"
+400,"Katz, Lawrence",pka266,phi185,Nathaniel Green Hilger,2013.0,deharus,False,{}
+400,"Katz, Lawrence",pka266,ptr194,Ugo antonio Troiano,2013.0,deharus,False,"{""pbe"": 9, ""pol"": 8, ""cdm"": 6, ""soc"": 6}"
+400,"Katz, Lawrence",pka266,pdi467,Rebecca Diamond,2013.0,deharus,False,"{""ure"": 18, ""hea"": 6, ""lab"": 5}"
+400,"Katz, Lawrence",pka266,pgu538,Adam Guren,2014.0,deharus,False,"{""ure"": 15, ""mac"": 10, ""dge"": 6}"
+400,"Katz, Lawrence",pka266,psc930,Benjamin Schoefer,2015.0,deharus,False,"{""lab"": 34, ""hrm"": 13, ""lma"": 13, ""ias"": 12, ""mac"": 11, ""eur"": 9, ""bec"": 8, ""eff"": 8, ""com"": 6, ""gth"": 5}"
+400,"Katz, Lawrence",pka266,pga1138,Peter Nathan Ganong,2016.0,deharus,False,"{""mac"": 10, ""ias"": 7, ""ure"": 5}"
+400,"Katz, Lawrence",pka266,pfe100,James Allen Feigenbaum,2016.0,deharus,False,"{""mac"": 10}"
+400,"Katz, Lawrence",pka266,pjg3,Simon Jaeger,2016.0,deharus,False,"{""lab"": 30, ""eur"": 15, ""hrm"": 15, ""lma"": 10, ""exp"": 8, ""his"": 6, ""ias"": 6, ""gth"": 5}"
+400,"Katz, Lawrence",pka266,pja604,Xavier Jaravel,2016.0,deharus,False,"{""int"": 12, ""tid"": 11, ""ino"": 10, ""ure"": 10, ""mac"": 8, ""lab"": 5}"
+400,"Katz, Lawrence",pka266,psa1629,Heather Sarsons,2018.0,deharus,True,{}
+400,"Katz, Lawrence",pka266,pga940,Andrew Garin,2018.0,deharus,True,"{""lma"": 8, ""ure"": 5, ""lab"": 4, ""his"": 3, ""pub"": 3}"
+400,"Katz, Lawrence",pka266,pth382,Neil Thakral,2018.0,deharus,False,"{""ecm"": 1}"
+400,"Katz, Lawrence",pka266,ptl7,Linh To,2019.0,deharus,True,"{""gen"": 2, ""lab"": 2, ""big"": 1, ""dem"": 1, ""hrm"": 1}"
+400,"Katz, Lawrence",pka266,pbe1128,Alex Bell,2020.0,deharus,True,"{""ino"": 8, ""lab"": 5, ""tid"": 5, ""ure"": 4, ""pke"": 3}"
+400,"Katz, Lawrence",pka266,pem53,Natalia Emanuel,2021.0,deharus,False,{}
+400,"Katz, Lawrence",pka266,pst837,Anna Stansbury,2021.0,deharus,True,"{""lma"": 6, ""com"": 3, ""ltv"": 3, ""mac"": 3}"
+400,"Katz, Lawrence",pka266,pro335,Nuria Rodriguez-Planas,1998.0,decbuus,False,"{""lab"": 31, ""eur"": 15, ""ure"": 13, ""dem"": 12, ""mig"": 11, ""gen"": 9, ""soc"": 9, ""edu"": 7, ""lma"": 6, ""hea"": 5}"
+3270,"Chetty, Raj",pch161,pya379,Danny Yagan,2012.0,deharus,False,"{""pbe"": 7, ""mac"": 5, ""pub"": 5}"
+3270,"Chetty, Raj",pch161,phi185,Nathaniel Green Hilger,2013.0,deharus,False,{}
+3270,"Chetty, Raj",pch161,psn57,Laszlo Sandor,2015.0,deharus,False,{}
+3270,"Chetty, Raj",pch161,pja604,Xavier Jaravel,2016.0,deharus,False,"{""int"": 12, ""tid"": 11, ""ino"": 10, ""ure"": 10, ""mac"": 8, ""lab"": 5}"
+3270,"Chetty, Raj",pch161,pbe1128,Alex Bell,2020.0,deharus,True,"{""ino"": 8, ""lab"": 5, ""tid"": 5, ""ure"": 4, ""pke"": 3}"
+13174,"Dickens, Richard",pdi51,pma1723,Fola Malomo,2013.0,ecsusuk,False,"{""afr"": 1}"
+13174,"Dickens, Richard",pdi51,pmo303,Pierluigi Montalbano,2013.0,ecsusuk,False,"{""int"": 21, ""agr"": 18, ""dev"": 9, ""env"": 8, ""eur"": 5}"
+13174,"Dickens, Richard",pdi51,psu190,Malgorzata Sulimierska,2013.0,ecsusuk,False,{}
+13174,"Dickens, Richard",pdi51,ppi264,Caio Piza,2014.0,ecsusuk,False,"{""dev"": 5, ""ure"": 5}"
+13174,"Dickens, Richard",pdi51,pca810,Francisco Cabrera-Hernandez,2016.0,ecsusuk,False,"{""ure"": 5}"
+13174,"Dickens, Richard",pdi51,por268,Pedro Paulo Orraca Romano,2016.0,ecsusuk,False,{}
+13174,"Dickens, Richard",pdi51,pbe976,Panka Bencsik,2018.0,ecsusuk,True,"{""ure"": 6, ""law"": 5, ""hea"": 4, ""soc"": 4}"
+2619,"Fafchamps, Marcel",pfa2,psa494,Yasuyuki Sawada,1999.0,destaus,False,"{""dev"": 39, ""sea"": 32, ""exp"": 19, ""ure"": 19, ""ias"": 9, ""agr"": 8, ""edu"": 8, ""hap"": 8, ""sbm"": 8, ""soc"": 8, ""ban"": 7, ""cwa"": 7, ""mfd"": 7, ""cna"": 6, ""ent"": 6, ""env"": 6, ""geo"": 6, ""hea"": 6, ""hrm"": 6, ""mac"": 6, ""tre"": 6, ""fdg"": 5, ""pay"": 5}"
+1769,"Neumark, David",pne16,pfi85,Keith Finlay,2007.0,deucius,False,"{""law"": 5, ""ure"": 5}"
+1769,"Neumark, David",pne16,psa102,John Michael Ian Salas,2013.0,deucius,False,"{""age"": 7, ""sea"": 5}"
+1769,"Neumark, David",pne16,pba1328,Scott Barkowski,2014.0,deucius,False,"{""hea"": 7, ""ias"": 5}"
+1769,"Neumark, David",pne16,pbu318,Patrick Button,2015.0,deucius,False,"{""age"": 17, ""exp"": 13, ""lma"": 12, ""law"": 10, ""ltv"": 8, ""hea"": 6, ""lab"": 5}"
+1769,"Neumark, David",pne16,pbu419,Ian Burn,2017.0,deucius,False,"{""age"": 10, ""lma"": 9, ""exp"": 6}"
+7670,"Cadena, Brian C.",pca991,pko794,Edward Kosack,2015.0,decolus,False,{}
+7670,"Cadena, Brian C.",pca991,ptu264,Patrick S. Turner,2018.0,decolus,True,"{""ure"": 3, ""exp"": 2, ""lab"": 2, ""big"": 1, ""law"": 1}"
+160,"Lechner, Michael",ple131,,At unknown department:,,,False,
+160,"Lechner, Michael",ple131,pfr76,Year? Markus Frolich,,,False,"{""ecm"": 17, ""lab"": 14, ""edu"": 12, ""ure"": 12, ""exp"": 10, ""mfd"": 6}"
+160,"Lechner, Michael",ple131,pth251,Petra Thiemann,2015.0,,False,"{""exp"": 7, ""lab"": 5, ""ure"": 5}"
+160,"Lechner, Michael",ple131,pwu36,Year? Conny Wunsch,,vwasgch,False,"{""lab"": 27, ""eur"": 12, ""exp"": 12, ""age"": 8, ""lma"": 8, ""cbe"": 6, ""ecm"": 6, ""eec"": 6, ""hea"": 6, ""hrm"": 6, ""big"": 5, ""ure"": 5}"
+160,"Lechner, Michael",ple131,pme143,Blaise Melly,2006.0,vwasgch,False,"{""ecm"": 12}"
+160,"Lechner, Michael",ple131,phu202,Martin Huber,2010.0,vwasgch,False,"{""ecm"": 59, ""big"": 22, ""lab"": 21, ""cmp"": 18, ""exp"": 13, ""hea"": 12, ""eur"": 11, ""age"": 8, ""dem"": 7, ""ore"": 7, ""ure"": 7, ""edu"": 6, ""lma"": 6, ""tra"": 6, ""cis"": 5, ""hrm"": 5}"
+160,"Lechner, Michael",ple131,pta417,Darjusch Tafreschi,2012.0,vwasgch,False,{}
+160,"Lechner, Michael",ple131,pst421,Andreas Steinmayr,2014.0,vwasgch,False,"{""mig"": 14, ""ure"": 14, ""lab"": 10, ""spo"": 7, ""cdm"": 6, ""exp"": 6, ""int"": 6, ""pol"": 6, ""soc"": 5}"
+160,"Lechner, Michael",ple131,pkn65,Michael C. Knaus,2018.0,vwasgch,False,"{""big"": 14, ""ecm"": 9, ""cmp"": 6}"
+160,"Lechner, Michael",ple131,pbe332,Stefanie Behncke,2010.0,fewsgch,False,"{""lab"": 10}"
+2434,"Flabbi, Luca",pfl26,pgo717,Sofoklis Goulas,2017.0,deuncus,True,"{""edu"": 20, ""ure"": 20, ""exp"": 10, ""lma"": 9, ""gen"": 7, ""net"": 6}"
+2434,"Flabbi, Luca",pfl26,pki683,Pyoungsik Kim,2022.0,deuncus,False,{}
+2927,"Schmieder, Johannes F.",psc344,pgu797,Matthew Gudgeon,2018.0,decbuus,True,"{""sea"": 9, ""pol"": 7, ""cdm"": 6, ""ure"": 6}"
+2927,"Schmieder, Johannes F.",psc344,pye151,Han Ye,2018.0,decbuus,False,"{""age"": 29, ""hea"": 17, ""eur"": 13, ""dem"": 10, ""lab"": 8, ""lma"": 5}"
+411,"Lang, Kevin",pla83,pst100,Year? Martha Starr,,decbuus,False,{}
+411,"Lang, Kevin",pla83,pma191,Matilde Pinto Machado,1998.0,decbuus,False,"{""dem"": 10, ""hea"": 6}"
+411,"Lang, Kevin",pla83,pro335,Núria Rodríguez-Planas (Nuria Rodriguez-Planas),1998.0,decbuus,False,"{""lab"": 31, ""eur"": 15, ""ure"": 13, ""dem"": 12, ""mig"": 11, ""gen"": 9, ""soc"": 9, ""edu"": 7, ""lma"": 6, ""hea"": 5}"
+411,"Lang, Kevin",pla83,pma466,Sumon Majumdar,2003.0,decbuus,False,{}
+411,"Lang, Kevin",pla83,pbu157,Kasey Buckles,2005.0,decbuus,False,"{""lab"": 8, ""hea"": 7, ""his"": 5}"
+411,"Lang, Kevin",pla83,pro338,Catherine Rodriguez,2006.0,decbuus,False,"{""lam"": 9, ""edu"": 7}"
+411,"Lang, Kevin",pla83,pch951,Carlos Chiapa,2008.0,decbuus,False,{}
+411,"Lang, Kevin",pla83,pba529,Rashmi Barua,2009.0,decbuus,False,{}
+411,"Lang, Kevin",pla83,pgo341,Deepti Goel,2009.0,decbuus,False,"{""lab"": 8, ""mig"": 7, ""dev"": 6, ""soc"": 6, ""ure"": 5}"
+411,"Lang, Kevin",pla83,pts80,Yuping Tsai,2009.0,decbuus,False,{}
+411,"Lang, Kevin",pla83,pgo703,Gerardo Gomez-Ruano,2010.0,decbuus,False,{}
+411,"Lang, Kevin",pla83,psm127,Jonathan Smith,2010.0,decbuus,False,"{""edu"": 21, ""ure"": 13, ""lma"": 7}"
+411,"Lang, Kevin",pla83,ple358,Jee-Yeon K. Lehmann,2011.0,decbuus,False,{}
+411,"Lang, Kevin",pla83,pnu79,Ana Nuevo-Chiquero,2011.0,decbuus,False,"{""lab"": 6}"
+411,"Lang, Kevin",pla83,pvi148,Marian Vidal-Fernandez,2011.0,decbuus,False,"{""lab"": 5}"
+411,"Lang, Kevin",pla83,pbo438,Timothy N. Bond,2012.0,decbuus,False,"{""edu"": 6, ""ure"": 6}"
+411,"Lang, Kevin",pla83,pli1238,Huailu Li,2014.0,decbuus,False,"{""sea"": 8, ""law"": 6, ""iue"": 4, ""cta"": 3, ""com"": 2, ""ore"": 2, ""ure"": 2}"
+411,"Lang, Kevin",pla83,pwe342,Russell Weinstein,2014.0,decbuus,False,"{""lma"": 11, ""lab"": 7, ""ure"": 7}"
+411,"Lang, Kevin",pla83,pca1225,Costas Cavounidis,2017.0,decbuus,False,{}
+411,"Lang, Kevin",pla83,pli1059,Michael Lipsitz,2017.0,decbuus,False,{}
+411,"Lang, Kevin",pla83,pgu797,Matthew Gudgeon,2018.0,decbuus,True,"{""sea"": 9, ""pol"": 7, ""cdm"": 6, ""ure"": 6}"
+411,"Lang, Kevin",pla83,pwe539,Anna Weber,2021.0,decbuus,False,"{""his"": 3, ""lab"": 3, ""cdm"": 2, ""dem"": 2, ""gen"": 2, ""pol"": 2}"
+411,"Lang, Kevin",pla83,,At unknown department:,,decbuus,False,
+411,"Lang, Kevin",pla83,pda629,Year? Moira Kate Daly,,decbuus,False,{}
+411,"Lang, Kevin",pla83,pse571,Year? Carlos E. Sepulveda,,decbuus,False,{}
+411,"Lang, Kevin",pla83,pza246,Year? Jay L. Zagorsky,,decbuus,False,{}
+1454,"Juhn, Chinhui",pju42,pku250,Santosh Kumar Gautam,2009.0,decuhus,False,"{""dev"": 16, ""hea"": 15, ""agr"": 8, ""edu"": 5, ""exp"": 5}"
+1454,"Juhn, Chinhui",pju42,ptu66,Belgi Turan,2011.0,decuhus,False,"{""ara"": 7, ""hea"": 6}"
+1454,"Juhn, Chinhui",pju42,pha1655,Hussain Hadah,2023.0,decuhus,True,"{""hea"": 1, ""law"": 1, ""mig"": 1}"
+23333,"Figlio, David N.",pfi57,pca1113,Celeste K. Carruthers,2009.0,eduflus,False,{}
+74,"Card, David",pca271,plu41,Darren Lubotsky,2000.0,debrkus,False,"{""lab"": 5}"
+74,"Card, David",pca271,pmo392,Enrico Moretti,2000.0,debrkus,False,"{""ure"": 53, ""geo"": 32, ""lab"": 26, ""eff"": 16, ""ino"": 13, ""tid"": 11, ""lma"": 9, ""pbe"": 9, ""hea"": 7, ""mig"": 7, ""cse"": 5, ""gro"": 5, ""law"": 5}"
+74,"Card, David",pca271,pma1341,Bhashkar Mazumder,2001.0,debrkus,False,"{""hea"": 29, ""lab"": 15, ""his"": 10, ""ure"": 9, ""edu"": 7, ""dem"": 6, ""ltv"": 6, ""ias"": 5}"
+74,"Card, David",pca271,por38,Philip Oreopoulos,2002.0,debrkus,False,"{""edu"": 40, ""ure"": 23, ""lab"": 22, ""exp"": 17, ""lma"": 8, ""sog"": 6, ""law"": 5}"
+74,"Card, David",pca271,pca757,Elizabeth U. Cascio,2003.0,debrkus,False,"{""edu"": 15, ""lab"": 14, ""ure"": 10}"
+74,"Card, David",pca271,ple579,Ethan G. Lewis,2003.0,debrkus,False,"{""lab"": 17, ""ure"": 13, ""mig"": 10, ""edu"": 6, ""his"": 5, ""lma"": 5}"
+74,"Card, David",pca271,pro180,Jesse Rothstein,2003.0,debrkus,False,"{""ure"": 21, ""lab"": 19, ""edu"": 15, ""lma"": 13, ""ias"": 11, ""geo"": 7, ""hrm"": 7, ""mac"": 7, ""pbe"": 7, ""ltv"": 6}"
+74,"Card, David",pca271,pal128,David Yves Albouy,2007.0,debrkus,False,"{""ure"": 16, ""geo"": 8, ""lab"": 7}"
+74,"Card, David",pca271,pha1235,Elizabeth Weber Handwerker,2007.0,debrkus,False,{}
+74,"Card, David",pca271,par290,Eva O. Arceo-Gomez,2009.0,debrkus,False,"{""dem"": 5, ""exp"": 5, ""lab"": 5}"
+74,"Card, David",pca271,phy13,Henry Richard Hyatt,2009.0,debrkus,False,"{""bec"": 20, ""lab"": 19, ""lma"": 14, ""sbm"": 13, ""ent"": 12, ""dge"": 9, ""mac"": 8, ""tid"": 6, ""cdm"": 5, ""ure"": 5}"
+74,"Card, David",pca271,pla1090,Ashley Langer,2010.0,debrkus,False,"{""ene"": 6}"
+74,"Card, David",pca271,pse663,Edson Severnini,2013.0,debrkus,False,"{""env"": 31, ""ene"": 20, ""his"": 16, ""hea"": 14, ""ure"": 11, ""agr"": 5, ""res"": 5}"
+74,"Card, David",pca271,pbl188,Zachary Bleemer,2021.0,debrkus,False,"{""his"": 6, ""edu"": 5}"
+74,"Card, David",pca271,pda455,Gordon B. Dahl,1998.0,deprius,False,"{""ure"": 23, ""lab"": 21, ""lma"": 18, ""law"": 15, ""dem"": 13, ""hea"": 13, ""soc"": 13, ""edu"": 8, ""eur"": 8, ""ias"": 8, ""ltv"": 7, ""pol"": 7, ""age"": 5, ""cdm"": 5}"
+74,"Card, David",pca271,pgr38,Michael Greenstone,1998.0,deprius,False,"{""env"": 44, ""ene"": 39, ""hea"": 14, ""reg"": 14, ""res"": 13, ""agr"": 9, ""exp"": 8, ""dev"": 7, ""ure"": 6, ""his"": 5}"
+74,"Card, David",pca271,pba144,Lisa Barrow,1999.0,deprius,False,"{""ure"": 17, ""edu"": 15, ""hrm"": 6, ""lab"": 5}"
+74,"Card, David",pca271,pco723,Fabrizio Colella,2022.0,deelsch,False,"{""hrm"": 4, ""lab"": 3, ""spo"": 2}"
+74,"Card, David",pca271,,At unknown department:,,irprius,False,
+74,"Card, David",pca271,pro423,Heather North Royer,2004.0,irprius,False,"{""exp"": 10, ""dem"": 9, ""hea"": 9, ""lab"": 7, ""hrm"": 5}"
+2305,"Flores-Lagunes, Alfonso",pfl60,pba2122,Maria Bampasidou,2012.0,fruflus,False,{}
+3474,"Yang, Dean",pya75,pfe550,Year? Alexander Jakob Fertig,,gfumius,False,{}
+3474,"Yang, Dean",pya75,pgo591,Jessica Ann Goldberg,2011.0,gfumius,False,"{""exp"": 9}"
+3474,"Yang, Dean",pya75,psh621,Slesh A. Shrestha,2012.0,edumius,False,{}
+3474,"Yang, Dean",pya75,pbe818,Emily Allison Beam,2013.0,edumius,False,"{""exp"": 8, ""sea"": 6}"
+3474,"Yang, Dean",pya75,pth273,Caroline Theoharides,2014.0,edumius,False,"{""mig"": 5}"
+3474,"Yang, Dean",pya75,pca1102,Traviss Michael Cassidy,2018.0,edumius,False,{}
+3474,"Yang, Dean",pya75,pma3004,Parag Mahajan,2020.0,edumius,True,"{""bec"": 11, ""ure"": 10, ""int"": 9, ""lma"": 9, ""hrm"": 7, ""mig"": 7, ""lab"": 5}"
+3474,"Yang, Dean",pya75,pal1230,James Allen IV,2023.0,edumius,False,"{""ara"": 5, ""ure"": 5}"
+212,"Smith, Jeffrey A.",psm73,phu78,Taylor Shek-wai Hui,2004.0,deuwoca,False,{}
+212,"Smith, Jeffrey A.",psm73,ppl22,Miana Plesca,2005.0,deuwoca,False,"{""lab"": 5}"
+212,"Smith, Jeffrey A.",psm73,pdi88,Juan Jose Diaz,2005.0,deumdus,False,{}
+212,"Smith, Jeffrey A.",psm73,pch940,Andri Chassamboulli,2005.0,deumdus,False,"{""dge"": 16, ""lab"": 12, ""mig"": 10, ""lma"": 7, ""mac"": 7}"
+212,"Smith, Jeffrey A.",psm73,pwh20,Alexander Whalley,2006.0,deumdus,False,{}
+212,"Smith, Jeffrey A.",psm73,pzh163,Ye Zhang,2007.0,deumdus,False,{}
+212,"Smith, Jeffrey A.",psm73,pgo591,Jessica Ann Goldberg,2011.0,gfumius,False,"{""exp"": 9}"
+212,"Smith, Jeffrey A.",psm73,pdj28,Habiba Djebbari,2004.0,daumdus,False,"{""ure"": 15, ""soc"": 11, ""exp"": 10, ""dev"": 8, ""net"": 6}"
+212,"Smith, Jeffrey A.",psm73,pdi279,Taryn Dinkelman,2008.0,edumius,False,"{""ure"": 10, ""afr"": 7, ""mig"": 7, ""dev"": 5, ""hea"": 5}"
+212,"Smith, Jeffrey A.",psm73,pbu169,Matias Busso,2008.0,edumius,False,"{""ure"": 14, ""lam"": 10, ""dev"": 7, ""edu"": 7, ""exp"": 7}"
+212,"Smith, Jeffrey A.",psm73,pfe548,Ann E. Ferris,2009.0,edumius,False,"{""env"": 5}"
+212,"Smith, Jeffrey A.",psm73,pmc179,Zoe M. McLaren,2010.0,edumius,False,{}
+212,"Smith, Jeffrey A.",psm73,pdi384,Eleanor Wiske Dillon,2012.0,edumius,False,"{""lma"": 6}"
+212,"Smith, Jeffrey A.",psm73,pbe818,Emily Allison Beam,2013.0,edumius,False,"{""exp"": 8, ""sea"": 6}"
+212,"Smith, Jeffrey A.",psm73,pga732,Robert Garlick,2013.0,edumius,False,"{""exp"": 14}"
+212,"Smith, Jeffrey A.",psm73,pgu568,Italo A. Gutierrez,2013.0,edumius,False,"{""age"": 6, ""iue"": 5}"
+212,"Smith, Jeffrey A.",psm73,pgo596,Susan Godlonton,2013.0,edumius,False,"{""dev"": 6, ""exp"": 5}"
+212,"Smith, Jeffrey A.",psm73,pzi78,Laura Zimmermann,2014.0,edumius,False,"{""dev"": 5, ""ltv"": 5, ""soc"": 5}"
+212,"Smith, Jeffrey A.",psm73,pca392,Sebastian Calonico,2014.0,edumius,False,{}
+212,"Smith, Jeffrey A.",psm73,pfi278,Anne Fitzpatrick,2015.0,edumius,False,{}
+212,"Smith, Jeffrey A.",psm73,pke327,Jason Theodore Kerwin,2015.0,edumius,False,"{""hea"": 6, ""exp"": 5}"
+212,"Smith, Jeffrey A.",psm73,pja633,Prachi Jain,2016.0,edumius,False,{}
+212,"Smith, Jeffrey A.",psm73,pli815,Katherine Lim,2016.0,edumius,False,"{""agr"": 6}"
+212,"Smith, Jeffrey A.",psm73,pta937,Evan Taylor,2017.0,edumius,True,{}
+2577,"Van Reenen, John",pva45,pcr53,Chiara Criscuolo,2004.0,edlseuk,False,"{""sbm"": 35, ""ino"": 32, ""tid"": 32, ""eff"": 30, ""bec"": 21, ""ent"": 21, ""mac"": 16, ""cse"": 13, ""eur"": 13, ""lma"": 13, ""ure"": 13, ""com"": 11, ""ind"": 11, ""ict"": 9, ""reg"": 9, ""knm"": 8, ""eec"": 7, ""env"": 7, ""int"": 7, ""lab"": 7, ""ain"": 5, ""ene"": 5, ""geo"": 5, ""hrm"": 5, ""ipr"": 5}"
+2577,"Van Reenen, John",pva45,pbe264,Sharon Belenzon,2005.0,edlseuk,False,"{""ino"": 24, ""ipr"": 15, ""tid"": 10, ""sbm"": 8, ""cse"": 6}"
+2577,"Van Reenen, John",pva45,psa385,Raffaella Sadun,2008.0,edlseuk,False,"{""hrm"": 51, ""bec"": 43, ""eff"": 28, ""com"": 14, ""tid"": 13, ""ure"": 12, ""hea"": 11, ""reg"": 10, ""lma"": 9, ""big"": 8, ""edu"": 8, ""mac"": 8, ""cfn"": 7, ""cse"": 7, ""lab"": 7, ""ict"": 6, ""sbm"": 6}"
+2577,"Van Reenen, John",pva45,psa350,Carlos Daniel Santos,2008.0,edlseuk,False,{}
+2577,"Van Reenen, John",pva45,pme453,Naercio Menezes-Filho,1998.0,deucluk,False,"{""edu"": 7, ""lab"": 7, ""lam"": 5}"
+2577,"Van Reenen, John",pva45,pbl55,Nicholas Bloom,2001.0,deucluk,False,"{""bec"": 101, ""hrm"": 86, ""mac"": 75, ""eff"": 72, ""tid"": 56, ""ure"": 47, ""ino"": 41, ""lma"": 31, ""com"": 27, ""lab"": 22, ""cse"": 21, ""hea"": 17, ""int"": 16, ""cfn"": 13, ""ent"": 13, ""mon"": 13, ""sbm"": 13, ""dge"": 11, ""rmg"": 11, ""cwa"": 10, ""tre"": 10, ""cna"": 9, ""edu"": 8, ""eec"": 8, ""exp"": 8, ""gro"": 8, ""ipr"": 8, ""knm"": 8, ""big"": 7, ""ene"": 7, ""geo"": 6, ""ltv"": 6, ""dem"": 5, ""env"": 5, ""eur"": 5, ""his"": 5, ""ict"": 5, ""isf"": 5, ""ore"": 5, ""pay"": 5, ""pke"": 5, ""sea"": 5}"
+3416,"Solon, Gary",pso215,,At unknown department:,,,False,
+3416,"Solon, Gary",pso215,pba400,Year? Michael Baker,,,False,"{""lab"": 19, ""hea"": 12, ""lma"": 6, ""age"": 5, ""his"": 5, ""pbe"": 5}"
+3416,"Solon, Gary",pso215,ple305,Year? Chul-In Lee,,,False,{}
+3416,"Solon, Gary",pso215,pst180,Year? Ann Huff Stevens,,,False,{}
+3416,"Solon, Gary",pso215,pch1239,Yu-Wei Luke Chu,2013.0,edmsuus,False,{}
+3416,"Solon, Gary",pso215,pvo301,Kelly Vosters,2016.0,edmsuus,False,{}
+3416,"Solon, Gary",pso215,pha224,Steven J. Haider,1998.0,edumius,False,{}
+3416,"Solon, Gary",pso215,pki128,Bonggeun Kim,2002.0,edumius,False,{}
+3416,"Solon, Gary",pso215,pkl131,Patrick Kline,2007.0,edumius,False,"{""lma"": 25, ""ure"": 14, ""lab"": 11, ""ecm"": 10, ""geo"": 10, ""ltv"": 9, ""exp"": 8, ""hrm"": 6, ""bec"": 5, ""ore"": 5}"
+2850,"Mitra, Devashish",pmi161,pba1519,Yusuf Kenan Bağır (Yusuf Kenan Bagir),2016.0,desyrus,False,"{""ara"": 16, ""int"": 7, ""cwa"": 6, ""ure"": 4}"
+2850,"Mitra, Devashish",pmi161,pme725,Diego Mendez-Carbajo,2000.0,defiuus,False,{}
+2850,"Mitra, Devashish",pmi161,pul12,Mehmet Ali Ulubasoglu,2001.0,defiuus,False,"{""dev"": 5}"
+2850,"Mitra, Devashish",pmi161,pyi154,Yimin Yi,2022.0,cpsyrus,False,"{""big"": 1, ""cse"": 1, ""dem"": 1, ""eff"": 1, ""int"": 1, ""sbm"": 1}"
+6371,"Lindo, Jason M.",pli492,pmo505,Roberto Mosquera,2019.0,detamus,False,{}
+1495,"MacLeod, W. Bentley",pma156,pfa228,Mehdi Farsi,2002.0,deuscus,False,"{""ene"": 22, ""eff"": 12, ""dcm"": 8, ""reg"": 8, ""env"": 7, ""eur"": 6, ""ure"": 5}"
+1495,"MacLeod, W. Bentley",pma156,pna130,Voraprapa Nakavachara,2007.0,deuscus,False,{}
+1495,"MacLeod, W. Bentley",pma156,pli642,Stephan Litschig,2008.0,declbus,False,"{""ure"": 7, ""pbe"": 5, ""pol"": 5}"
+1495,"MacLeod, W. Bentley",pma156,phe303,YingHua He,2011.0,declbus,False,"{""des"": 20, ""gth"": 9, ""exp"": 8, ""ure"": 8}"
+1137,"Black, Sandra E.",pbl92,pde1022,Jeffrey T. Denning,2015.0,deutxus,False,"{""edu"": 10, ""ure"": 5}"
+378,"Goldin, Claudia",pgo601,pja574,Mireille Jacobson,2001.0,deharus,False,"{""hea"": 8}"
+378,"Goldin, Claudia",pgo601,pmo1225,Alicia Sasser Modestino,2001.0,deharus,False,"{""ure"": 6, ""hea"": 5, ""lab"": 5}"
+378,"Goldin, Claudia",pgo601,pbo332,Leah Platt Boustan,2006.0,deharus,False,"{""his"": 28, ""ure"": 21, ""lab"": 20, ""mig"": 16, ""dem"": 6}"
+378,"Goldin, Claudia",pgo601,pfr240,Carola Frydman,2006.0,deharus,False,"{""his"": 9, ""lab"": 5}"
+378,"Goldin, Claudia",pgo601,pca1025,Eliana Carranza,2011.0,deharus,False,"{""exp"": 9, ""lma"": 6, ""lab"": 5, ""ure"": 5}"
+378,"Goldin, Claudia",pgo601,pfe480,James J. Feigenbaum,2016.0,deharus,False,"{""his"": 16, ""ure"": 7}"
+378,"Goldin, Claudia",pgo601,pfe100,James Allen Feigenbaum,2016.0,deharus,False,"{""mac"": 10}"
+378,"Goldin, Claudia",pgo601,psa1629,Heather Sarsons,2018.0,deharus,True,{}
+378,"Goldin, Claudia",pgo601,ptl7,Linh To,2019.0,deharus,True,"{""gen"": 2, ""lab"": 2, ""big"": 1, ""dem"": 1, ""hrm"": 1}"
+35769,"Barr, Andrew",pba1489,,At unknown department:,,,False,
+35769,"Barr, Andrew",pba1489,pge339,Melissa Danielle Gentry,2026.0,,False,"{""exp"": 2, ""lma"": 2}"
+6016,"Arcidiacono, Peter",par211,pah101,Tom Ahn,2004.0,dedukus,False,{}
+6016,"Arcidiacono, Peter",par211,phu402,Andrew John Hussey,2006.0,dedukus,False,{}
+6016,"Arcidiacono, Peter",par211,pna492,Anil Nathan,2008.0,dedukus,False,{}
+6016,"Arcidiacono, Peter",par211,pmi307,Kata Mihaly,2008.0,dedukus,False,{}
+6016,"Arcidiacono, Peter",par211,pbe748,Andrew Beauchamp,2009.0,dedukus,False,{}
+6016,"Arcidiacono, Peter",par211,pau80,Esteban Matias Aucejo,2012.0,dedukus,False,"{""edu"": 21, ""ure"": 15}"
+6016,"Arcidiacono, Peter",par211,pra541,Tyler M. Ransom,2015.0,dedukus,False,"{""ure"": 7, ""lma"": 6, ""mig"": 6, ""dcm"": 5, ""edu"": 5}"
+6016,"Arcidiacono, Peter",par211,phu464,Marie Claire Hull,2015.0,dedukus,False,"{""edu"": 6, ""ure"": 5}"
+6016,"Arcidiacono, Peter",par211,psi513,John D. Singleton,2017.0,dedukus,False,"{""ure"": 11, ""edu"": 7}"
+6016,"Arcidiacono, Peter",par211,pzh1074,Maria Zhu,2019.0,dedukus,True,"{""ure"": 8}"

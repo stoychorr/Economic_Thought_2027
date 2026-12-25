@@ -1,0 +1,235 @@
+
+
+######## 01_prepare.R ########
+People with a current SU position: 1677 
+
+  abroad other_BG       SU      VAK     <NA> 
+      80      109      702      617      169 
+
+
+######## 02_descriptives.R ########
+
+== 5.1 Inbreeding ==
+Strict (PhD from SU): 78.8% of 891
+Faculty level: 71.4% of 891
+Silver cord proxy: 54.5% of 1496
+                                           faculty strict n_strict
+1    Факултет по журналистика и масова комуникация  100.0       22
+2                           Факултет по педагогика  100.0       18
+3                              Юридически факултет   92.6       54
+4                  Факултет по славянски филологии   92.5       53
+5                             Исторически факултет   90.9       33
+6                     Факултет по химия и фармация   90.6       53
+7                             Богословски факултет   90.0       20
+8                              Философски факултет   87.8       98
+9                      Геолого-географски факултет   86.8       53
+10 Факултет по науки за образованието и изкуствата   81.5       65
+11                            Департамент по спорт   78.9       19
+12                           Биологически факултет   74.3       74
+13         Факултет по класически и нови филологии   73.6      110
+14                              Физически факултет   69.8       53
+15                              Стопански факултет   68.8       48
+16            Факултет по математика и информатика   60.0       70
+17                             Медицински факултет   27.8       36
+   faculty_level proxy n_proxy
+1          100.0  34.8      46
+2           88.9  51.4      37
+3           92.6  76.7      86
+4           88.7  52.8     108
+5           84.8  55.9      68
+6           88.7  60.9     115
+7           85.0  69.0      29
+8           78.6  58.0     162
+9           83.0  67.1      82
+10          69.2  42.2      90
+11          63.2  89.5      19
+12          71.6  49.6     117
+13          59.1  51.5     165
+14          67.9  42.1     107
+15          66.7  46.5      71
+16          58.6  63.3     109
+17          11.1  34.4      64
+
+== 5.2 Hired before the PhD ==
+Among staff with a PhD: 37.4% of 1496
+Including assistants without a PhD (179 of them): 44.1% of 1675
+           per before_phd   n n_docents within2 share2 within1 median_years
+1      до 2009       66.3 520        85       0    0.0       0          7.5
+2 2010 до 2017       24.5 571       313      25    8.0       7          7.1
+3      от 2018       43.3 584       348       6    1.7       2          9.0
+
+== 5.3 Advisor on the doctoral jury, by year of defence ==
+       period advisor_on_jury   n
+1 (2009,2012]            96.6  87
+2 (2012,2015]            93.4 167
+3 (2015,2018]            96.0 173
+4 (2018,2021]            87.3 118
+5 (2021,2026]            29.9 134
+6        <NA>            40.0  15
+
+== 5.5 Declared points ==
+Doctor: n = 1059, median = 80, share in [80, 90) = 71.1%
+Docent: n = 668, share in [400, 440) = 61.2%, below 400 = 6.9%
+
+
+######## 03_reform.R ########
+Entry rank sample: 1186 
+Equal window sample: 774 
+   post   n before within1 median_delay
+1 FALSE 228   51.8    21.9        -0.21
+2  TRUE 546   43.2    26.4         0.38
+before   post2010 =  -0.101 (SE 0.035, p = 0.0035), N = 774
+within1  post2010 =   0.053 (SE 0.035, p = 0.1336), N = 774
+delay    post2010 =   0.010 (SE 0.391, p = 0.9796), N = 774
+Cox hazard ratio post2010 = 0.99 (95% CI 0.78 to 1.26), N = 420
+
+
+######## 04_network.R ########
+Main analysis, all matches
+     juries       slots      strata  app_juries     elig_ca    elig_doc 
+       3402       17227         101        1434         271          87 
+  elig_prof elig_people 
+         13         300 
+    statistic observed benchmark_mean     p2.5    p97.5 share_perm_as_extreme
+      adv_all    0.371          0.064    0.054    0.075                 0.000
+       adv_ca    0.594          0.089    0.059    0.118                 0.000
+      adv_doc    0.460          0.102    0.046    0.172                 0.000
+     adv_prof    0.154          0.049    0.000    0.154                 0.115
+   adv_person    0.597          0.110    0.080    0.140                 0.000
+ repeat_share    0.704          0.206    0.190    0.222                 0.000
+        edges 3516.000       4196.145 4173.925 4217.025                 1.000
+        recip   90.000         47.060   35.000   59.000                 0.000
+      cycles3   29.000         55.905   42.950   74.025                 0.005
+        trans 1657.000       1123.445 1039.000 1225.075                 0.000
+ ratio
+ 5.820
+ 6.639
+ 4.510
+ 3.125
+ 5.437
+ 3.424
+ 0.838
+ 1.912
+ 0.519
+ 1.475
+
+Robustness, provisional matches (tiers C1 to C5) treated as separate people
+     juries       slots      strata  app_juries     elig_ca    elig_doc 
+       3402       17299         101        1434         268          83 
+  elig_prof elig_people 
+         11         294 
+    statistic observed benchmark_mean     p2.5    p97.5 share_perm_as_extreme
+      adv_all    0.350          0.059    0.047    0.071                  0.00
+       adv_ca    0.582          0.085    0.060    0.116                  0.00
+      adv_doc    0.434          0.096    0.048    0.151                  0.00
+     adv_prof    0.182          0.055    0.000    0.230                  0.11
+   adv_person    0.582          0.104    0.073    0.134                  0.00
+ repeat_share    0.688          0.202    0.186    0.217                  0.00
+        edges 3432.000       4090.570 4071.000 4111.000                  1.00
+        recip   85.000         45.230   34.475   55.525                  0.00
+      cycles3   27.000         53.710   38.950   69.050                  0.00
+        trans 1556.000       1067.360  982.225 1167.775                  0.00
+ ratio
+ 5.917
+ 6.815
+ 4.534
+ 3.333
+ 5.594
+ 3.407
+ 0.839
+ 1.879
+ 0.503
+ 1.458
+
+
+######## 05_feba.R ########
+N = 83, internal = 55.4%, silver cord corrected = 41.0%
+                     m1               m2               m3              
+AI                   -0.691** (0.264) -0.045 (0.263)   -0.101 (0.222)  
+AI_corr                                                                
+titlechief_assistant                  0.972*** (0.274) 0.673** (0.294) 
+titledocent                           1.326*** (0.270) 0.932*** (0.250)
+titleprofessor                        2.295*** (0.315) 2.017*** (0.287)
+R2                   0.080            0.350            0.549           
+N                    83               83               83              
+                     m4               m5              
+AI                   -0.278 (0.220)                   
+AI_corr                               -0.183 (0.192)  
+titlechief_assistant 0.399* (0.221)   0.407* (0.221)  
+titledocent          0.375* (0.197)   0.400** (0.194) 
+titleprofessor       1.121*** (0.355) 1.213*** (0.323)
+R2                   0.718            0.713           
+N                    83               83              
+Raw gap in Scopus output for internal staff: -49.9%
+
+Logit, probability of being internal
+   Estimate Std. Error z value Pr(>|z|)
+ly   -0.491      0.187  -2.628    0.009
+     Estimate Std. Error z value Pr(>|z|)
+ly     -0.407      0.214  -1.908    0.056
+fast    2.290      0.555   4.122    0.000
+     Estimate Std. Error z value Pr(>|z|)
+ly     -0.183      0.321  -0.569    0.569
+fast    2.154      0.635   3.390    0.001
+
+
+######## 06_mannheim.R ########
+Graduates: 93 
+First placement at the University of Mannheim: 0 
+First placement at ZEW: 6 
+
+                  Academia      Central bank / public 
+                      50.5                       20.4 
+Other private / consulting            Private finance 
+                      17.2                        1.1 
+        Research institute 
+                      10.8 
+Reliable OpenAlex profiles: 71 
+Journal articles: 182, published after the graduation year: 74.2%
+Top 5 or top field articles: 48, after the graduation year: 79.2%
+Cohorts 2018 to 2021 (n = 38): no journal article 28.9%, at least one top 5 or top field article 47.4%
+
+
+######## 07_figures.R ########
+Figures written to output/figures
+
+
+######## 08_parsing_comparison.R ########
+== What was wrong in the original jury table ==
+Original rows 19064, rows with a problem 4737 (24.8%)
+
+         Title or degree used as the first name in the key 
+                                                      2644 
+Affiliation, degree or note used as the surname in the key 
+                                                      1568 
+                      Several people merged into one entry 
+                                                       197 
+               Title or degree fragment stored as a person 
+                                                       187 
+                        Non-person text stored as a person 
+                                                       139 
+                             Person without a matching key 
+                                                         2 
+
+Corrected rows 20864, distinct people on juries or as advisors 5193, persons in total 6222
+Rows matched to SU staff, original 3664, corrected 5215
+Scientific consultants separated from advisors 16
+Name pairs merged into one person 280, homonym groups kept apart 186, items left for review 333
+
+   A    B    C    D 
+71.5 16.8  3.1  8.6 
+
+== Observed jury statistics with the original parsing ==
+    statistic original_parsing corrected
+       adv_ca            0.442     0.594
+      adv_doc            0.330     0.460
+     adv_prof            0.192     0.154
+   adv_person            0.427     0.597
+ repeat_share            0.564     0.704
+        edges         2819.000  3516.000
+        recip           67.000    90.000
+      cycles3           18.000    29.000
+        trans         1007.000  1657.000
+Juries with an eligible advisor under the original parsing
+  elig_ca  elig_doc elig_prof 
+      269       109        26 

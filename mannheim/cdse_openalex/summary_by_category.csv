@@ -1,0 +1,6 @@
+category,graduates,matched,share_any_top5,share_any_top_tier,mean_top5,mean_top_field,median_articles,median_citations,median_h
+Academia,47,39,0.077,0.462,0.1,0.69,2,18,2
+Central bank / public,19,17,0,0.412,0,0.71,2,31,3
+Other private / consulting,16,6,0,0.167,0,0.17,0,2.5,1
+Private finance,1,1,0,0,0,0,0,0,0
+Research institute,10,10,0.3,0.5,0.3,0.3,2,25,2.5

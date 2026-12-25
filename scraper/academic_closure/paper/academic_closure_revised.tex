@@ -1,0 +1,473 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathptmx}
+\usepackage{booktabs,threeparttable,multirow,array}
+\usepackage{graphicx}
+\usepackage[labelfont=sc,labelsep=period,font=small,justification=centering]{caption}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\usepackage{microtype}
+\setstretch{1.08}
+\titleformat{\section}{\normalfont\large}{\thesection}{1em}{\scshape}
+\titleformat{\subsection}{\normalfont\normalsize}{\thesubsection}{1em}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.7em}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.5em}
+\captionsetup[table]{name=Table,skip=6pt}
+\captionsetup[figure]{name=Figure,justification=justified}
+\newtheorem{proposition}{Proposition}
+\newcommand{\sym}[1]{\ensuremath{^{#1}}}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+\begin{document}
+
+\begin{center}
+{\Large Academic Closure by Nomination}\\[4pt]
+{\large Individually Rational Exclusion and Collective Inefficiency in the IZA@LISER Network}\\[18pt]
+{\large Stoycho Rusinov\footnote{For the purposes of this manuscript, the author prefers to present himself as an independent researcher, Germany. E-mail srrusinov@yahoo.com. Membership data were collected from the public IZA@LISER directory on 22 October 2026. Doctoral genealogy, department and publication records were collected from RePEc and OpenAlex on 25 October 2026. All errors are mine.}}\\[8pt]
+{\large October 2026}
+\end{center}
+\setcounter{footnote}{0}
+\renewcommand{\thefootnote}{\arabic{footnote}}
+
+\vspace{6pt}
+\begin{center}\textbf{Abstract}\end{center}
+\begin{quote}\small
+Academic closure is the proportion of academics in an institution or network who are either educated within that institution or network, or who have been `carried up' through the network via connections with other insiders. In this paper, I ask whether closure can arise when academics act rationally and pursue their own private interests, without collusive agreements or explicit corruption or discrimination, and whether such a system can still be Pareto inefficient. I construct a simple model of nomination based admissions in which the cost of screening an unconnected outsider is borne by the nominator while the benefit is shared across the whole club. Unconnected outsiders are therefore not screened in equilibrium even when screening them would benefit every incumbent. I apply the model to a full census of the IZA@LISER network (2,336 members in 54 countries) merged with World Bank data, to the doctoral advisors of all 310 Research Affiliates, and to their classmates from the same doctoral programs recovered from RePEc Genealogy. Membership grows with an elasticity of 0.63 (95\% CI 0.41 to 0.85) with respect to the national research workforce, and the number of Research Affiliates in a country moves one for one with the number of Fellows already there while research capacity adds nothing once incumbency is known. Two thirds of affiliates with an identified advisor were supervised by a current member, and almost every affiliate obtained the doctorate in a Western research system. Yet affiliates are no more likely than their own non-member classmates in labour economics to have an incumbent advisor, and unconnected affiliates are not stronger at entry. Closure in this network works through the reach of incumbents, meaning which programs and research systems they can see, and not through favouritism towards their own students.
+\par\medskip
+\noindent\emph{Keywords} academic closure, academic inbreeding, nomination, club goods, Pareto inefficiency, research networks, doctoral advisors\\
+\emph{JEL} D62, D71, H41, I23, J44
+\end{quote}
+
+\section{Introduction}
+
+Academic closure is the proportion of academics in an institution or network who either studied within that institution or network or were promoted within it via connections to other insiders. This phenomenon has previously been referred to as academic inbreeding. At the time, the term ``academic inbreeding'' was generally reasonable, as it was both semantically provocative and sufficient in describing the relatively simple situation of universities hiring their own graduates (Horta et al., 2010; Altbach et al., 2015). Because of its simplicity, it allowed actionable policy recommendations. It enabled researchers to run a regression of a binary inbred indicator against research output and to advise on the extent to which incumbents influence science. The questions that have arisen since have far outstripped the scope of that definition, particularly in the context of the EU where there are now a number of initiatives to make Europe a global destination for research talent. To attract talent, one needs to know more than who stays where they studied. One needs to know whether access is itself open.
+
+Recently, a much more fundamental question has arisen in the policy world, and it has proven to be a question of economics. More specifically, this question pertains to whether academic closure is the natural outcome of a system where everyone acts rationally and maximizes their own private interest by favoring the internal and well-connected candidates. What if the private benefit of exclusion results in a system which is not Pareto efficient, whilst at the same time maximising the private benefit of all or some of the academics? What are the assumptions and empirical patterns that describe such a system?
+
+To answer this question, we focus on the IZA@LISER network as a textbook example of institutionalised closure. It is an international network of some 2,000 economists in the field of labour economics, where no one actually applies to join. More specifically, the individual has to be nominated by an existing Research Fellow and have that nomination backed up by a second Fellow. Only complete nominations are considered by a committee of existing members (IZA@LISER Network, n.d.). This effectively separates scientific quality from access to scientific assessment, since a researcher with the requisite productivity and potential cannot simply walk in and apply. They have to be nominated by someone already in the network. The nomination criteria therefore restrict the pool of people who can be assessed and may automatically exclude a productive outsider who has no incumbent sponsors. The private benefits of such selective membership can thus be different from the social benefits of greater openness, making the IZA case a very clear instance in which to ask whether the decisions of a decentralised academic community lead to a socially sub-optimal level of openness.
+
+The paper makes three contributions. The first is theoretical. I show that a nomination rule turns the screening of outsiders into a public good for the incumbents. Each incumbent bears the full cost of screening an outsider (i.e. of evaluating an unconnected candidate) and only captures a fraction of the value that a strong member would add to the network. For a wide range of screening costs there will be no outsider nominated at all. Each incumbent will act in their own interest, and an alternative rule under which screening is collectively financed would make every incumbent strictly better off. Closure can be individually rational and collectively Pareto inefficient. The second contribution is empirical at the level of countries. I scrape the IZA network's full public directory, extract each member's workplace country, and merge it with World Bank data on research workforce, income, and research intensity. Membership grows less than proportionally with the national pool of potential candidates, follows the location of the incumbents, and new entry tracks the stock of incumbents one for one. The third contribution is empirical at the level of individuals. I collect the doctoral advisors of all Research Affiliates and build a comparison group of their classmates from the same doctoral programs and cohorts out of RePEc Genealogy. This separates two readings of closure that a country-level analysis cannot tell apart. One is favouritism, in which incumbents push their own students past equally good outsiders. The other is reach, in which incumbents evaluate fairly among the candidates they can see but can only see the programs and research systems around them. The evidence supports the second reading.
+
+\section{From inbreeding to closure}
+
+The empirical literature on academic inbreeding is almost entirely concerned with the consequences. The reason for this has been part of the social fabric of academia for decades. Defending incumbents as the most rational social and intellectual fit has been justified for a variety of reasons (e.g., the best-prepared candidate, the only candidate suitable for a specific position, the individual with the best teaching capacity, etc.). Hence, the literature needed a practical, grounded, and reasonable explanation as to why the practice has been problematic. This has led to productivity regressions, claims of a hierarchical and repressive order in academia, and multiple other politically and institutionally explosive statements, specifically targeted at national governments to address the practice explicitly.
+
+It has been shown that inbred faculty publish less and are less likely to engage with the wider academic community (Horta et al., 2010). Inbreeding is also a persistent feature of many national systems which have strong local labor markets (Altbach et al., 2015). The second wave of research, where the connections behind the binary indicators are themselves examined, exposes academic closure as a potentially problematic condition for science itself, because this time the network connections have contaminated not only the hiring process but also evaluations of scientific merit, academic publications and possibly even research agendas and grant funding. Candidates with connections are more likely to be promoted if those connections are on the promotion committee (Zinovyeva \& Bagues, 2015). Hiring in the French economics profession is both a function of skill and of network (Combes et al., 2008). Authors with social ties to an editor are more likely to get their work published in that editor's journal (Colussi, 2018), and editors who publish their colleagues' work are more likely to publish the work of those colleagues who are subsequently cited more (Laband \& Piette, 1994). Faculty hiring across departments follows a steep prestige hierarchy in which a small set of doctoral programs supplies most faculty (Clauset et al., 2015). Recognition in science is, of course, cumulative, and the advantage goes to those who are already visible (Merton, 1968), also known as the Matthew effect.
+
+The mentioned studies demonstrate the importance of connections, but they do not explain why a system which rewards connections remains stable over time, even when it generates collective inefficiencies. For that, we need the theory of clubs and the theory of public goods. A club regulates its membership according to the welfare of its members (Buchanan, 1965), while goods whose benefits are non-rival in consumption may be under-supplied when each member makes their own private decision (Samuelson, 1954). Hence, the argument that follows in the next sections is a fusion of these two. The quality of a research network is a club good for the incumbents and the information generated by screening an outsider is a public good within the club. In this framework, each incumbent has an incentive to favor connected candidates, whose admission may generate private benefits, with the cost of evaluating an unconnected candidate being borne individually and its potential benefits shared collectively. Under these conditions, academic closure can emerge as an individually rational equilibrium even when greater openness would make every incumbent better off.
+
+\section{The IZA@LISER nomination rule}
+
+IZA was set up in Bonn by the Deutsche Post Foundation in 1998 (IZA, n.d.). Following the closure of the Bonn institute at the end of 2025, the network and its activities have moved to the Luxembourg Institute of Socio-Economic Research (LISER) with effect from 1 January 2026 (IZA, 2025). There are two types of membership. Research Fellows are generally established researchers, and Research Affiliates are usually junior researchers just about to complete their doctorate (and who can then be promoted). Applications are not accepted. Current Fellows and IZA in-house researchers can nominate candidates in February each year. Each nomination must be supported by a second Fellow who will submit a separate letter of support, and the full nomination is then assessed by a rotating committee of members. Appointments are for five years and are renewable based on review (IZA@LISER Network, n.d.).
+
+Three features of the rule are important for what comes next. Entry requires an incumbent to act, and so an outsider's prospects will depend on whether some incumbent is prepared to invest in a nomination. The incumbent bears the cost (the letter, the recruitment of a second Fellow, and the timing of the window). The benefit of a good new member goes to the network as a whole in terms of the label, the discussion paper series, and the collaborations that it enables.
+
+\section{A model of nomination-based closure}
+
+\subsection{Setup}
+A network has $n \geq 1$ incumbents. In each round a candidate $j$ appears with research quality $q_j$ drawn from a distribution $F$ with full support on $[\underline{q}, \bar{q}]$. Admitting $j$ changes the value of the network by $v(q_j)$, where $v$ is continuous and strictly increasing with $v(\underline{q}) < 0 < v(\bar{q})$. A strong member raises the value of the label and a weak member dilutes it. This value is shared by all incumbents, so each receives $v(q_j)/n$. The committee admits a complete nomination if and only if $v(q_j) \geq 0$.
+
+Candidates come in two types. A connected candidate is a former student, coauthor or colleague of some incumbent $i$. That incumbent observes $q_j$ at no cost and enjoys a private patronage benefit $b \geq 0$ if $j$ is admitted, which captures reciprocity, the placement value of a student and the strength of one's position inside the network. An unconnected candidate has no such tie. An incumbent who wants to nominate such a candidate must first pay a screening cost $s > 0$ to learn $q_j$. Every nomination costs the nominator $k > 0$. Payoffs are additive, so each incumbent's decision is independent of what the others do.
+
+\subsection{Equilibrium}
+An incumbent nominates a connected candidate of quality $q$ if and only if $v(q) \geq 0$ and $v(q)/n + b \geq k$, that is, if $v(q) \geq \max\{0, n(k-b)\}$. Consider next an unconnected candidate. Having paid $s$, the incumbent nominates if and only if $v(q)/n \geq k$, so the expected value of screening is
+\begin{equation}
+\Phi_n = \frac{1}{n}\, \mathrm{E}\big[\max\{v(q) - nk, 0\}\big], \label{eq:phi}
+\end{equation}
+and the incumbent screens if and only if $s \leq \Phi_n$. Because $\Phi_n$ is strictly decreasing in $n$ and tends to zero, the private incentive to look at outsiders vanishes as the network grows.
+
+\begin{proposition}[Closure]\label{prop:closure}
+If $s > \Phi_n$, then in the unique equilibrium no unconnected candidate is screened or nominated, whatever the candidate's quality. A connected candidate of quality $q$ is admitted if and only if $v(q) \geq \max\{0, n(k-b)\}$. When $b \geq k$, every connected candidate who would pass the committee is admitted, while an unconnected candidate of the highest possible quality $\bar{q}$ is never admitted.
+\end{proposition}
+
+The proof follows directly from the two decision rules. The proposition states the distinction between merit and access in its sharpest form. Two candidates of identical quality face entirely different chances, and the difference is a tie to an incumbent.
+
+\subsection{Pareto inefficiency}
+Consider an alternative rule under which unconnected candidates may apply, the committee screens every application, and the screening cost is shared equally so that each incumbent pays $s/n$ per applicant. Connected candidates keep their existing channel. An outsider is admitted if and only if $v(q) \geq 0$. Even if every outsider applies, each incumbent's expected gain per applicant is
+\begin{equation}
+\frac{1}{n}\Big(\mathrm{E}\big[\max\{v(q), 0\}\big] - s\Big). \label{eq:open}
+\end{equation}
+
+\begin{proposition}[Individually rational, collectively inefficient]\label{prop:pareto}
+Let $\Phi_n < s < \mathrm{E}[\max\{v(q), 0\}]$. This interval is non-empty for every $n \geq 1$. Within it, every incumbent behaves optimally under the nomination rule and no outsider is admitted, while the open application rule makes every incumbent strictly better off, leaves connected candidates unaffected, and leaves outsiders weakly better off because applying is voluntary. The closure equilibrium is therefore Pareto dominated.
+\end{proposition}
+
+\begin{proof}
+For $n = 1$, $\Phi_1 = \mathrm{E}[\max\{v(q) - k, 0\}] < \mathrm{E}[\max\{v(q), 0\}]$ because $k > 0$ and $v(\bar{q}) > 0$. For $n \geq 2$, $\Phi_n \leq \mathrm{E}[\max\{v(q), 0\}]/n < \mathrm{E}[\max\{v(q), 0\}]$. The rest follows from Proposition~\ref{prop:closure} and expression \eqref{eq:open}.
+\end{proof}
+
+This is the answer to the question posed in the introduction. The nomination rule privatizes the cost of evaluating an outsider and socializes the benefit of admitting a good one. Each incumbent compares $s$ with a $1/n$ share of the value created, while the network as a whole would compare $s$ with all of it. The wedge grows with the size of the network. Patronage plays a different role. It explains why the insider channel keeps working while the outsider channel stays silent, and the inefficiency itself comes from the screening externality. Spillovers to non-members and the gains of admitted candidates themselves widen the gap between the closure equilibrium and the social optimum further, beyond what the Pareto argument requires.
+
+\subsection{Implications for the geography of membership}
+Let country $c$ contain $R_c$ potential candidates with quality distribution $F_c$, and $m_c$ incumbents. Each incumbent maintains ties to $\lambda$ potential candidates in his or her own research system, so a candidate in $c$ is connected with probability $\pi_c = \min\{1, \lambda m_c / R_c\}$. In the closure region of Proposition~\ref{prop:closure}, expected entry from $c$ is
+\begin{equation}
+E_c^{\text{closed}} = R_c\, \pi_c\, [1 - F_c(q^*)] = \lambda\, m_c\, [1 - F_c(q^*)] \quad \text{whenever } \lambda m_c < R_c, \label{eq:entry}
+\end{equation}
+which does not depend on $R_c$ once incumbency is given. Under open application with application rate $\theta$, $E_c^{\text{open}} = \theta R_c [1 - F_c(q^*)]$, proportional to $R_c$. The elasticity of entry with respect to the candidate pool is therefore zero under pure closure, one under open access, and between the two when both channels operate. Because incumbency accumulates, $m_{c,t+1} = (1-\delta) m_{c,t} + E_{c,t}$, the stock of members inherits the geography of the founding cohorts.
+
+Two testable implications follow. First, conditional on the quality of national research systems, the elasticity of membership with respect to the national research workforce should be below one (H1). Second, countries where the network's incumbency originated should be over-represented relative to their research capacity, and large research systems without historical incumbency should be under-represented (H2).
+
+\subsection{Dynamics, ties and further implications}\label{sec:dynamics}
+Suppose incumbents differ in their screening cost, with $s_i$ drawn from a distribution $G$. A share $G(\Phi_n)$ of incumbents still screens outsiders. If each incumbent meets unconnected candidates at rate $\omega$, outsider entry is $O_t = \omega\, n_t\, G(\Phi_{n_t})\,[1-F(q^*)]$, while connected entry is $C_t = \lambda \sum_c m_{c,t} [1 - F_c(q_C^*)]$, where $q_C^*$ solves $v(q) = \max\{0, n(k-b)\}$. With a common quality distribution and $\sum_c m_{c,t} = n_t$, the share of entrants who arrive through a tie is
+\begin{equation}
+\sigma_t = \frac{C_t}{C_t + O_t} = \frac{\lambda [1-F(q_C^*)]}{\lambda [1-F(q_C^*)] + \omega\, G(\Phi_{n_t}) [1-F(q^*)]}, \label{eq:sigma}
+\end{equation}
+which rises with network size because $\Phi_n$ falls. At founding there were no incumbents, so no entrant could arrive through a tie to one. As the network grows, the tie channel takes over, and this happens without any change in the behaviour of individual members. This yields a third prediction, that the share of entrants with an incumbent tie rises with the size of the network at the time of entry (H3).
+
+The model also separates two sources of closure that look alike in aggregate data. The first is favouritism, captured by the patronage benefit $b$. When $b > 0$, a connected candidate is nominated from the lower threshold $\max\{0, n(k-b)\}$ while an outsider who has been screened must clear $nk$. The second is reach, captured by the requirement that a candidate be observed at all, which in equation \eqref{eq:entry} depends on whether the candidate's research system contains incumbents. Four further predictions distinguish the two. If favouritism matters, then within the same doctoral program and cohort, members should be more likely than comparable non-members to have an incumbent as doctoral advisor (H4), and members admitted without a tie should be stronger at entry than members admitted with one (H5). If reach matters, then members who work in research systems with few incumbents should almost all have trained in systems with many (H6), and new entry from a country should scale with its stock of incumbents and not with its research workforce, so that the elasticity of entry is one with respect to $m_c$ and zero with respect to $R_c$ (H7). Path dependence of this kind, in which an early and partly accidental allocation is reproduced by later increasing returns, is a familiar mechanism in economics (Arthur, 1989).
+
+\section{Data and measurement}
+
+\subsection{Membership census}
+Membership data come from the public IZA@LISER directory, scraped in full on 22 October 2026. The scrape returned 2,336 unique profiles. An independent count from the directory's default view gives 2,337, so one profile without a listed institution was not captured in this snapshot. The sample contains 2,000 Research Fellows, 310 Research Affiliates and 26 Emeritus Fellows.
+
+The unit of geography is the country of the workplace listed in each profile, never nationality. Countries were coded in a fixed order of reliability. An institution dictionary resolves 1,617 members (69.2\%), the country domain of the public e-mail address 411 (17.6\%), close matches in the OpenAlex institution registry (Priem et al., 2022) 130 (5.6\%), and international organisations coded to their headquarters 88 (3.8\%). A further 8 members (0.3\%) rest on weak registry matches and 82 (3.5\%) remain unresolved. The analysis uses the 2,254 members with a coded country, spread over 54 countries. Fifty-five profiles carry an e-mail domain from a different country than the coded workplace, which is itself a trace of mobility.
+
+Country data come from the World Development Indicators (World Bank, 2026). The research workforce is the number of researchers in R\&D per million people multiplied by population. Income is GDP per capita at purchasing power parity in constant 2021 international dollars, and research intensity is R\&D expenditure as a share of GDP. The baseline uses the latest available value for each variable, so reference years differ across countries, with researcher counts ranging from 2005 to 2024. Fifty countries have complete data and contain 2,223 members.
+
+\subsection{Doctoral advisors of Research Affiliates}
+For each of the 310 Research Affiliates I searched for the doctoral advisor in RePEc Genealogy, dissertations, curricula vitae, university repositories and defence announcements. An advisor is identified for 212 affiliates. Each advisor name was then compared with the member list, allowing for accents, initials and middle names. Advisors who are not in the current directory may still have been members in the past, so an advisor tie measured this way is a lower bound on ties to the network.
+
+\subsection{Classmates from RePEc Genealogy}
+To build a comparison group I located each affiliate's doctoral department in RePEc. Departments are taken from the affiliate's own Genealogy page (115 affiliates), from another affiliate who studied at the same institution (64), or by looking the institution up in the IDEAS department rankings (99). A manual check of the ranking lookups against the EDIRC page titles shows that 26 of them point to the wrong university, typically because the lookup matched a place name (Columbia University was assigned to the University of Missouri in Columbia, Missouri). These affiliates are left without a department, which leaves 252 affiliates with a usable department. For every department, the EDIRC alumni list gives all RePEc-registered graduates with their graduation year. I keep graduates who finished within one year of an affiliate from the same department, drop the alumni lists that were fetched only because of a wrong assignment, and read each remaining graduate's advisors from Genealogy and fields from IDEAS. This gives 558 classmates, of whom 486 list an advisor. Fields come from NEP, the RePEc announcement service, which assigns each working paper to field reports. A classmate counts as a labour economist if at least one paper was announced in NEP-LAB (54 classmates). A broad definition adds labour markets, education, migration, demography, health, gender and ageing (138 classmates). Twenty-eight classmates are themselves IZA Fellows.
+
+All names are matched to the member list with one rule set. The rule set reproduces 180 of the 181 manual advisor matches in the advisor workbook and none of its 159 non-matches. Advisors read from Genealogy agree with the workbook for 61 of the 62 affiliates whose advisor came from Genealogy, and the membership status of the advisor agrees for 94 of the 96 affiliates for whom both sources exist.
+
+\subsection{Students of member advisors and publication records}
+RePEc Genealogy also lists the students of each advisor. Of the 138 members who supervised an affiliate, 111 have a Genealogy page, and their pages list 632 advisor and student links from 1998 onwards. Coverage is incomplete because entries are added by students and advisors themselves. Publication and citation records come from OpenAlex (Priem et al., 2022), which matches 282 of the 310 affiliates by name and institution.
+
+\section{Empirical strategy}
+
+I estimate count models of the form
+\begin{equation}
+\mathrm{E}[M_c \mid X_c] = \exp\big(\alpha + \beta \log R_c + \gamma \log Y_c + \rho\, RD_c\big), \label{eq:count}
+\end{equation}
+where $M_c$ is the number of members working in country $c$, $R_c$ the research workforce, $Y_c$ GDP per capita and $RD_c$ research intensity. The coefficient $\beta$ is the elasticity of membership with respect to the research workforce, which is the object of H1. Under open access with comparable quality, $\beta = 1$. I report a Poisson baseline without research intensity, a Poisson and a negative binomial model with it, and a Poisson model that imposes $\beta = 1$ through an offset, so that the remaining coefficients describe membership per researcher. Standard errors are HC3 for the Poisson models (MacKinnon \& White, 1985) and HC0 for the negative binomial (Cameron \& Trivedi, 2013). Stars in Tables~\ref{tab:main} and \ref{tab:sens} use Benjamini and Hochberg adjusted $p$-values across all slope coefficients of the four baseline models (Benjamini \& Hochberg, 1995). The test of H1 is a robust Wald test of $\beta = 1$. For H2, I compare each country's observed membership with the prediction of the negative binomial model.
+
+For H4 I stack affiliates with their non-member classmates and estimate a one-way fixed effects linear probability model,
+\begin{equation}
+A_i = \alpha_{g(i)} + \delta\, T_i + \textstyle\sum_{k=2}^{3} \gamma_k\, \mathbf{1}[n_i = k] + \varepsilon_i, \label{eq:h4}
+\end{equation}
+where $A_i$ equals one if any advisor of person $i$ is in the IZA directory, $T_i$ equals one for Research Affiliates, $g(i)$ is the cell formed by the doctoral department and a fixed three-year graduation cohort (1996 to 1998, 1999 to 2001 and so on), and $n_i$ is the number of advisors capped at three. The fixed effects compare each affiliate only with classmates from the same program and period, and only cells that contain both groups contribute. The coefficient $\delta$ measures excess connectedness. Under favouritism $\delta > 0$. The advisor count is controlled for because two advisors mechanically raise the chance that one is a member. Standard errors are clustered by department. The pre-specified main version uses NEP-LAB classmates and the advisors recorded in the advisor workbook. Robustness versions use the broad field definition, cohort bins shifted by one year, Genealogy advisors for both groups, and the same field filter for affiliates as for classmates. I also report the average of the within-cell gaps weighted by the number of affiliates, with a cluster bootstrap over departments, and a conditional logit. A reverse version regresses membership $M_i$ on $A_i$ within the same cells for everyone in the RePEc frame,
+\begin{equation}
+M_i = \alpha_{g(i)} + \theta\, A_i + \textstyle\sum_{k=2}^{3} \gamma_k\, \mathbf{1}[n_i = k] + \varepsilon_i, \label{eq:reverse}
+\end{equation}
+so that $\theta$ is the membership premium of an incumbent advisor relative to one's own classmates.
+
+For H5 I regress publication outcomes $y_i$ of affiliates on an indicator $U_i$ for having no advisor in the directory, with graduation-year fixed effects and HC1 standard errors. Under favouritism the coefficient on $U_i$ is positive. For H7 I estimate Poisson models of the number of Research Affiliates in a country on the log number of Research Fellows there and the log research workforce, with HC3 standard errors.
+
+\section{Results}
+
+\subsection{Concentration}
+Membership is highly concentrated. The United States, the United Kingdom and Germany account for 55.8\% of coded members, and the ten largest countries for 80.2\%. The Herfindahl index across countries is 0.147, equivalent to fewer than seven equally sized countries. Across the 50 countries with researcher data, the Gini coefficient of membership is 0.77, against 0.73 for the research workforce, so membership is somewhat more concentrated than the capacity it might be expected to follow.
+
+Table~\ref{tab:rep} reports representation ratios, defined as a country's share of members divided by its share of researchers across the same 50 countries. A ratio of one means that a country is represented in proportion to its research workforce. The United Kingdom (4.06), Denmark (4.31), Switzerland (3.79), Italy (3.44) and the Netherlands (3.34) are strongly over-represented, and Germany (2.28) and the United States (2.07) hold roughly twice their proportional share. Luxembourg, the network's new host, has 28 members and a ratio of 35.5. At the other end, China, Russia, Korea and Japan hold between 4\% and 9\% of the membership their research workforce would imply.
+
+\begin{table}[htbp]
+\centering
+\caption{IZA@LISER membership and research capacity, selected countries}\label{tab:rep}
+\begin{threeparttable}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+ & Members & Share (\%) & Per million & Per 10,000 & Representation \\
+ & & & population & researchers & ratio \\
+\midrule
+United States & 746 & 33.1 & 2.18 & 4.42 & 2.07 \\
+United Kingdom & 270 & 12.0 & 3.89 & 8.69 & 4.06 \\
+Germany & 241 & 10.7 & 2.89 & 4.87 & 2.28 \\
+Italy & 124 & 5.5 & 2.10 & 7.37 & 3.44 \\
+France & 94 & 4.2 & 1.37 & 2.55 & 1.19 \\
+Netherlands & 85 & 3.8 & 4.70 & 7.16 & 3.34 \\
+Australia & 77 & 3.4 & 2.79 & 6.10 & 2.85 \\
+Canada & 74 & 3.3 & 1.78 & 3.16 & 1.48 \\
+Denmark & 49 & 2.2 & 8.15 & 9.23 & 4.31 \\
+Spain & 48 & 2.1 & 0.97 & 2.66 & 1.24 \\
+Sweden & 48 & 2.1 & 4.53 & 5.08 & 2.37 \\
+Switzerland & 45 & 2.0 & 4.95 & 8.10 & 3.79 \\
+Norway & 31 & 1.4 & 5.52 & 7.42 & 3.46 \\
+Luxembourg & 28 & 1.2 & 40.76 & 76.06 & 35.53 \\
+China & 23 & 1.0 & 0.02 & 0.08 & 0.04 \\
+Japan & 14 & 0.6 & 0.11 & 0.20 & 0.09 \\
+Korea & 9 & 0.4 & 0.17 & 0.18 & 0.09 \\
+India & 12 & 0.5 & 0.01 & 0.32 & 0.15 \\
+Russia & 3 & 0.1 & 0.02 & 0.08 & 0.04 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \emph{Note.} Share is relative to the 2,254 members with a coded workplace country. The representation ratio is the country's share of members divided by its share of researchers in R\&D across the 50 countries with complete data (2,223 members). Researchers are researchers per million people multiplied by population, latest available year.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Concentration across institutions is much weaker. The 2,336 members work at 789 distinct institutions, 48.5\% of which host a single member, and the ten largest employers together account for 9.8\% of members. The largest is the World Bank with 50 members, followed by the London School of Economics, University College London, Cornell University and the University of Bonn. Closure in this network therefore works through ties that cross institutions within national and linguistic research systems, which is how the model treats them, and no small group of departments holds a large block of seats.
+
+\subsection{Membership and research capacity}
+Table~\ref{tab:main} reports the main estimates. The Poisson models show severe overdispersion, with a Pearson dispersion of about 34, and the negative binomial reduces it to 1.16 and lowers the AIC from 1,650 to 399. I therefore treat the negative binomial as the preferred specification. Its elasticity with respect to the research workforce is 0.63, with a 95\% confidence interval from 0.41 to 0.85. The hypothesis of proportional access, $\beta = 1$, is rejected ($z = -3.24$, $p = 0.001$). The Poisson point estimates of 0.85 and 0.89 are also below one, but their standard errors are about twice as large and they cannot reject proportionality. Imposing $\beta = 1$ through an offset worsens the Poisson fit, with the AIC rising by 30 points relative to the unrestricted model.
+
+\begin{table}[htbp]
+\centering
+\caption{Membership and national research capacity}\label{tab:main}
+\begin{threeparttable}
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & (1) & (2) & (3) & (4) \\
+ & Poisson & Poisson & Neg. binomial & Poisson offset \\
+\midrule
+log researchers & 0.850\sym{***} & 0.886\sym{***} & 0.633\sym{***} & 1 (fixed) \\
+ & (0.201) & (0.250) & (0.113) & \\
+log GDP per capita & 1.969\sym{***} & 2.027\sym{**} & 1.225\sym{***} & 2.173\sym{***} \\
+ & (0.709) & (0.796) & (0.325) & (0.672) \\
+R\&D share of GDP & & $-0.082$ & 0.077 & $-0.193$ \\
+ & & (0.342) & (0.165) & (0.187) \\
+\midrule
+Wald $z$ for $\beta = 1$ & $-0.75$ & $-0.45$ & $-3.24$ & \\
+$p$ for $\beta = 1$ & 0.456 & 0.650 & 0.001 & \\
+Countries & 50 & 50 & 50 & 50 \\
+AIC & 1,656.4 & 1,650.0 & 398.7 & 1,680.2 \\
+Pearson dispersion & 33.68 & 34.29 & 1.16 & 37.99 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \emph{Note.} Dependent variable is the number of members working in the country. Robust standard errors in parentheses, HC3 for Poisson and HC0 for negative binomial models. Stars use Benjamini and Hochberg adjusted $p$-values across all slope coefficients of the four models, with \sym{***} $p < 0.01$, \sym{**} $p < 0.05$, \sym{*} $p < 0.10$. The $\beta = 1$ test is a robust Wald test. Constants are not reported.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Income has a strong and stable association with membership. A 1\% higher GDP per capita goes with between 1.2\% and 2.2\% more members, depending on the model. Research intensity adds nothing once workforce and income are controlled for, with small and imprecise coefficients of both signs. Membership tracks the size and wealth of research systems, and research spending relative to output adds no information.
+
+Table~\ref{tab:sens} reports two sensitivity checks. Excluding the United States, the United Kingdom and Germany, which hold over half of all members, lowers the elasticity to about 0.51 in both the Poisson and the negative binomial models, and both now reject $\beta = 1$. Using macroeconomic values from a single common year, 2021, leaves 44 countries and gives a negative binomial elasticity of 0.68, again significantly below one, while the Poisson estimate moves to 0.96 with a wide confidence interval. The sub-proportional elasticity in the preferred specification survives both checks.
+
+\begin{table}[htbp]
+\centering
+\caption{Sensitivity of the research workforce elasticity}\label{tab:sens}
+\begin{threeparttable}
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Top three excluded} & \multicolumn{2}{c}{Common year 2021} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & Poisson & Neg. binomial & Poisson & Neg. binomial \\
+\midrule
+log researchers & 0.512\sym{***} & 0.518\sym{***} & 0.958\sym{***} & 0.681\sym{***} \\
+ & (0.158) & (0.115) & (0.303) & (0.116) \\
+log GDP per capita & 1.345\sym{***} & 1.247\sym{***} & 2.309\sym{**} & 1.547\sym{***} \\
+ & (0.485) & (0.306) & (0.882) & (0.381) \\
+R\&D share of GDP & $-0.133$ & $-0.056$ & $-0.135$ & $-0.040$ \\
+ & (0.257) & (0.174) & (0.334) & (0.168) \\
+\midrule
+Wald $z$ for $\beta = 1$ & $-3.09$ & $-4.19$ & $-0.14$ & $-2.75$ \\
+$p$ for $\beta = 1$ & 0.002 & $<$0.001 & 0.890 & 0.006 \\
+Countries & 47 & 47 & 44 & 44 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \emph{Note.} Top three excluded drops the United States, the United Kingdom and Germany. Common year uses 2021 values for all covariates. Each pair of columns forms its own Benjamini and Hochberg adjustment family. Robust standard errors in parentheses as in Table~\ref{tab:main}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Where membership departs from capacity}
+Figure~\ref{fig:op} plots observed against predicted membership from the negative binomial model. Among countries with a meaningful number of members, the largest positive deviations are the United Kingdom, with 3.9 times its predicted membership, Italy (3.0), Luxembourg (2.7), the United States (2.3), Germany (2.1) and Australia (1.9). The largest negative deviations are Russia (0.06), Korea (0.08), Japan (0.13), Singapore (0.13), China (0.21), Hong Kong (0.21) and Poland (0.22). Japan, Korea and China together have a predicted membership of 330 and an observed membership of 46.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{fig_observed_predicted.pdf}
+\caption{Observed and predicted membership by country, negative binomial model with research workforce, GDP per capita and R\&D intensity. Both axes on log scale. The dashed line marks equality.}\label{fig:op}
+\end{figure}
+
+This pattern is what H2 describes. Germany is the country where the network was founded and where its incumbency was built for more than a quarter of a century, and Luxembourg is the country that now hosts it. The Anglo-American core of applied labour economics is over-represented beyond what its size and wealth predict. The large research systems of East Asia and Russia, which entered the international economics profession later and hold few historical incumbents, are far below their predicted membership.
+
+\subsection{Advisor ties of Research Affiliates}
+Among the 212 Research Affiliates with an identified advisor, 143 (67.5\%, 95\% CI 61.1\% to 73.8\%) have at least one advisor in the current directory, and 94 (44.3\%) have all their advisors listed. Missing advisors do not change the order of magnitude. If all 98 affiliates without an identified advisor were unconnected, the share would be 46.1\% of all affiliates, and if all were connected it would be 77.7\%. Since the advisor is only one of the ties the model counts, these shares are lower bounds on connectedness.
+
+The 143 connected affiliates are linked to 138 distinct members through 181 advisor links. Of these members, 51 work in the United States, 22 in Germany and 13 in the United Kingdom, so 62.3\% are in the three core countries. 136 of the 138 work in Western Europe, North America or Australia, and the remaining two work in Israel and Poland. None works in China, Japan, Korea, Russia, India or Latin America, although Table~\ref{tab:rep} shows that the network has members in several of these countries. Thirty-one members supervised more than one current affiliate, up to five each.
+
+The doctoral stage is where these ties form. Of the 252 affiliates with a usable doctoral department, 249 obtained the doctorate in Western Europe, North America or Australia, and the other three in Chile and Israel. Twenty-one affiliates work outside that group of countries (international organisations excluded). Sixteen of them have a usable doctoral department, and 15 of those trained inside it. The share with an incumbent advisor hardly depends on where affiliates work now. It is 67.8\% for affiliates in the United States, the United Kingdom and Germany ($n = 115$), 68.7\% elsewhere in the West ($n = 83$) and 63.6\% in the rest of the world ($n = 11$). These patterns are what H6 describes. Researchers from systems with few incumbents enter the network after passing through a doctoral program in a system with many. Advisors are identified for 71.2\% of affiliates working in the West and for 52.4\% of those working elsewhere, so the known sample leans towards the core.
+
+The connected share by doctoral cohort is 63.3\% up to 2017, 67.3\% in 2018 and 2019, 56.8\% in 2020 and 2021, 62.8\% in 2022 and 2023, and 90.0\% in 2024 and 2025 ($n = 20$). A logit on the graduation year gives a slope of 0.075 (SE 0.049, $p = 0.128$). The current list of affiliates cannot test H3, because affiliates who were promoted to Fellow have left it, so the older cohorts that remain are a selected group. A test of H3 requires entry dates for all members.
+
+\subsection{Excess connectedness}
+Table~\ref{tab:h4} reports the fixed effects estimates of equation \eqref{eq:h4}. In the pre-specified main version in column (1), 50.0\% of affiliates and 64.0\% of their NEP-LAB classmates have an incumbent advisor. Within cells, affiliates are 20.0 percentage points less likely to have one, with a standard error of 13.4 points ($p = 0.147$). The sample is small, with 24 affiliates and 25 classmates in 19 cells from 18 departments, and the upper end of the confidence interval is 6.3 points. The broad field definition in column (2) more than doubles the sample to 54 affiliates and 70 classmates in 40 cells, and the estimate is $-0.007$ (SE 0.102), with a confidence interval from $-0.206$ to 0.193. Shifting the cohort bins by one year (column 3), reading advisors from Genealogy for both groups (columns 4 and 6), and applying the same field filter to affiliates (column 5) leave every estimate at or below zero and none significantly different from it. Dropping the departments found through the ranking lookup leaves column (1) unchanged, because none of the 73 retained ranking assignments has NEP-LAB classmates in its cell. Without the advisor-count control the main estimate is $-0.128$ (SE 0.132) and the broad estimate is 0.020 (SE 0.093). The coefficient on two advisors is positive throughout, as expected, and significant in columns (1) and (3).
+
+\begin{table}[htbp]
+\centering
+\caption{Excess connectedness of Research Affiliates relative to their classmates}\label{tab:h4}
+\begin{threeparttable}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+ & Main & Broad & Shifted & Genealogy & Same field & Broad field, \\
+ & NEP-LAB & field & cohort bins & advisors & filter & Genealogy \\
+\midrule
+Research Affiliate & $-0.200$ & $-0.007$ & $-0.189$ & $-0.145$ & $-0.465$ & $-0.003$ \\
+ & (0.134) & (0.102) & (0.150) & (0.156) & (0.256) & (0.121) \\
+Two advisors & 0.404\sym{**} & 0.064 & 0.384\sym{**} & 0.264 & 0.558 & 0.086 \\
+ & (0.171) & (0.138) & (0.155) & (0.223) & (0.418) & (0.178) \\
+Three or more advisors & & 0.399 & & & & \\
+ & & (0.353) & & & & \\
+\midrule
+Cell fixed effects & Yes & Yes & Yes & Yes & Yes & Yes \\
+95\% CI & [$-0.46$, 0.06] & [$-0.21$, 0.19] & [$-0.48$, 0.10] & [$-0.45$, 0.16] & [$-0.97$, 0.04] & [$-0.24$, 0.23] \\
+IZA advisor share, affiliates & 0.500 & 0.630 & 0.483 & 0.500 & 0.400 & 0.606 \\
+IZA advisor share, classmates & 0.640 & 0.586 & 0.625 & 0.600 & 0.571 & 0.571 \\
+Affiliates & 24 & 54 & 29 & 16 & 5 & 33 \\
+Classmates & 25 & 70 & 24 & 20 & 7 & 56 \\
+Cells & 19 & 40 & 20 & 14 & 5 & 29 \\
+Departments (clusters) & 18 & 33 & 20 & 14 & 5 & 27 \\
+$R^2$ & 0.615 & 0.471 & 0.514 & 0.581 & 0.450 & 0.481 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \emph{Note.} Linear probability models of equation \eqref{eq:h4}. The dependent variable equals one if any doctoral advisor is in the IZA directory. Classmates are RePEc-registered non-members from the same department who graduated in the same three-year cohort and list an advisor in RePEc Genealogy. Cells are department times three-year cohort, starting in 1996 (1995 in column 3). Column (1) uses NEP-LAB classmates and the advisors in the advisor workbook. Column (2) uses the broad labour field (NEP-LAB, LMA, EDU, MIG, DEM, HEA, GEN, AGE). Column (4) reads affiliates' advisors from Genealogy. Column (5) also requires a NEP-LAB paper for affiliates. Column (6) combines (2) and (4). The omitted category is one advisor. The IZA advisor shares are raw shares in the estimation sample. Standard errors clustered by department in parentheses, with \sym{***} $p < 0.01$, \sym{**} $p < 0.05$, \sym{*} $p < 0.10$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Table~\ref{tab:h4alt} confirms the pattern with other estimators. Weighting each affiliate equally gives a gap of $-0.208$ in the main sample and $-0.030$ in the broad sample, with bootstrap intervals that include zero. The conditional logit uses only cells in which the outcome varies, 8 in the main sample and 21 in the broad one, and neither coefficient is distinguishable from zero. The reverse model of equation \eqref{eq:reverse} asks whether a graduate supervised by a member is more likely to become a member than a classmate supervised by someone else. In the broad field it is not ($\theta = -0.031$, SE 0.153, 77 graduates in 23 cells). In the raw data 43.2\% of graduates with an incumbent advisor and 39.2\% of graduates without one are members. The NEP-LAB version rests on 17 graduates in 6 cells and is too small to interpret.
+
+\begin{table}[htbp]
+\centering
+\caption{Excess connectedness, alternative estimators and the reverse model}\label{tab:h4alt}
+\begin{threeparttable}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{Equal weight per affiliate} & \multicolumn{2}{c}{Conditional logit} & \multicolumn{2}{c}{Reverse model} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & NEP-LAB & Broad & NEP-LAB & Broad & NEP-LAB & Broad \\
+\midrule
+Research Affiliate & $-0.208$ & $-0.030$ & $-0.747$ & 0.112 & & \\
+ & (0.124) & (0.079) & (0.748) & (0.450) & & \\
+IZA advisor & & & & & $-0.505$\sym{*} & $-0.031$ \\
+ & & & & & (0.239) & (0.153) \\
+Two advisors & & & & & 0.658\sym{*} & 0.306\sym{***} \\
+ & & & & & (0.296) & (0.109) \\
+\midrule
+95\% interval & [$-0.43$, 0.06] & [$-0.18$, 0.12] & & & & \\
+Informative cells & 19 & 40 & 8 & 21 & 6 & 23 \\
+Observations & 49 & 124 & 49 & 124 & 17 & 77 \\
+Members in sample & & & & & 8 & 30 \\
+$R^2$ & & & & & 0.504 & 0.384 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \emph{Note.} Equal weight per affiliate is the average within-cell gap in the share with an IZA advisor, weighted by the number of affiliates in the cell, with a cluster bootstrap over departments (999 draws, standard error in parentheses, percentile interval). The conditional logit conditions on cells and reports a log-odds coefficient. The reverse model is equation \eqref{eq:reverse} for all RePEc-registered graduates of the cells, members and non-members, with the same field filter on both groups, clustered by department. \sym{***} $p < 0.01$, \sym{**} $p < 0.05$, \sym{*} $p < 0.10$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The students of member advisors tell a consistent story. Leaving out the affiliates through whom each advisor entered the sample, the Genealogy pages of 58 advisors list 288 students in the broad labour field, and 39.2\% of them are members, almost all of them Fellows. This figure has no like-for-like baseline and is not used as a test. It does show that the students of incumbents enter the network often. The classmate comparison shows that students of other advisors in the same programs enter about as often.
+
+\subsection{Quality at entry}
+Table~\ref{tab:h5} compares the 56 affiliates without an incumbent advisor with the 107 who have one, within graduation cohorts. Under favouritism the unconnected affiliates should be stronger, because they had to clear the higher threshold $nk$. They are not. Their total works are 0.23 log points lower (SE 0.15), their citations 0.25 log points lower (SE 0.31), and their h-index 2.0 lower (SE 1.1, $p = 0.080$). Works and citations up to two years after the doctorate, closer to the time of entry, show no difference either. Median works are 27 in both groups and median citations 167 and 175. The data show no outsider premium, and the upper ends of the confidence intervals are small (0.08 log points for works and 0.22 for the h-index). This is consistent with a patronage benefit $b$ close to zero.
+
+\begin{table}[htbp]
+\centering
+\caption{Publication record of affiliates with and without an incumbent advisor}\label{tab:h5}
+\begin{threeparttable}
+\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+ & (1) & (2) & (3) & (4) & (5) \\
+ & log(1+works) & log(1+citations) & h-index & log(1+works) & log(1+citations) \\
+ & total & total & & to PhD + 2 & to PhD + 2 \\
+\midrule
+No incumbent advisor & $-0.226$ & $-0.245$ & $-1.976$\sym{*} & $-0.146$ & $-0.195$ \\
+ & (0.154) & (0.313) & (1.121) & (0.169) & (0.345) \\
+\midrule
+Graduation-year fixed effects & Yes & Yes & Yes & Yes & Yes \\
+Mean, connected & 3.26 & 4.98 & 7.30 & 2.75 & 4.75 \\
+Mean, unconnected & 3.19 & 5.02 & 6.48 & 2.62 & 4.73 \\
+Affiliates & 163 & 163 & 163 & 154 & 154 \\
+Unconnected & 56 & 56 & 56 & 50 & 50 \\
+$R^2$ & 0.329 & 0.259 & 0.238 & 0.117 & 0.170 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \emph{Note.} OLS for Research Affiliates with an identified advisor, a graduation year and an OpenAlex author record. Columns (4) and (5) count works and citations in the years up to two years after the doctorate and are missing when the OpenAlex yearly counts do not reach back to the doctorate. HC1 standard errors in parentheses, with \sym{***} $p < 0.01$, \sym{**} $p < 0.05$, \sym{*} $p < 0.10$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Incumbency and entry across countries}
+Table~\ref{tab:h7} turns to H7. Across the 57 countries in which members work, the elasticity of the number of Research Affiliates with respect to the number of Fellows is 1.026 (SE 0.038), with a Pearson dispersion of 1.01. No country has an affiliate without also having a Fellow. For the 19 countries of Table~\ref{tab:rep}, where the research workforce is known, the research workforce alone has an imprecise elasticity of 0.44. Once Fellows are included, the elasticity with respect to Fellows is 0.98 (SE 0.10) and the elasticity with respect to the research workforce is $-0.006$ (SE 0.080). This is the pattern of equation \eqref{eq:entry}, with entry proportional to incumbents and independent of the candidate pool once incumbency is given. Fellows also measure the size of a country's labour economics community, which an all-discipline researcher count does not, so part of this coefficient reflects field size. The replication file estimates the same model for all World Bank countries with complete data.
+
+\begin{table}[htbp]
+\centering
+\caption{Research Affiliates, incumbent Fellows and research capacity by country}\label{tab:h7}
+\begin{threeparttable}
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & (1) & (2) & (3) & (4) \\
+ & All countries & Table 1 countries & Table 1 countries & Table 1 countries \\
+\midrule
+log Fellows & 1.026\sym{***} & 0.979\sym{***} & & 0.984\sym{***} \\
+ & (0.038) & (0.049) & & (0.096) \\
+log researchers & & & 0.441 & $-0.006$ \\
+ & & & (0.411) & (0.080) \\
+\midrule
+Countries & 57 & 19 & 19 & 19 \\
+Research Affiliates & 299 & 274 & 274 & 274 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \emph{Note.} Poisson models of the number of Research Affiliates working in a country. International organisations are excluded. Table 1 countries are the 19 countries of Table~\ref{tab:rep}, with researchers recovered from the members and members per 10,000 researchers reported there. HC3 standard errors in parentheses, with \sym{***} $p < 0.01$, \sym{**} $p < 0.05$, \sym{*} $p < 0.10$. Constants are not reported.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Discussion}
+
+The theoretical and empirical findings point to the same institutional mechanism, and the individual-level evidence makes it more specific than the country-level evidence alone could. Nomination gives incumbents control over which candidates reach evaluation, while the cost of identifying promising outsiders falls on individual sponsors. The resulting allocation can perpetuate the network's established geography even as research capacity expands elsewhere. The sub-proportional membership elasticity, the over-representation of countries associated with the network's historical core and the one-for-one relation between new affiliates and existing Fellows provide an empirical illustration of this process.
+
+What the individual data add is a distinction between two channels. If incumbents favoured their own students, affiliates would be more connected than their classmates and unconnected affiliates would be stronger. Neither holds. Within the same programs and cohorts, labour economists who are not members have an incumbent advisor about as often as members do, and members admitted without an advisor tie are no stronger than those admitted with one. Nominations look fair relative to the pool of candidates that incumbents see. The pool itself is the problem. It is drawn from the doctoral programs and research systems where incumbents already work, so that almost every affiliate trained in the West and the affiliates who now work in under-represented countries trained there too. Closure in this network works through the reach of incumbents and not through favouritism. In the language of the model, the data are consistent with a patronage benefit $b$ close to zero and a screening externality that keeps unconnected research systems out of view.
+
+The mechanism resembles a fallacy of composition. For a single advisor, nominating a strong student whose quality one already knows is a sensible form of quality control, and the classmate comparison suggests it is practised fairly. Summed over thousands of incumbents and a rapidly growing global profession, the same rule produces a different result. As the network grows, the private return to screening an unconnected candidate falls, the outsider channel narrows, and entry increasingly follows existing doctoral ties. At founding the network had no incumbents, so this channel did not yet exist. Today two thirds of Research Affiliates with an identified advisor have at least one advisor among the incumbents, and almost all of those advisors work in a handful of Western research systems. Talent trained in emerging research systems reaches the network mainly by first passing through a doctoral program in its historical core. No single nomination is unfair, and the bias appears only at the level of the network.
+
+The empirical design has limits. The country analysis cannot isolate nomination effects from differences in field specialization, language or research quality. Researcher counts cover all disciplines, sometimes using older observations, and the snapshot contains neither zero-member countries nor individual nomination histories. The advisor of an affiliate is not necessarily the person who nominated the affiliate. The classmate samples are small and their confidence intervals wide. The broad-field estimate rules out excess connectedness above about 20 percentage points, and the main estimate rests on 49 people. Classmates are RePEc-registered economists who list their advisors, a research-active and probably network-adjacent group, and non-members include candidates who were never nominated as well as candidates who were nominated and declined. Twenty-six affiliates were dropped because their department could not be identified correctly. A test of the dynamic prediction H3 requires entry dates for all members.
+
+The scale of these imbalances matters for network governance. IZA@LISER membership is concentrated in a small group of countries and is systematically less responsive to research capacity than an open-access benchmark predicts. Because candidates require sponsorship before evaluation, existing members occupy a pivotal position in determining the network's future composition.
+
+The policy implication follows from the source of the inefficiency, and the individual evidence sharpens it. Rules that police favouritism would change little, because there is little favouritism to police. If closure comes from the private cost of screening outsiders and from the limited reach of incumbents, the remedy is to make screening a collective task. An open application track evaluated by the existing committee, with the cost of review carried by the network, would leave the insider channel intact and add an outsider channel that every incumbent should welcome in expectation. Such a reform is cheap relative to the value it can unlock, and it speaks directly to the European objective of attracting global research talent. A network that wants to be a magnet for talent cannot require talent to know someone first.
+
+\section{Conclusion}
+
+Academic closure need not rest on bad intentions. In the model developed here, every incumbent behaves rationally, the committee admits only good candidates, and the network still excludes every outsider whom no incumbent has an incentive to evaluate. The system is effective for each academic and ineffective for the field. The IZA@LISER Network offers a concrete illustration. In the preferred specification, membership grows less than proportionally with national research capacity, new affiliates follow the stock of existing Fellows one for one, and the geography of over- and under-representation closely follows the network's institutional history. At the level of individuals, affiliates are no more connected than their own classmates and unconnected affiliates are not stronger, so nominations look fair within the pool that incumbents can see. The pool is what is closed. Opening applications and financing screening collectively would address the incentive problem identified by the model.
+
+\renewcommand{\refname}{References}
+\section*{References}
+\begin{list}{}{\leftmargin=1.5em \itemindent=-1.5em \itemsep=2pt \parsep=0pt}\small
+\item Altbach, P. G., Yudkevich, M., \& Rumbley, L. E. (2015). Academic inbreeding: Local challenge, global problem. In M. Yudkevich, P. G. Altbach, \& L. E. Rumbley (Eds.), \emph{Academic inbreeding and mobility in higher education: Global perspectives} (pp. 1--16). Palgrave Macmillan. \url{https://doi.org/10.1057/9781137461254_1}
+\item Arthur, W. B. (1989). Competing technologies, increasing returns, and lock-in by historical events. \emph{The Economic Journal, 99}(394), 116--131. \url{https://doi.org/10.2307/2234208}
+\item Benjamini, Y., \& Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. \emph{Journal of the Royal Statistical Society Series B: Statistical Methodology, 57}(1), 289--300. \url{https://doi.org/10.1111/j.2517-6161.1995.tb02031.x}
+\item Buchanan, J. M. (1965). An economic theory of clubs. \emph{Economica, 32}(125), 1--14. \url{https://doi.org/10.2307/2552442}
+\item Cameron, A. C., \& Trivedi, P. K. (2013). \emph{Regression analysis of count data} (2nd ed.). Cambridge University Press. \url{https://doi.org/10.1017/CBO9781139013567}
+\item Clauset, A., Arbesman, S., \& Larremore, D. B. (2015). Systematic inequality and hierarchy in faculty hiring networks. \emph{Science Advances, 1}(1), Article e1400005. \url{https://doi.org/10.1126/sciadv.1400005}
+\item Colussi, T. (2018). Social ties in academia: A friend is a treasure. \emph{The Review of Economics and Statistics, 100}(1), 45--50. \url{https://doi.org/10.1162/REST_a_00666}
+\item Combes, P.-P., Linnemer, L., \& Visser, M. (2008). Publish or peer-rich? The role of skills and networks in hiring economics professors. \emph{Labour Economics, 15}(3), 423--441. \url{https://doi.org/10.1016/j.labeco.2007.04.003}
+\item Horta, H., Veloso, F. M., \& Grediaga, R. (2010). Navel gazing: Academic inbreeding and scientific productivity. \emph{Management Science, 56}(3), 414--429. \url{https://doi.org/10.1287/mnsc.1090.1109}
+\item IZA@LISER Network. (n.d.). \emph{Membership}. Retrieved October 22, 2026, from \url{https://www.iza.org/netzwerk/membership}
+\item IZA. (n.d.). \emph{History}. Retrieved October 22, 2026, from \url{https://www.iza.org/en/about-us/history}
+\item IZA. (2025, August 26). \emph{IZA network finds new home at Luxembourg's LISER}. \url{https://newsroom.iza.org/en/archive/news/iza-network-finds-new-home-at-luxembourgs-liser}
+\item Laband, D. N., \& Piette, M. J. (1994). Favoritism versus search for good papers: Empirical evidence regarding the behavior of journal editors. \emph{Journal of Political Economy, 102}(1), 194--203. \url{https://doi.org/10.1086/261927}
+\item MacKinnon, J. G., \& White, H. (1985). Some heteroskedasticity-consistent covariance matrix estimators with improved finite sample properties. \emph{Journal of Econometrics, 29}(3), 305--325. \url{https://doi.org/10.1016/0304-4076(85)90158-7}
+\item Merton, R. K. (1968). The Matthew effect in science. \emph{Science, 159}(3810), 56--63. \url{https://doi.org/10.1126/science.159.3810.56}
+\item Priem, J., Piwowar, H., \& Orr, R. (2022). \emph{OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts} [Preprint]. arXiv. \url{https://doi.org/10.48550/arXiv.2205.01833}
+\item RePEc. (2026). \emph{RePEc Genealogy, EDIRC and IDEAS} [Data set]. Retrieved October 25, 2026, from \url{https://genealogy.repec.org/}
+\item Samuelson, P. A. (1954). The pure theory of public expenditure. \emph{The Review of Economics and Statistics, 36}(4), 387--389. \url{https://doi.org/10.2307/1925895}
+\item World Bank. (2026). \emph{World development indicators} [Data set]. Retrieved October 22, 2026, from \url{https://databank.worldbank.org/source/world-development-indicators}
+\item Zinovyeva, N., \& Bagues, M. (2015). The role of connections in academic promotions. \emph{American Economic Journal: Applied Economics, 7}(2), 264--292. \url{https://doi.org/10.1257/app.20120337}
+\end{list}
+
+\end{document}

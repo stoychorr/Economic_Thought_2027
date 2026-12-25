@@ -1,0 +1,139 @@
+==== Sun 10/04/2026 17:13:03.25 pip ==== 
+Collecting pyinstaller
+  Using cached pyinstaller-6.22.3-py3-none-win_amd64.whl.metadata (8.5 kB)
+Collecting pandas==3.0.6
+  Using cached pandas-3.0.6-cp314-cp314-win_amd64.whl.metadata (19 kB)
+Collecting openpyxl
+  Using cached openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+Collecting numpy>=2.3.3 (from pandas==3.0.6)
+  Using cached numpy-2.5.3-cp314-cp314-win_amd64.whl.metadata (6.6 kB)
+Collecting python-dateutil>=2.8.2 (from pandas==3.0.6)
+  Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+Collecting tzdata (from pandas==3.0.6)
+  Using cached tzdata-2026.5-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting altgraph (from pyinstaller)
+  Using cached altgraph-0.17.5-py2.py3-none-any.whl.metadata (7.5 kB)
+Collecting packaging>=22.0 (from pyinstaller)
+  Using cached packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+Collecting pefile>=2022.5.30 (from pyinstaller)
+  Using cached pefile-2024.8.26-py3-none-any.whl.metadata (1.4 kB)
+Collecting pyinstaller-hooks-contrib>=2026.7 (from pyinstaller)
+  Using cached pyinstaller_hooks_contrib-2026.8-py3-none-any.whl.metadata (16 kB)
+Collecting pywin32-ctypes>=0.2.1 (from pyinstaller)
+  Using cached pywin32_ctypes-0.2.3-py3-none-any.whl.metadata (3.9 kB)
+Collecting setuptools>=42.0.0 (from pyinstaller)
+  Using cached setuptools-84.0.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting et-xmlfile (from openpyxl)
+  Using cached et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)
+Collecting six>=1.5 (from python-dateutil>=2.8.2->pandas==3.0.6)
+  Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Using cached pandas-3.0.6-cp314-cp314-win_amd64.whl (9.8 MB)
+Using cached pyinstaller-6.22.3-py3-none-win_amd64.whl (1.5 MB)
+Using cached openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+Using cached numpy-2.5.3-cp314-cp314-win_amd64.whl (12.7 MB)
+Using cached packaging-26.3-py3-none-any.whl (129 kB)
+Using cached pefile-2024.8.26-py3-none-any.whl (74 kB)
+Using cached pyinstaller_hooks_contrib-2026.8-py3-none-any.whl (462 kB)
+Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+Using cached pywin32_ctypes-0.2.3-py3-none-any.whl (30 kB)
+Using cached setuptools-84.0.0-py3-none-any.whl (818 kB)
+Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Using cached altgraph-0.17.5-py2.py3-none-any.whl (21 kB)
+Using cached et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+Using cached tzdata-2026.5-py2.py3-none-any.whl (347 kB)
+Installing collected packages: altgraph, tzdata, six, setuptools, pywin32-ctypes, pefile, packaging, numpy, et-xmlfile, python-dateutil, pyinstaller-hooks-contrib, openpyxl, pyinstaller, pandas
+
+Successfully installed altgraph-0.17.5 et-xmlfile-2.0.0 numpy-2.5.3 openpyxl-3.1.5 packaging-26.3 pandas-3.0.6 pefile-2024.8.26 pyinstaller-6.22.3 pyinstaller-hooks-contrib-2026.8 python-dateutil-2.9.0.post0 pywin32-ctypes-0.2.3 setuptools-84.0.0 six-1.17.0 tzdata-2026.5
+==== Sun 10/04/2026 17:14:23.23 single file ==== 
+265 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.8
+266 INFO: Python: 3.14.8
+315 INFO: Platform: Windows-11-10.0.26200-SP0
+315 INFO: Python environment: C:\Users\Stoycho\Desktop\nacid_viewer_exe_kit\.build_env
+318 INFO: Removing temporary files and cleaning cache in C:\Users\Stoycho\AppData\Local\pyinstaller
+322 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit',
+ 'C:\\Users\\Stoycho\\AppData\\Local\\Python\\pythoncore-3.14-64\\python314.zip',
+ 'C:\\Users\\Stoycho\\AppData\\Local\\Python\\pythoncore-3.14-64\\DLLs',
+ 'C:\\Users\\Stoycho\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib',
+ 'C:\\Users\\Stoycho\\AppData\\Local\\Python\\pythoncore-3.14-64',
+ 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env',
+ 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages',
+ 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit']
+1758 INFO: Appending 'datas' from .spec
+1759 INFO: checking Analysis
+1759 INFO: Building Analysis because Analysis-00.toc is non existent
+1759 INFO: Looking for Python shared library...
+1759 INFO: Using Python shared library: C:\Users\Stoycho\AppData\Local\Python\pythoncore-3.14-64\python314.dll
+1759 INFO: Running Analysis Analysis-00.toc
+1759 INFO: Target bytecode optimization level: 0
+1760 INFO: Initializing module dependency graph...
+1761 INFO: Initializing module graph hook caches...
+1790 INFO: Analyzing modules for base_library.zip ...
+3256 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks'
+4356 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks'
+5049 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks'
+5936 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks'
+5959 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks'
+9256 INFO: Caching module dependency graph...
+9294 INFO: Analyzing C:\Users\Stoycho\Desktop\nacid_viewer_exe_kit\nacid_viewer_gui.py
+9397 INFO: Processing standard module hook 'hook-webbrowser.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks'
+9486 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks'
+9493 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks'
+9501 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+9503 INFO: TclTkInfo: initializing cached Tcl/Tk info...
+9956 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks'
+10088 INFO: Processing standard module hook 'hook-pandas.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks'
+13377 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks'
+13419 INFO: Processing standard module hook 'hook-numpy.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks'
+13940 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+13942 INFO: SetuptoolsInfo: initializing cached setuptools info...
+17468 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks'
+17637 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks'
+20452 INFO: Processing standard module hook 'hook-zoneinfo.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+22917 INFO: Processing standard module hook 'hook-pandas.io.formats.style.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks'
+26860 INFO: Processing standard module hook 'hook-pandas.plotting.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks'
+27828 INFO: Processing standard module hook 'hook-dateutil.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+28058 INFO: Processing pre-safe-import-module hook 'hook-six.moves.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+29515 INFO: Processing standard module hook 'hook-openpyxl.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+29871 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks'
+31885 INFO: Processing standard module hook 'hook-sqlite3.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks'
+32432 INFO: Processing standard module hook 'hook-pandas.io.clipboard.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks'
+32641 INFO: Processing standard module hook 'hook-xml.dom.domreg.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks'
+33472 INFO: Processing module hooks (post-graph stage)...
+33490 WARNING: Hidden import "jinja2" not found!
+33519 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks'
+33521 INFO: Processing standard module hook 'hook-tzdata.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+34221 INFO: Performing binary vs. data reclassification (620 entries)
+36508 INFO: Looking for ctypes DLLs
+36599 INFO: Analyzing run-time hooks ...
+36605 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+36610 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+36614 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+36618 INFO: Including run-time hook 'pyi_rth__tkinter.py' from 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+36651 INFO: Creating base_library.zip...
+36682 INFO: Looking for dynamic libraries
+37993 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\numpy.libs', 'C:\\Users\\Stoycho\\Desktop\\nacid_viewer_exe_kit\\.build_env\\Lib\\site-packages\\pandas.libs']
+37993 INFO: Extra DLL search directories (PATH): []
+38950 INFO: Warnings written to C:\Users\Stoycho\Desktop\nacid_viewer_exe_kit\.build_tmp\nacid_viewer\warn-nacid_viewer.txt
+39053 INFO: Graph cross-reference written to C:\Users\Stoycho\Desktop\nacid_viewer_exe_kit\.build_tmp\nacid_viewer\xref-nacid_viewer.html
+39119 INFO: checking PYZ
+39119 INFO: Building PYZ because PYZ-00.toc is non existent
+39119 INFO: Building PYZ (ZlibArchive) C:\Users\Stoycho\Desktop\nacid_viewer_exe_kit\.build_tmp\nacid_viewer\PYZ-00.pyz
+39774 INFO: Building PYZ (ZlibArchive) C:\Users\Stoycho\Desktop\nacid_viewer_exe_kit\.build_tmp\nacid_viewer\PYZ-00.pyz completed successfully.
+39815 INFO: checking PKG
+39816 INFO: Building PKG because PKG-00.toc is non existent
+39816 INFO: Building PKG (CArchive) nacid_viewer.pkg
+44529 INFO: Building PKG (CArchive) nacid_viewer.pkg completed successfully.
+44556 INFO: Bootloader C:\Users\Stoycho\Desktop\nacid_viewer_exe_kit\.build_env\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+44556 INFO: checking EXE
+44557 INFO: Building EXE because EXE-00.toc is non existent
+44557 INFO: Building EXE from EXE-00.toc
+44557 INFO: Copying bootloader EXE to C:\Users\Stoycho\Desktop\nacid_viewer_exe_kit\nacid_viewer.exe
+44687 INFO: Copying icon to EXE
+44745 INFO: Copying 0 resources to EXE
+44745 INFO: Embedding manifest in EXE
+44809 INFO: Appending PKG archive to EXE
+44940 INFO: Fixing EXE headers
+45240 WARNING: Execution of 'set_exe_build_timestamp' failed on attempt #1 / 20: PermissionError(13, 'Permission denied'). Retrying in 0.05 second(s)...
+45720 INFO: Building EXE from EXE-00.toc completed successfully.
+45755 INFO: Build complete! The results are available in: C:\Users\Stoycho\Desktop\nacid_viewer_exe_kit

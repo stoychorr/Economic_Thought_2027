@@ -1,0 +1,719 @@
+---
+title: "Network econometrics of academic inbreeding"
+subtitle: "Centrality, speed of employment and network-robust inference from the NACID scrape"
+date: "`r format(Sys.Date(), '%d.%m.%Y')`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 3
+    toc_float: true
+    number_sections: true
+    theme: flatly
+    df_print: kable
+params:
+  infile: "FEBA_careers_juries.xlsx"      # scraper output with sheets `events` and `jury_long`
+  home_pattern: "Софийски университет"     # institution whose hiring is studied (regex on Institution)
+  w_advisor: 1                              # weight of an advisor tie
+  w_jury: 0.5                               # weight of a jury / reviewer tie
+  tie_scope: "dissertation"                 # "dissertation" = advisor + PhD jury ties only, "all" = also appointment juries
+  katz_share: 0.5                           # Katz alpha = katz_share / lambda_max, must be in (0, 1)
+  katz_beta: 1
+  fast_years: 1                             # Fast = 1 if Delay <= fast_years
+  reform_year: 2011                         # POST_2010 = 1 if the PhD is dated in this year or later
+  net_radius: 2                             # r in K_ij = 1[g(i,j) <= r]
+  net_rho: 0.5                              # rho in K_ij = rho^g(i,j)
+  censor_date: "2026-10-01"                 # right-censoring date for duration models
+  min_obs: 20                               # a model is estimated only with at least this many complete cases
+  write_csv: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, comment = NA, warning = FALSE, message = FALSE, fig.width = 9, fig.height = 5)
+options(width = 220, scipen = 999, digits = 5, knitr.kable.NA = "")
+need <- c("readxl", "sandwich", "survival", "knitr")
+miss <- need[!vapply(need, requireNamespace, TRUE, quietly = TRUE)]
+if (length(miss)) stop("Install these packages first: install.packages(c(", paste0('"', miss, '"', collapse = ", "), "))")
+suppressPackageStartupMessages({ library(readxl); library(sandwich); library(survival); library(knitr) })
+P <- params
+tab <- function(d, digits = 4, ...) kable(d, digits = digits, row.names = FALSE, ...)
+```
+
+```{css, echo=FALSE}
+.main-container { max-width: 1800px; }
+table { display: block; overflow-x: auto; white-space: nowrap; font-size: 12.5px; }
+pre { font-size: 12px; }
+```
+
+# What this file does
+
+The file reads the two sheets the scraper writes (`events`, one row per degree or appointment, and `jury_long`, one row per advisor or jury seat) and nothing else, so it runs on any faculty scraped the same way. Change `infile` and `home_pattern` in the header.
+
+The identification choice is the timing of the network. For every person the network is cut at the date of their own PhD, so the centrality that enters a regression uses only ties that already existed on that date. Seats a person holds later, and juries they face later, never enter their own regressor. The outcome is a date-to-date difference, `Delay = Hire_Date - PhD_Date` in years, where the hire is the first academic appointment on record.
+
+# Data
+
+## Loading and cleaning names
+
+```{r functions-names}
+norm_ws <- function(x) trimws(gsub("\\s+", " ", gsub(" ", " ", as.character(x))))
+parse_date <- function(x) {
+  x <- as.character(x)
+  m <- regmatches(x, regexpr("(?<!\\d)\\d{1,2}\\.\\d{1,2}\\.\\d{4}(?!\\d)", x, perl = TRUE))
+  out <- rep(as.Date(NA), length(x))
+  ok <- !is.na(x) & grepl("(?<!\\d)\\d{1,2}\\.\\d{1,2}\\.\\d{4}(?!\\d)", x, perl = TRUE)
+  out[ok] <- as.Date(m, format = "%d.%m.%Y")
+  out
+}
+
+TITLE_WORDS <- c("д-р", "дн", "дикн", "дфзн", "дмн", "дин", "дсн", "дпн", "дисн", "дтн", "phd", "dr", "prof", "assoc", "assist",
+                 "гл", "ас", "проф", "доц", "акад", "чл", "кор", "чл-кор", "инж", "арх",
+                 "професор", "доцент", "доктор", "асистент", "главен", "академик", "науки", "науките")
+NOT_A_PERSON <- "(?i)не\\s+се\\s+изисква|неприложимо|^\\s*няма\\s*$|^\\s*n/?a\\s*$|^\\s*-+\\s*$"
+
+# long-form titles and institution notes that have to go before the string is split into people
+strip_titles <- function(s) {
+  s <- gsub("[–—]", "-", s)                                                   # en / em dashes typed inside "д–р"
+  s <- gsub("(?i)(?<!\\p{L})ст\\.?\\s*н\\.?\\s*с\\.?(\\s*[IVX]+\\s*ст\\.?)?(?!\\p{L})", " ", s, perl = TRUE)
+  s <- gsub("(?i)(?<!\\p{L})гл\\.?\\s*ас(истент)?\\.?(?!\\p{L})", " ", s, perl = TRUE)
+  s <- gsub("(?i)(доктор\\s+)?на\\s+\\p{L}+\\s+науки", " ", s, perl = TRUE)
+  s <- gsub("(?i)(?<!\\p{L})ph\\.?\\s*d\\.?(?!\\p{L})", " ", s, perl = TRUE)
+  s
+}
+
+# one chunk of text -> standardised name ("" if it is not a person)
+std_name <- function(s) {
+  s <- norm_ws(gsub("[–—]", "-", s))
+  s <- gsub("\\.(?=\\S)", ". ", s, perl = TRUE)                              # "ик.н.Митко" -> "ик. н. Митко"
+  s <- sub("\\s*[-–]\\s*\\p{Lu}{2,}(?!\\p{Ll}).*$", "", s, perl = TRUE)      # "... - ИИИ при БАН"
+  s <- sub("\\s+при\\s+.*$", "", s, perl = TRUE)
+  s <- sub("\\s+[-–]\\s+\\p{Ll}.*$", "", s, perl = TRUE)                     # "... - декан", "... - председател"
+  s <- gsub("\\s*-\\s*(?=\\p{L}{2})", "-", s, perl = TRUE)                   # "Хубенова - Делисивкова"
+  tok <- strsplit(s, " ", fixed = TRUE)[[1]]
+  tok <- gsub("^[,;:()\\[\\]\"„“”]+|[,;:()\\[\\]\"„“”]+$", "", tok, perl = TRUE)
+  tok <- tok[nzchar(tok)]
+  if (!length(tok)) return("")
+  low  <- grepl("^\\p{Ll}", tok, perl = TRUE)
+  bare <- tolower(gsub("\\.+$", "", tok))
+  drop <- (low & (grepl("\\.$", tok) | nchar(tok) <= 2)) | bare %in% TITLE_WORDS |
+          grepl("^(I{1,3}|IV|V)$", tok) | !grepl("\\p{L}", tok, perl = TRUE)
+  tok <- tok[!drop]
+  cap1 <- function(w) paste(vapply(strsplit(w, "-", fixed = TRUE)[[1]], function(p)
+            if (nzchar(p)) paste0(toupper(substr(p, 1, 1)), tolower(substr(p, 2, nchar(p)))) else "", ""), collapse = "-")
+  paste(vapply(tok, cap1, ""), collapse = " ")
+}
+
+# raw cell -> character vector of people (a cell can hold several)
+split_people <- function(raw) {
+  if (is.na(raw) || grepl(NOT_A_PERSON, raw, perl = TRUE)) return(character(0))
+  chunks <- strsplit(strip_titles(raw), "[;,\\n]", perl = TRUE)[[1]]
+  out <- vapply(chunks, std_name, "", USE.NAMES = FALSE)
+  out[lengths(strsplit(out, " ", fixed = TRUE)) >= 2]
+}
+name_key <- function(std) vapply(strsplit(std, " ", fixed = TRUE), function(w)
+  if (length(w) >= 2) paste(w[1], w[length(w)]) else paste(w, collapse = " "), "")
+middle <- function(std) vapply(strsplit(std, " ", fixed = TRUE), function(w)
+  if (length(w) > 2) paste(w[2:(length(w) - 1)], collapse = " ") else "", "")
+field <- function(all_fields, label) {          # pull "Label: value" out of the All_Fields column
+  if (is.null(all_fields)) return(NA_character_)
+  vapply(as.character(all_fields), function(t) {
+    if (is.na(t)) return(NA_character_)
+    parts <- strsplit(t, " | ", fixed = TRUE)[[1]]
+    hit <- parts[startsWith(parts, paste0(label, ":"))]
+    if (length(hit)) norm_ws(sub(paste0("^", label, ":"), "", hit[1], perl = FALSE, fixed = FALSE)) else NA_character_
+  }, "", USE.NAMES = FALSE)
+}
+```
+
+```{r load}
+ev <- as.data.frame(read_excel(P$infile, sheet = "events", guess_max = 100000))
+lg <- as.data.frame(read_excel(P$infile, sheet = "jury_long", guess_max = 100000))
+ev <- ev[!is.na(ev$Section) & ev$Section != "", ]
+has <- function(d, col) col %in% names(d)
+if (!has(ev, "All_Fields")) ev$All_Fields <- if (has(ev, "Raw_Text")) ev$Raw_Text else NA_character_
+if (!has(ev, "Defense_Date")) ev$Defense_Date <- NA_character_
+
+ev$person_std <- vapply(ev$Name, function(n) std_name(strip_titles(n)), "")
+ev$i <- name_key(ev$person_std)
+ev$date <- parse_date(ev$Event_Date)
+miss <- is.na(ev$date) & ev$Section == "Degree"
+ev$date[miss] <- parse_date(ev$Defense_Date[miss])
+miss <- is.na(ev$date) & ev$Section == "Degree"
+ev$date[miss] <- parse_date(field(ev$All_Fields[miss], "Дата на протокол"))
+
+people <- unique(ev[, c("NACID_URL", "Name", "person_std", "i")])
+dup <- people$i[duplicated(people$i)]
+cat("events rows:", nrow(ev), "| people:", nrow(people), "| jury_long rows:", nrow(lg), "\n")
+if (length(dup)) cat("WARNING, listed people sharing first + last name:", paste(unique(dup), collapse = "; "), "\n")
+tab(as.data.frame(table(Section = ev$Section), responseName = "events"))
+```
+
+## Ties
+
+Each advisor relation counts `r P$w_advisor` and each jury relation `r P$w_jury`. Within one event a person is counted once as advisor and once as jury, however many jury roles the register lists for them (chair, member, reviewer).
+
+```{r ties}
+key <- paste(lg$NACID_URL, lg$Event_Order)
+evk <- paste(ev$NACID_URL, ev$Event_Order)
+lg$i       <- ev$i[match(key, evk)]
+lg$date    <- ev$date[match(key, evk)]
+lg$section <- ev$Section[match(key, evk)]
+lg <- lg[!is.na(lg$i), ]
+
+rows <- lapply(seq_len(nrow(lg)), function(r) {
+  ppl <- split_people(lg$Person[r])
+  if (!length(ppl)) return(NULL)
+  data.frame(i = lg$i[r], url = lg$NACID_URL[r], event = lg$Event_Order[r], section = lg$section[r],
+             date = lg$date[r], role = lg$Role[r], raw = lg$Person[r], j_std = ppl, stringsAsFactors = FALSE)
+})
+unparsed <- lg[vapply(rows, is.null, TRUE), c("Name", "Section", "Role", "Person")]
+ties <- do.call(rbind, rows)
+ties$j <- name_key(ties$j_std)
+ties$mid <- middle(ties$j_std)
+ties$type <- ifelse(ties$role == "Advisor", "advisor", "jury")
+cat("seats read:", nrow(lg), "| people extracted:", nrow(ties), "| cells with no person in them:", nrow(unparsed), "\n")
+```
+
+Cells the cleaner could not read as a person (titles only, "не се изисква" and similar).
+
+```{r unparsed}
+tab(unparsed)
+```
+
+## Same name, different people
+
+Two people who share first and last name are separated when their middle names clearly differ, or when someone is seated on a jury more than a year before "their own" PhD. Spelling variants of a middle name, and an initial that matches a full middle name, are kept together.
+
+```{r disambiguate}
+phd_date <- tapply(ev$date[ev$Section == "Degree"], ev$i[ev$Section == "Degree"], function(d) if (all(is.na(d))) NA else min(d, na.rm = TRUE))
+phd_date <- as.Date(unlist(phd_date), origin = "1970-01-01")
+same_middle <- function(a, b) {                 # spelling variants and "Н." vs "Николов" count as the same middle name
+  ia <- grepl("^\\p{Lu}\\.?$", a, perl = TRUE); ib <- grepl("^\\p{Lu}\\.?$", b, perl = TRUE)
+  if (ia || ib) return(substr(a, 1, 1) == substr(b, 1, 1))
+  1 - adist(a, b)[1, 1] / max(nchar(a), nchar(b)) >= 0.6
+}
+dis_log <- list()
+for (k in unique(ties$j)) {
+  idx <- which(ties$j == k)
+  mids <- sort(unique(ties$mid[idx][ties$mid[idx] != ""]))
+  clusters <- list()
+  for (m in mids) {
+    placed <- FALSE
+    for (c in seq_along(clusters)) if (same_middle(m, clusters[[c]][1])) { clusters[[c]] <- c(clusters[[c]], m); placed <- TRUE; break }
+    if (!placed) clusters[[length(clusters) + 1]] <- m
+  }
+  phd <- if (k %in% names(phd_date)) phd_date[[k]] else NA
+  fits <- function(d) is.na(phd) | is.na(d) | d >= phd - 365
+  parts <- strsplit(k, " ", fixed = TRUE)[[1]]
+  label <- function(c) c[which.max(nchar(c))]
+  newkey <- function(m) paste(parts[1], m, parts[length(parts)])
+  others <- list()
+  if (length(clusters) > 1) {
+    size <- vapply(clusters, function(c) sum(ties$mid[idx] %in% c), 0)
+    ok   <- vapply(clusters, function(c) all(fits(ties$date[idx][ties$mid[idx] %in% c])), TRUE)
+    # one cluster keeps the shared key only if it clearly dominates, otherwise every middle name becomes its own person
+    home <- which(ok & size >= 3 & size / sum(size) >= 0.6)
+    home <- if (length(home)) home[which.max(size[home])] else 0
+    for (c in seq_along(clusters)) if (c != home) {
+      sel <- idx[ties$mid[idx] %in% clusters[[c]]]
+      ties$j[sel] <- newkey(label(clusters[[c]]))
+      dis_log[[length(dis_log) + 1]] <- data.frame(shared_name = k, split_off = newkey(label(clusters[[c]])), seats = length(sel), reason = "different middle name")
+    }
+    others <- clusters[setdiff(seq_along(clusters), home)]
+  }
+  if (!is.na(phd)) {
+    early <- idx[ties$j[idx] == k & !fits(ties$date[idx])]
+    if (length(early)) {
+      alt <- ifelse(ties$mid[early] != "", newkey(ties$mid[early]), if (length(others) == 1) newkey(label(others[[1]])) else paste(k, "(2)"))
+      ties$j[early] <- alt
+      dis_log[[length(dis_log) + 1]] <- data.frame(shared_name = k, split_off = paste(unique(alt), collapse = "; "), seats = length(early), reason = "seated before own PhD")
+    }
+  }
+}
+ties <- ties[ties$i != ties$j, ]
+if (length(dis_log)) tab(do.call(rbind, dis_log)) else cat("No name collisions found.\n")
+```
+
+```{r ties-final}
+# one row per event x pair x type, then the appendix weights
+ev_ties <- unique(ties[, c("i", "j", "url", "event", "section", "date", "type")])
+ev_ties$w <- ifelse(ev_ties$type == "advisor", P$w_advisor, P$w_jury)
+ev_ties$scope <- ifelse(ev_ties$section == "Degree", "dissertation", "appointment")
+tab(as.data.frame(table(scope = ev_ties$scope, type = ev_ties$type), responseName = "ties"))
+net_ties <- if (P$tie_scope == "dissertation") ev_ties[ev_ties$scope == "dissertation", ] else ev_ties
+cat("Network used for centrality:", P$tie_scope, "|", nrow(net_ties), "ties |", sum(is.na(net_ties$date)), "without a date (kept in the full network, excluded from time slices)\n")
+```
+
+# Test 1. The network and its centralities
+
+```{r functions-network}
+build_W <- function(t) {
+  nodes <- sort(unique(c(t$i, t$j)))
+  W <- matrix(0, length(nodes), length(nodes), dimnames = list(nodes, nodes))
+  if (nrow(t)) {
+    a <- aggregate(w ~ i + j, data = t, FUN = sum)
+    for (r in seq_len(nrow(a))) {
+      W[a$i[r], a$j[r]] <- W[a$i[r], a$j[r]] + a$w[r]
+      W[a$j[r], a$i[r]] <- W[a$j[r], a$i[r]] + a$w[r]
+    }
+  }
+  W
+}
+centrality <- function(W, alpha = NULL) {
+  n <- nrow(W)
+  if (!n) return(list(strength = numeric(0), eigenvector = numeric(0), katz = numeric(0), lambda = 0, alpha = 0))
+  e <- eigen(W, symmetric = TRUE)
+  lam <- max(e$values)
+  x <- abs(e$vectors[, which.max(e$values)])
+  if (max(x) > 0) x <- x / max(x)
+  a <- if (is.null(alpha)) (if (lam > 0) P$katz_share / lam else 0) else alpha
+  if (lam > 0 && a * lam >= 1) a <- 0.95 / lam
+  k <- as.vector(solve(diag(n) - a * W, rep(P$katz_beta, n)))
+  list(strength = setNames(rowSums(W), rownames(W)), eigenvector = setNames(x, rownames(W)),
+       katz = setNames(k, rownames(W)), lambda = lam, alpha = a)
+}
+components <- function(W) {
+  n <- nrow(W); comp <- rep(0L, n); cur <- 0L
+  adj <- lapply(seq_len(n), function(k) which(W[k, ] > 0))
+  for (s in seq_len(n)) if (!comp[s]) {
+    cur <- cur + 1L; q <- s; comp[s] <- cur
+    while (length(q)) { v <- q[1]; q <- q[-1]; nb <- adj[[v]][!comp[adj[[v]]]]; comp[nb] <- cur; q <- c(q, nb) }
+  }
+  setNames(comp, rownames(W))
+}
+all_distances <- function(W) {                 # shortest path length g(i,j), Inf if unconnected
+  n <- nrow(W); D <- matrix(Inf, n, n, dimnames = dimnames(W))
+  adj <- lapply(seq_len(n), function(k) which(W[k, ] > 0))
+  for (s in seq_len(n)) {
+    d <- rep(Inf, n); d[s] <- 0; q <- s
+    while (length(q)) { v <- q[1]; q <- q[-1]; nb <- adj[[v]][is.infinite(d[adj[[v]]])]; d[nb] <- d[v] + 1; q <- c(q, nb) }
+    D[s, ] <- d
+  }
+  D
+}
+```
+
+## Full network (description only)
+
+```{r network-full}
+W_full <- build_W(net_ties)
+C_full <- centrality(W_full)
+ALPHA <- C_full$alpha
+comp <- components(W_full)
+net_summary <- data.frame(
+  quantity = c("nodes", "listed people among nodes", "pairs with a tie", "sum of weights", "components", "largest component",
+               "lambda_max", "Katz alpha", "Katz beta"),
+  value = c(nrow(W_full), sum(rownames(W_full) %in% people$i), sum(W_full > 0) / 2, sum(W_full) / 2, max(comp), max(table(comp)),
+            C_full$lambda, ALPHA, P$katz_beta))
+tab(net_summary)
+```
+
+Every node, ranked by Katz centrality. These numbers use the whole period, so they describe the structure and are not used as regressors.
+
+```{r centrality-all}
+cent_all <- data.frame(person = rownames(W_full), listed = rownames(W_full) %in% people$i,
+                       strength = C_full$strength, eigenvector = C_full$eigenvector, katz = C_full$katz,
+                       component = comp, stringsAsFactors = FALSE)
+cent_all <- cent_all[order(-cent_all$katz), ]
+tab(cent_all)
+```
+
+## Centrality at the date of the PhD
+
+For person *i* the network is rebuilt from ties dated on or before *i*'s PhD date. Three numbers describe *i*'s own position on that date. Note what they measure in a register like this one. A new doctor's ties are the advisor and the jury, so `strength_entry` is close to the size of the dissertation committee, which is set by the rules in force and by the country of the defence. `eigenvector_entry` is scaled within each time slice and is hard to compare across cohorts. `sponsor_katz` and `advisor_katz_prior` describe the people *i* is tied to through the dissertation (all of them, weighted, and the advisor alone), measured in the network as it stood strictly before that date and with *i* removed, so nothing about *i* enters them.
+
+```{r centrality-entry}
+phd_ev <- ev[ev$Section == "Degree" & !is.na(ev$date), ]
+phd_ev <- phd_ev[order(phd_ev$i, phd_ev$date), ]
+phd_ev <- phd_ev[!duplicated(phd_ev$i), ]                      # first degree = the PhD
+dated <- net_ties[!is.na(net_ties$date), ]
+
+entry <- lapply(seq_len(nrow(phd_ev)), function(r) {
+  me <- phd_ev$i[r]; t0 <- phd_ev$date[r]
+  upto  <- dated[dated$date <= t0, ]
+  prior <- dated[dated$date < t0 & dated$i != me & dated$j != me, ]
+  own   <- ev_ties[ev_ties$i == me & ev_ties$url == phd_ev$NACID_URL[r] & ev_ties$event == phd_ev$Event_Order[r], ]
+  c1 <- centrality(build_W(upto), alpha = ALPHA)
+  c0 <- centrality(build_W(prior), alpha = ALPHA)
+  k0 <- function(p) ifelse(p %in% names(c0$katz), c0$katz[p], P$katz_beta)      # unseen before = baseline status
+  s0 <- function(p) ifelse(p %in% names(c0$strength), c0$strength[p], 0)
+  adv <- unique(own$j[own$type == "advisor"])
+  data.frame(i = me,
+    strength_entry    = if (me %in% names(c1$strength)) c1$strength[[me]] else 0,
+    eigenvector_entry = if (me %in% names(c1$eigenvector)) c1$eigenvector[[me]] else 0,
+    katz_entry        = if (me %in% names(c1$katz)) c1$katz[[me]] else P$katz_beta,
+    sponsor_katz      = if (nrow(own)) sum(own$w * k0(own$j)) / sum(own$w) else NA,      # weighted mean over i's dissertation ties
+    sponsor_strength  = if (nrow(own)) sum(own$w * s0(own$j)) / sum(own$w) else NA,
+    advisor_katz_prior     = if (length(adv)) mean(k0(adv)) else NA,
+    advisor_prior_students = if (length(adv)) mean(vapply(adv, function(a) sum(prior$type == "advisor" & prior$j == a), 0)) else NA,
+    advisor_prior_seats    = if (length(adv)) mean(vapply(adv, function(a) sum(dated$date < t0 & dated$j == a & dated$i != me), 0)) else NA,
+    n_advisors = length(adv), n_dissertation_ties = nrow(own),
+    advisor = paste(adv, collapse = "; "), stringsAsFactors = FALSE)
+})
+entry <- do.call(rbind, entry)
+```
+
+# Outcomes and covariates
+
+`delay` is the date of the first academic appointment on record minus the PhD date, in years. A negative value means the person was already employed when the degree was awarded. `delay_home` uses the first appointment at the home institution instead, which for people who arrive later in their career measures the lateral move and not the first job. `entry_observed` marks people whose first appointment on record is below docent, so that the entry itself is in the register and not only a later habilitation.
+
+```{r outcomes}
+HAB <- c("Доцент", "Професор")
+pos <- ev[ev$Section != "Degree" & !is.na(ev$date), ]
+pos <- pos[order(pos$i, pos$date), ]
+home <- pos[grepl(P$home_pattern, pos$Institution), ]
+f_any  <- pos[!duplicated(pos$i), ]
+f_home <- home[!duplicated(home$i), ]
+f_hab  <- pos[pos$Rank_or_Degree %in% HAB, ]; f_hab <- f_hab[!duplicated(f_hab$i), ]
+pick <- function(d, col, ids) d[[col]][match(ids, d$i)]
+
+num_field <- function(label) suppressWarnings(as.numeric(gsub("[^0-9]", "", field(phd_ev$All_Fields, label))))
+A <- data.frame(i = phd_ev$i, url = phd_ev$NACID_URL, name = phd_ev$Name, phd_date = phd_ev$date, stringsAsFactors = FALSE)
+A$hire_date      <- pick(f_any, "date", A$i)
+A$first_rank     <- pick(f_any, "Rank_or_Degree", A$i)
+A$first_employer <- pick(f_any, "Institution", A$i)
+A$hire_home      <- pick(f_home, "date", A$i)
+A$docent_date    <- pick(f_hab, "date", A$i)
+A$delay          <- as.numeric(A$hire_date - A$phd_date) / 365.25
+A$delay_home     <- as.numeric(A$hire_home - A$phd_date) / 365.25
+A$first_at_home  <- ifelse(is.na(A$first_employer), NA, as.numeric(grepl(P$home_pattern, A$first_employer)))
+A$entry_observed <- ifelse(is.na(A$first_rank), NA, as.numeric(!A$first_rank %in% HAB))
+A$fast           <- ifelse(is.na(A$delay), NA, as.numeric(A$delay <= P$fast_years))
+A$phd_year       <- as.numeric(format(A$phd_date, "%Y"))
+A$cohort         <- A$phd_year - (P$reform_year - 1)
+A$post_2010      <- as.numeric(A$phd_year >= P$reform_year)
+
+# covariates of the dissertation itself
+foreign  <- field(phd_ev$All_Fields, "Чуждестранно учебно заведение")
+abroad   <- field(phd_ev$All_Fields, "Защитил в чужбина")
+school   <- ifelse(phd_ev$Institution %in% c("ВАК", NA), field(phd_ev$All_Fields, "Висше училище"), phd_ev$Institution)
+A$phd_institution <- ifelse(!is.na(foreign), foreign, school)
+A$abroad      <- as.numeric(!is.na(foreign) | !is.na(abroad))
+A$inbred      <- ifelse(is.na(A$phd_institution), NA, as.numeric(grepl(P$home_pattern, A$phd_institution)))
+A$pages       <- num_field("Общ обем на дисертационния труд (брой страници)")
+A$bibliography <- num_field("Библиография (брой заглавия)")
+A$log_pages   <- ifelse(!is.na(A$pages) & A$pages > 0, log(A$pages), NA)
+lang          <- field(phd_ev$All_Fields, "Език на основния текст")
+A$foreign_language <- ifelse(is.na(lang), NA, as.numeric(!grepl("Българ", lang)))
+fld           <- if (has(phd_ev, "Field")) phd_ev$Field else field(phd_ev$All_Fields, "Професионално направление")
+A$field_code  <- sub("^\\s*([0-9]+\\.[0-9]+)\\.?.*$", "\\1", ifelse(is.na(fld), "", fld))
+A$field_code[!grepl("^[0-9]+\\.[0-9]+$", A$field_code)] <- NA
+top_field     <- names(sort(table(A$field_code), decreasing = TRUE))[1]
+A$main_field  <- ifelse(is.na(A$field_code), NA, as.numeric(A$field_code == top_field))
+surname       <- vapply(strsplit(phd_ev$person_std, " ", fixed = TRUE), function(w) w[length(w)], "")
+A$female      <- as.numeric(grepl("(ова|ева|ска|цка|шка|ина)$", surname))      # Bulgarian surname ending, a heuristic
+
+A <- merge(A, entry, by = "i", all.x = TRUE)
+A$advisor_listed <- ifelse(A$n_advisors > 0, as.numeric(vapply(strsplit(A$advisor, "; ", fixed = TRUE), function(a) any(a %in% people$i), TRUE)), NA)
+
+# habilitation spell (PhD -> first docent), right-censored
+censor <- as.Date(P$censor_date)
+A$hab_event <- as.numeric(!is.na(A$docent_date) & A$docent_date > A$phd_date)
+A$hab_years <- as.numeric(ifelse(A$hab_event == 1, A$docent_date - A$phd_date, censor - A$phd_date)) / 365.25
+A$hab_years[!is.na(A$docent_date) & A$docent_date <= A$phd_date] <- NA
+A$delay_docent <- ifelse(A$hab_event == 1, A$hab_years, NA)
+A$hired <- as.numeric(!is.na(A$delay))
+A <- A[order(A$i), ]
+A_entry <- A[!is.na(A$entry_observed) & A$entry_observed == 1, ]
+A_after <- A[!is.na(A$delay) & A$delay > 0, ]
+samples <- data.frame(
+  sample = c("people with a dated PhD", "with an appointment on record", "employed before the PhD (delay < 0)",
+             "entry observed (first appointment below docent)", "first appointment at the home institution", "reached docent after the PhD"),
+  n = c(nrow(A), sum(!is.na(A$delay)), sum(A$delay < 0, na.rm = TRUE), nrow(A_entry), sum(A$first_at_home == 1, na.rm = TRUE), sum(A$hab_event)))
+tab(samples)
+cat("Main professional field code:", top_field, "\n")
+```
+
+## The analysis table, every person
+
+```{r people-table}
+show_cols <- c("i", "phd_date", "hire_date", "first_rank", "hire_home", "docent_date", "delay", "delay_home", "delay_docent",
+               "entry_observed", "fast", "inbred", "post_2010", "strength_entry", "eigenvector_entry", "katz_entry",
+               "sponsor_katz", "advisor_katz_prior", "advisor_prior_students", "advisor_listed", "advisor")
+tab(A[, show_cols])
+```
+
+## Descriptive statistics
+
+```{r descriptives}
+num_vars <- c("delay", "delay_home", "delay_docent", "hab_years", "fast", "entry_observed", "first_at_home", "inbred", "post_2010",
+              "cohort", "abroad", "pages", "bibliography", "foreign_language", "main_field", "female", "advisor_listed",
+              "n_advisors", "n_dissertation_ties", "strength_entry", "eigenvector_entry", "katz_entry", "sponsor_katz",
+              "sponsor_strength", "advisor_katz_prior", "advisor_prior_students", "advisor_prior_seats")
+desc <- do.call(rbind, lapply(num_vars, function(v) { x <- A[[v]]; x <- x[!is.na(x)]
+  data.frame(variable = v, n = length(x), missing = nrow(A) - length(x), mean = mean(x), sd = sd(x), min = min(x),
+             p25 = quantile(x, .25), median = median(x), p75 = quantile(x, .75), max = max(x)) }))
+tab(desc)
+```
+
+```{r delay-plot, fig.height=4}
+hist(A$delay, breaks = 30, col = "#2a78d6", border = "white", main = "Delay between PhD and first academic appointment",
+     xlab = "Years (negative = employed before the PhD)")
+abline(v = c(0, P$fast_years), lty = c(1, 2))
+```
+
+## Correlations (Spearman, pairwise complete)
+
+```{r correlations}
+cv <- c("delay", "delay_home", "delay_docent", "strength_entry", "eigenvector_entry", "katz_entry", "sponsor_katz",
+        "advisor_katz_prior", "advisor_prior_students", "cohort", "post_2010", "inbred")
+tab(data.frame(variable = cv, round(cor(A[, cv], use = "pairwise.complete.obs", method = "spearman"), 3), check.names = FALSE), digits = 3)
+```
+
+# Estimation machinery
+
+Three sets of standard errors are reported for every OLS and logit model. Classical, heteroskedasticity-robust (HC1), and network-robust, where residuals of people within network distance `r P$net_radius` are allowed to correlate (uniform kernel) or correlation decays as `r P$net_rho`^distance (decaying kernel). Distances use every tie in the data, dissertation and appointment juries alike. The uniform kernel is not guaranteed positive semi-definite in small samples, and a negative variance is shown as a blank.
+
+Samples here are small, so every model is followed by its five most influential observations and by a leave-one-out table that re-estimates each coefficient with one person removed at a time. A coefficient whose sign or size depends on a single person should not be read as a finding.
+
+```{r functions-estimation}
+W_dist <- build_W(ev_ties)
+DIST <- all_distances(W_dist)
+kernel <- function(ids, kind) {
+  n <- length(ids); K <- diag(n)
+  inD <- ids %in% rownames(DIST)
+  if (sum(inD) > 1) {
+    g <- DIST[ids[inD], ids[inD], drop = FALSE]
+    K[inD, inD] <- if (kind == "uniform") (g <= P$net_radius) * 1 else ifelse(is.finite(g), P$net_rho^g, 0)
+    diag(K) <- 1
+  }
+  K
+}
+net_vcov <- function(m, ids, kind) {             # Conley / Kojevnikov-Marmer-Song sandwich with a network kernel
+  S <- estfun(m); B <- bread(m); n <- nrow(S)
+  V <- B %*% (t(S) %*% kernel(ids, kind) %*% S / n) %*% B / n
+  dimnames(V) <- dimnames(vcov(m)); V
+}
+se_of <- function(V) { d <- diag(V); d[d < 0] <- NA; sqrt(d) }
+
+coef_table <- function(m, ids) {
+  b <- coef(m); df <- if (inherits(m, "glm")) Inf else df.residual(m)
+  pv <- function(se) 2 * pt(abs(b / se), df, lower.tail = FALSE)
+  crit <- qt(0.975, df)
+  se_c <- se_of(vcov(m)); se_h <- se_of(vcovHC(m, type = "HC1"))
+  se_u <- se_of(net_vcov(m, ids, "uniform")); se_d <- se_of(net_vcov(m, ids, "decay"))
+  out <- data.frame(term = names(b), estimate = b,
+    se_classical = se_c, p_classical = pv(se_c),
+    se_HC1 = se_h, stat_HC1 = b / se_h, p_HC1 = pv(se_h), ci_low_HC1 = b - crit * se_h, ci_high_HC1 = b + crit * se_h,
+    se_net_uniform = se_u, p_net_uniform = pv(se_u),
+    se_net_decay = se_d, p_net_decay = pv(se_d), ci_low_net_decay = b - crit * se_d, ci_high_net_decay = b + crit * se_d,
+    stringsAsFactors = FALSE)
+  if (inherits(m, "glm")) out$odds_ratio <- exp(b)
+  out
+}
+
+ALL_COEFS <- list()
+usable <- function(d, vars) vars[vapply(vars, function(v) v %in% names(d) && sum(!is.na(d[[v]])) >= P$min_obs && length(unique(na.omit(d[[v]]))) > 1, TRUE)]
+
+# Fits one model and prints everything: sample, R summary, the full coefficient table with all standard errors,
+# fit statistics, the most influential observations and a leave-one-out stability table.
+run_model <- function(label, y, main = NULL, covs = character(0), data = A, family = "ols", h = 3) {
+  cat("\n\n", strrep("#", h), " ", label, "\n\n", sep = "")
+  covs <- usable(data, covs)
+  vars <- c(y, main, covs)
+  d <- data[complete.cases(data[, vars, drop = FALSE]), c("i", vars), drop = FALSE]
+  covs <- covs[vapply(covs, function(v) length(unique(d[[v]])) > 1, TRUE)]
+  if (nrow(d) < P$min_obs || length(unique(d[[y]])) < 2 || (!is.null(main) && sd(d[[main]]) == 0)) {
+    cat("Not estimated,", nrow(d), "complete cases (minimum", P$min_obs, ") or no variation.\n"); return(invisible(NULL)) }
+  rhs <- c(if (!is.null(main)) "z", covs)
+  prep <- function(dd) { if (!is.null(main)) dd$z <- as.numeric(scale(dd[[main]])); dd }
+  fitter <- function(dd, rhs) { f <- as.formula(paste(y, "~", paste(rhs, collapse = " + ")))
+    if (family == "ols") lm(f, data = dd) else suppressWarnings(glm(f, data = dd, family = binomial())) }
+  d <- prep(d)
+  m <- fitter(d, rhs)
+  if (anyNA(coef(m))) {                                   # perfectly collinear in this sample
+    gone <- names(coef(m))[is.na(coef(m))]
+    cat("Dropped for perfect collinearity in this sample: ", paste(gone, collapse = ", "), ".\n\n", sep = "")
+    rhs <- setdiff(rhs, gone)
+    m <- fitter(d, rhs)
+  }
+  cat("Outcome `", y, "`", if (!is.null(main)) paste0(", `z` is `", main, "` standardised in this sample (mean ",
+      signif(mean(d[[main]]), 4), ", sd ", signif(sd(d[[main]]), 4), ")"), ". Observations ", nrow(d), ".\n\n", sep = "")
+  if (family != "ols") {
+    ph <- fitted(m)
+    if (!m$converged || any(abs(coef(m)) > 8) || any(ph < 1e-6 | ph > 1 - 1e-6))
+      cat("**Separation warning.** Some fitted probabilities are 0 or 1, so one regressor predicts the outcome almost perfectly in this sample. The coefficients and odds ratios below are not reliable magnitudes.\n\n")
+  }
+  cat("```\n"); print(summary(m)); cat("```\n\n")
+  ct <- coef_table(m, d$i)
+  print(tab(ct, caption = paste(label, "(all standard errors)")))
+  if (family == "ols") {
+    sm <- summary(m)
+    fit <- data.frame(n = nrow(d), r_squared = sm$r.squared, adj_r_squared = sm$adj.r.squared, residual_se = sm$sigma,
+                      F = unname(sm$fstatistic[1]), F_df1 = unname(sm$fstatistic[2]), F_df2 = unname(sm$fstatistic[3]),
+                      F_p = unname(pf(sm$fstatistic[1], sm$fstatistic[2], sm$fstatistic[3], lower.tail = FALSE)), AIC = AIC(m), BIC = BIC(m))
+  } else {
+    fit <- data.frame(n = nrow(d), events = sum(d[[y]]), null_deviance = m$null.deviance, residual_deviance = m$deviance,
+                      mcfadden_r2 = 1 - m$deviance / m$null.deviance, logLik = as.numeric(logLik(m)), AIC = AIC(m), BIC = BIC(m))
+  }
+  print(tab(fit, caption = "Fit"))
+  # influence: Cook's distance, and every coefficient re-estimated with each person left out in turn
+  cd <- cooks.distance(m); top <- order(-cd)[seq_len(min(5, length(cd)))]
+  infl <- data.frame(person = d$i[top], cooks_distance = cd[top], outcome = d[[y]][top], fitted = fitted(m)[top])
+  if (!is.null(main)) infl[[main]] <- d[[main]][top]
+  print(tab(infl, caption = "Five most influential observations"))
+  loo <- t(vapply(seq_len(nrow(d)), function(k) {
+    cf <- tryCatch(coef(fitter(prep(d[-k, ]), rhs)), error = function(e) NULL)
+    out <- setNames(rep(NA_real_, length(coef(m))), names(coef(m)))
+    if (!is.null(cf)) out[intersect(names(cf), names(out))] <- cf[intersect(names(cf), names(out))]
+    out }, coef(m)))
+  stab <- data.frame(term = names(coef(m)), estimate = coef(m),
+    loo_min = apply(loo, 2, min, na.rm = TRUE), without = d$i[apply(loo, 2, which.min)],
+    loo_max = apply(loo, 2, max, na.rm = TRUE), without_ = d$i[apply(loo, 2, which.max)],
+    same_sign_share = vapply(seq_along(coef(m)), function(c) mean(sign(loo[, c]) == sign(coef(m)[c]), na.rm = TRUE), 0),
+    stringsAsFactors = FALSE)
+  names(stab)[c(4, 6)] <- c("when_dropping", "when_dropping ")
+  print(tab(stab, caption = "Leave-one-out stability of every coefficient"))
+  zrow <- ct
+  zrow$loo_min <- stab$loo_min; zrow$loo_max <- stab$loo_max
+  ALL_COEFS[[length(ALL_COEFS) + 1]] <<- cbind(model = label, outcome = y, regressor = ifelse(is.null(main), "", main), n = nrow(d), zrow)
+  invisible(m)
+}
+
+run_cox <- function(label, time, event, main, covs = character(0), data = A, h = 3) {
+  cat("\n\n", strrep("#", h), " ", label, "\n\n", sep = "")
+  covs <- usable(data, covs)
+  vars <- c(time, event, main, covs)
+  d <- data[complete.cases(data[, vars, drop = FALSE]), c("i", vars), drop = FALSE]
+  d <- d[d[[time]] > 0, ]
+  covs <- covs[vapply(covs, function(v) length(unique(d[[v]])) > 1, TRUE)]
+  if (nrow(d) < P$min_obs || sum(d[[event]]) < 8 || sd(d[[main]]) == 0) { cat("Not estimated,", nrow(d), "spells and", sum(d[[event]]), "events.\n"); return(invisible(NULL)) }
+  d$z <- as.numeric(scale(d[[main]]))
+  f <- as.formula(paste0("Surv(", time, ", ", event, ") ~ ", paste(c("z", covs), collapse = " + ")))
+  m <- coxph(f, data = d, robust = TRUE)
+  cat("Spells ", nrow(d), ", events ", sum(d[[event]]), ". `z` is `", main, "` standardised in this sample.\n\n", sep = "")
+  cat("```\n"); print(summary(m)); cat("\nProportional hazards test (Schoenfeld residuals)\n"); print(tryCatch(cox.zph(m), error = function(e) conditionMessage(e))); cat("```\n\n")
+  s <- summary(m)
+  ct <- data.frame(term = rownames(s$coefficients), estimate = s$coefficients[, "coef"], hazard_ratio = s$conf.int[, "exp(coef)"],
+                   HR_low = s$conf.int[, "lower .95"], HR_high = s$conf.int[, "upper .95"],
+                   se_model = s$coefficients[, "se(coef)"], se_robust = s$coefficients[, "robust se"],
+                   z_robust = s$coefficients[, "z"], p_robust = s$coefficients[, "Pr(>|z|)"])
+  print(tab(ct, caption = label))
+  ALL_COEFS[[length(ALL_COEFS) + 1]] <<- cbind(model = label, outcome = time, regressor = main, n = nrow(d),
+    data.frame(term = ct$term, estimate = ct$estimate, se_HC1 = ct$se_robust, p_HC1 = ct$p_robust, hazard_ratio = ct$hazard_ratio))
+  invisible(m)
+}
+MEASURES <- c("katz_entry", "eigenvector_entry", "strength_entry", "sponsor_katz", "advisor_katz_prior")
+Z_NET <- c("cohort", "post_2010")
+```
+
+# Test 2. Does centrality predict an internal hire? {.tabset}
+
+Logit of `inbred` (PhD from the home institution) on each centrality measure, one model per measure, controlling for cohort.
+
+```{r test2, results='asis'}
+for (cm in MEASURES) run_model(paste("T2 logit, inbred on", cm), "inbred", cm, "cohort", family = "logit", h = 2)
+```
+
+# Test 3. Does centrality predict the delay? {.tabset}
+
+`Delay_i = a + b C_i + Z_i'g + u_i`, with `H1: b < 0`. `Z` holds cohort and POST_2010. Each tab group is one sample or outcome, each tab inside it one centrality measure.
+
+## Delay, everyone {.tabset}
+
+```{r test3-ols, results='asis'}
+for (cm in MEASURES) run_model(paste("T3 OLS, delay on", cm), "delay", cm, Z_NET)
+```
+
+## Delay, entry observed {.tabset}
+
+Only people whose first appointment on record is below docent.
+
+```{r test3-ols-entry, results='asis'}
+for (cm in MEASURES) run_model(paste("T3 OLS, entry observed, delay on", cm), "delay", cm, Z_NET, data = A_entry)
+```
+
+## Delay, hired after the PhD {.tabset}
+
+For people employed before the degree, even dissertation ties are formed while already on staff. In this subsample every tie in the regressor strictly precedes the appointment.
+
+```{r test3-ols-after, results='asis'}
+for (cm in MEASURES) run_model(paste("T3 OLS, delay > 0, on", cm), "delay", cm, Z_NET, data = A_after)
+```
+
+## Delay to the home institution {.tabset}
+
+```{r test3-ols-home, results='asis'}
+for (cm in MEASURES) run_model(paste("T3 OLS, delay_home on", cm), "delay_home", cm, Z_NET)
+```
+
+## PhD to docent {.tabset}
+
+The outcome runs from the PhD date to the first habilitated appointment, for those who reached it.
+
+```{r test3-docent, results='asis'}
+for (cm in MEASURES) run_model(paste("T3 OLS, PhD to docent, on", cm), "delay_docent", cm, Z_NET)
+```
+
+## Fast absorption, logit {.tabset}
+
+`Fast_i = 1` when the delay is at most `r P$fast_years` year(s).
+
+```{r test3-logit, results='asis'}
+for (cm in MEASURES) run_model(paste("T3 logit, fast on", cm), "fast", cm, "cohort", family = "logit")
+```
+
+# Test 4. Cox proportional hazards {.tabset}
+
+## PhD to first appointment {.tabset}
+
+A hazard of being appointed after the PhD is defined only for people appointed after it, so this model uses positive delays.
+
+```{r test4-hire, results='asis'}
+for (cm in MEASURES) run_cox(paste("T4 Cox, PhD to appointment, on", cm), "delay", "hired", cm, "post_2010")
+```
+
+## PhD to docent {.tabset}
+
+Everyone with a PhD enters, and people not yet habilitated are censored on `r P$censor_date`.
+
+```{r test4-docent, results='asis'}
+for (cm in MEASURES) run_cox(paste("T4 Cox, PhD to docent, on", cm), "hab_years", "hab_event", cm, "post_2010")
+```
+
+# Speed of employment, a separate OLS with its own covariates {.tabset}
+
+This regression leaves the network out and explains the delay with characteristics of the person and the dissertation. `advisor_listed` is an advisor who is on the scraped staff list, `advisor_prior_students` the number of the advisor's earlier doctoral students in the data, `female` is read off the surname ending, `main_field` is the modal professional field (`r top_field`), `abroad` a degree defended abroad, `inbred` a PhD from the home institution, `log_pages` the length of the dissertation and `foreign_language` a dissertation not written in Bulgarian. The extended set costs observations because the register does not record the awarding school or the page count for older degrees. A covariate is dropped automatically when it has fewer than `r P$min_obs` observations or no variation in the estimation sample.
+
+```{r speed, results='asis'}
+S_CORE <- c("advisor_listed", "advisor_prior_students", "female", "main_field", "abroad", "cohort", "post_2010")
+S_FULL <- c(S_CORE, "inbred", "log_pages", "foreign_language")
+m_s1 <- run_model("S1 delay, core covariates", "delay", NULL, S_CORE, h = 2)
+m_s2 <- run_model("S2 delay, extended covariates", "delay", NULL, S_FULL, h = 2)
+m_s3 <- run_model("S3 delay, core, entry observed", "delay", NULL, S_CORE, data = A_entry, h = 2)
+m_s4 <- run_model("S4 delay, core, hired after the PhD", "delay", NULL, S_CORE, data = A_after, h = 2)
+m_s5 <- run_model("S5 delay_home, core", "delay_home", NULL, S_CORE, h = 2)
+m_s6 <- run_model("S6 PhD to docent, core", "delay_docent", NULL, S_CORE, h = 2)
+m_s7 <- run_model("S7 fast absorption (logit), core", "fast", NULL, setdiff(S_CORE, "post_2010"), family = "logit", h = 2)
+```
+
+# Centrality and the person's own covariates together {.tabset}
+
+The appendix specification with the fuller `Z`.
+
+```{r combined, results='asis'}
+for (cm in MEASURES) run_model(paste("C OLS, delay on", cm, "+ own covariates"), "delay", cm, S_CORE, h = 2)
+```
+
+# All coefficients in one table
+
+```{r all-coefs}
+cols <- c("model", "outcome", "regressor", "n", "term", "estimate", "loo_min", "loo_max", "se_classical", "p_classical", "se_HC1", "p_HC1",
+          "ci_low_HC1", "ci_high_HC1", "se_net_uniform", "p_net_uniform", "se_net_decay", "p_net_decay", "odds_ratio", "hazard_ratio")
+ALL <- do.call(rbind, lapply(ALL_COEFS, function(d) { for (c in setdiff(cols, names(d))) d[[c]] <- NA; d[, cols] }))
+tab(ALL)
+```
+
+```{r export}
+if (isTRUE(P$write_csv)) {
+  out <- function(d, f) { con <- file(f, open = "w", encoding = "UTF-8"); writeChar("﻿", con, eos = NULL); write.csv(d, con, row.names = FALSE, na = ""); close(con) }
+  out(A, "analysis_people.csv"); out(cent_all, "analysis_centrality_all_nodes.csv")
+  out(ev_ties, "analysis_ties.csv"); out(ALL, "analysis_coefficients.csv")
+  cat("Written: analysis_people.csv, analysis_centrality_all_nodes.csv, analysis_ties.csv, analysis_coefficients.csv\n")
+}
+```
+
+# Session
+
+```{r session}
+sessionInfo()
+```

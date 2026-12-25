@@ -1,0 +1,10 @@
+"statistic","original_parsing","corrected"
+"adv_ca",0.442,0.594
+"adv_doc",0.33,0.46
+"adv_prof",0.192,0.154
+"adv_person",0.427,0.597
+"repeat_share",0.564,0.704
+"edges",2819,3516
+"recip",67,90
+"cycles3",18,29
+"trans",1007,1657

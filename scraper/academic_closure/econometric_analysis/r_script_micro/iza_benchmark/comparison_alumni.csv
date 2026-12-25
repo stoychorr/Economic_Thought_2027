@@ -1,0 +1,580 @@
+gen_id,name,phd_year,dept,cell_years,advisors,advisor_ids,page_depts,adv_section_found,nep
+pfi338,"Fiorin, Stefano",2018,aguclus,2018,Romain Wacziarg,pwa67,aguclus,True,"{""exp"": 10, ""sea"": 6}"
+pka1376,"Kargar, Mahyar",2019,aguclus,2018,Andrea L. Eisfeldt; Mikhail Chernov,pei27; pch756,aguclus,True,"{""fmk"": 3, ""cfn"": 2, ""mst"": 2}"
+pya499,"Yang, Yang",2017,aguclus,2018,Romain Wacziarg,pwa67,aguclus,True,{}
+pbr734,"Berard, Guillaume",2020,amseafr,2020,Alain Trannoy,ptr76,amseafr,True,"{""ure"": 4, ""pbe"": 2}"
+pen107,"End, Nicolas",2021,amseafr,2020,Karine Gente; Thomas Seegmuller,pge83; pse417,amseafr,True,"{""mac"": 6}"
+pga950,"Galvan, Estefania",2020,amseafr,2020,Cecilia Garcia-Penalosa,pga245,amseafr,True,"{""lam"": 8}"
+pge303,"Genna, Kevin",2021,amseafr,2020,Raouf Boucekkine; Alain Venditti,pbo84; pve104,amseafr,True,"{""knm"": 2, ""dge"": 1, ""hme"": 1, ""mac"": 1, ""ure"": 1}"
+plo488,"Loper, Jordan",2020,amseafr,2020,Christian Schluter; Roberta Ziparo,psc680; pzi146,amseafr,True,"{""soc"": 6, ""sea"": 4, ""dev"": 3}"
+psb14,"Sbia, Rashid",2021,amseafr,2020,,,amseafr,True,"{""ene"": 17, ""ara"": 14, ""fdg"": 6, ""env"": 5}"
+pvi406,"Vives, Remi",2019,amseafr,2020,Dufourt Dufourt; Alain Venditti,pdu22; pve104,amseafr,True,"{""big"": 2, ""dge"": 2, ""mac"": 2, ""cba"": 1, ""cmp"": 1, ""eec"": 1, ""mon"": 1, ""ore"": 1}"
+pco1225,"Collins, Clay",2023,bewvuus,2023,Brad Humphreys,phu36,bewvuus,True,{}
+pma3336,"Martin, Joshua C",2023,bewvuus,2023,Joshua C. Hall,pha423,dewvuus,True,"{""his"": 1}"
+ppa1644,"Paranavitana, Dinushka",2024,bewvuus,2023,Brad Humphreys,phu36,bewvuus,True,{}
+pla789,"Larsen, Vegard",2017,cambino,2017,Tommy Sveen; Hilde C. Bjornland,psv10; pbj2,cambino,True,"{""mac"": 17, ""big"": 11, ""mon"": 9, ""ene"": 6, ""cmp"": 5}"
+pgu544,"Gui-Diby, Steve Loris",2016,ceauvfr,2017,,,ceauvfr,True,{}
+psa1427,"Sawadogo, Relwende",2016,ceauvfr,2017,Samuel Guerineau; Idrissa Ouedraogo,; pou77,ceauvfr,True,"{""ias"": 6}"
+pyo128,"Yohou, Hermann Djedje",2016,ceauvfr,2017,Michael Goujon; Wautabouna Ouattara,pgo132; pou27,ceauvfr,True,{}
+pma2748,"Mazrekaj, Deni",2019,cekulbe,2018,Kristof De Witte,pde367,cekulbe,True,{}
+pna785,"Navarini, Lorenzo",2024,cekulbe,2025,Dieter Verhaest; Olivier De Groote,pve195; pde1168,cekulbe,True,"{""lma"": 4, ""edu"": 3, ""lab"": 1, ""neu"": 1, ""rmg"": 1}"
+pch2320,"Chaves-Fonseca, Cayrua",2023,cemfies,2023,Gerard Llobet,pll11,cemfies,True,{}
+plo603,"Lopez Segovia, Javier",2022,cemfies,2023,Nezih Guner,pgu40,cemfies,True,"{""dge"": 4, ""mac"": 3, ""pbe"": 3, ""lab"": 1, ""pub"": 1}"
+plu516,"Luccioletti, Claudio",2024,cemfies,2023,Nezih Guner,pgu40,cemfies,True,"{""com"": 1, ""geo"": 1, ""lma"": 1, ""ure"": 1}"
+pma3653,"Maruthiah, Christian R",2024,cemfies,2023,,,cemfies,True,"{""his"": 1}"
+pyi183,"Yin, Yongkun",2023,cemfies,2023,Nezih Guner,pgu40,cemfies,True,"{""ban"": 2, ""cna"": 2, ""dem"": 2, ""bec"": 1, ""dge"": 1, ""ent"": 1, ""gro"": 1, ""hea"": 1, ""int"": 1}"
+pde1284,"de Sousa Rodrigues, Diego",2024,cfmspfr,2023,Xavier Ragot,pra60,cfmspfr,True,"{""cba"": 1, ""mac"": 1, ""mon"": 1}"
+pmi622,"Minale, Luigi",2015,cmucluk,2016,Christian Dustmann,pdu62,cmucluk,True,"{""mig"": 13, ""eur"": 12, ""lab"": 11, ""ure"": 9}"
+pab381,"Aboutajdine, Reda",2019,crestfr,2019;2020,Pierre Picard,ppi151,crestfr,True,"{""mic"": 3, ""acc"": 2, ""ias"": 2, ""gth"": 1, ""law"": 1}"
+pfe578,"Ferey, Antoine",2021,crestfr,2020,Pierre C. Boyer; Jean-Baptiste Michau,pbo355; pmi565,crestfr,True,"{""pub"": 6, ""pbe"": 5}"
+plo556,"Louaas, Alexis",2018,crestfr,2019,Pierre Picard,ppi151,crestfr,True,"{""ias"": 8, ""rmg"": 7}"
+pmo1321,"Molina, Hugo",2018,crestfr,2019,Claire Chambolle; Celine Bonnet,pch542; pbo582,crestfr,True,"{""com"": 11, ""agr"": 7, ""reg"": 7, ""gth"": 5, ""ind"": 4, ""mic"": 3}"
+pra875,"Raj, Anasuya",2020,crestfr,2019;2020,Pierre Picard; Pierre C. Boyer,ppi151; pbo355,crestfr,True,"{""eec"": 1, ""hea"": 1, ""ias"": 1, ""mac"": 1, ""mic"": 1, ""pbe"": 1}"
+ptr386,"Tricaud, Clemence",2020,crestfr,2019;2020,Pierre C. Boyer; Bruno Crépon,pbo355; pcr135,crestfr,True,"{""pol"": 8, ""ure"": 7, ""cdm"": 5}"
+pka1543,"Kalash, Basheer",2020,ddsculu,2021,,,ddsculu,True,"{""ino"": 6, ""ure"": 5, ""geo"": 4, ""eur"": 3, ""tid"": 3, ""sbm"": 2}"
+pko1052,"Kostyrka, Andrei Victorovitch",2021,ddsculu,2021,Antonio Cosma; Gautam Tripathi,pco765; ptr18,ddsculu,True,"{""ecm"": 4, ""mac"": 1, ""ore"": 1, ""rmg"": 1}"
+pbo630,"Borowczyk-Martins, Daniel",2014,debriuk,2013,Fabien Postel-Vinay; Gregory Jolivet,ppo9; pjo201,debriuk,True,"{""mac"": 12, ""lab"": 10, ""ltv"": 9, ""dge"": 8, ""lma"": 8}"
+pbr675,"Bradley, Jake",2014,debriuk,2013,Fabien Postel-Vinay; H�l�ne Turon,ppo9; ptu25,debriuk,True,"{""dge"": 5}"
+pga409,"Garside, Ludivine",2012,debriuk,2013,,,debriuk,True,{}
+pja463,"Janke, Katharina Marie",2014,debriuk,2013,Carol Propper,ppr36,debriuk,True,"{""hea"": 6}"
+pma1665,"Macmillan, Lindsey A.",2012,debriuk,2013,Paul Gregg; Deborah Wilson,pgr247; pwi190,debriuk,True,"{""edu"": 18, ""lab"": 13, ""eur"": 10, ""ure"": 9, ""ltv"": 8, ""dem"": 5}"
+pav83,"Avis, Eric",2019,debrkus,2019,,,debrkus,True,{}
+pbe1067,"Benzarti, Youssef",2016,debrkus,2017,Emmanuel Saez,psa117,debrkus,True,"{""pbe"": 13, ""pub"": 9}"
+pbl188,"Bleemer, Zachary",2021,debrkus,2021;2022,David E. Card,pca271,debrkus,True,"{""his"": 6, ""edu"": 5}"
+pbr892,"Brunet, Gillian",2017,debrkus,2017,Christina Duckworth Romer,pro407,debrkus,True,"{""his"": 2, ""fle"": 1, ""hpe"": 1}"
+pgo820,"Gonzalez, Felipe",2017,debrkus,2017,Edward Andrew Miguel,pmi499,debrkus,True,"{""his"": 32, ""pol"": 16, ""cdm"": 8, ""hea"": 8, ""lam"": 7, ""soc"": 6, ""ure"": 6}"
+pgu398,"Guarin, Arlen",2022,debrkus,2021;2022;2023,Emmanuel Saez; Edward Andrew Miguel,psa117; pmi499,debrkus,True,{}
+pha1424,"Haanwinckel, Daniel",2019,debrkus,2019,Patrick M. Kline; Frederico Finan,pkl131; pfi199,debrkus,True,"{""lma"": 4, ""dge"": 3, ""hrm"": 2, ""iue"": 2}"
+phl19,"Hlatshwayo, Sandile",2017,debrkus,2017,Maurice Obstfeld; Andres Rodriguez-Clare,pob13; pro372,debrkus,True,{}
+phs40,"Hsu, Eric",2022,debrkus,2021;2022;2023,Edward Andrew Miguel,pmi499,debrkus,True,{}
+pla856,"Lapid, Patrick Andrew",2017,debrkus,2017,Jesse Rothstein,pro180,debrkus,True,{}
+pma3373,"Manelici, Isabela",2020,debrkus,2019;2021,Andres Rodriguez-Clare; Benjamin Faber,pro372; pfa662,debrkus,True,"{""int"": 8}"
+ppe705,"Pedemonte, Mathieu",2020,debrkus,2019;2021,Yuriy Gorodnichenko,pgo175,debrkus,True,"{""mon"": 21, ""opm"": 13, ""cba"": 11, ""his"": 7, ""mac"": 6}"
+psz73,"Szucs, Ferenc",2018,debrkus,2017;2019,Frederico Finan,pfi199,debrkus,True,{}
+pta714,"Tazhitdinova, Alisa",2016,debrkus,2017,Emmanuel Saez,psa117,debrkus,True,"{""pbe"": 9, ""pub"": 6}"
+pto327,"Tortarolo, Dario",2020,debrkus,2019;2021,Emmanuel Saez; Alan Auerbach,psa117; pau33,debrkus,True,"{""pbe"": 8, ""iue"": 6, ""pub"": 6, ""exp"": 5}"
+pug23,"Ugarte, Cristian",2022,debrkus,2021;2022;2023,,,debrkus,True,"{""int"": 6}"
+pul71,"Ulate, Mauricio",2019,debrkus,2019,Yuriy Gorodnichenko; Andres Rodriguez-Clare,pgo175; pro372,debrkus,True,"{""int"": 13, ""cna"": 10, ""mon"": 10, ""dge"": 9, ""ban"": 6, ""cba"": 6, ""mac"": 6}"
+pwe496,"Weber, Jacob Philip",2023,debrkus,2022;2023,,,debrkus,True,"{""mon"": 7, ""dge"": 5, ""cba"": 4, ""mac"": 4, ""his"": 3}"
+pwe526,"Wei, Dong",2020,debrkus,2019;2021,Philipp Strack; Chris Shannon,pst716; psh145,debrkus,True,"{""cta"": 2, ""mic"": 2, ""knm"": 1}"
+pya728,"Yaremko, Vitaliia",2023,debrkus,2022;2023,,,debrkus,True,{}
+pyi193,"Yi, Moises",2016,debrkus,2017,David E. Card,pca271,debrkus,True,"{""ure"": 7, ""geo"": 5, ""lab"": 5, ""lma"": 5}"
+pca1225,"Cavounidis, Costas",2017,decbuus,2018,Kevin Lang,pla83,decbuus,True,{}
+pdo586,"Domenech-Arumi, Gerard",2021,decbuus,2022,M. Daniele Paserman,ppa129,iedbuus,True,"{""ure"": 5, ""eur"": 4, ""age"": 3, ""lma"": 3, ""eec"": 2}"
+pga1342,"Garro-Marin, Cesar",2023,decbuus,2022,M. Daniele Paserman,ppa129,decbuus,True,"{""lma"": 1}"
+phi272,"Hilmy, Masyhur A.",2023,decbuus,2022,Samuel Bazzi,pba961,decbuus,True,"{""sea"": 8, ""ure"": 6, ""his"": 5, ""isf"": 5, ""edu"": 4}"
+pis278,"Islam, Md Deen",2022,decbuus,2022,,,decbuus,True,{}
+pli1059,"Lipsitz, Michael",2017,decbuus,2018,Andrew F. Newman; Kevin Lang,pne64; pla83,decbuus,True,{}
+ppa1568,"Payro Chew, Fernando",2021,decbuus,2022,Larry G. Epstein,pep2,decbuus,True,"{""mic"": 5}"
+psh1214,"Shu, Martin",2022,decbuus,2022,David Lagakos; Pascual Restrepo,pla492; pre276,decbuus,True,"{""ene"": 4, ""reg"": 1, ""tid"": 1}"
+ptu220,"Tucker, Lee",2018,decbuus,2018,M. Daniele Paserman,ppa129,decbuus,True,"{""lab"": 1}"
+pwe539,"Weber, Anna",2021,decbuus,2022,Kevin Lang; M. Daniele Paserman,pla83; ppa129,decbuus,True,"{""his"": 3, ""lab"": 3, ""cdm"": 2, ""dem"": 2, ""gen"": 2, ""pol"": 2}"
+pye151,"Ye, Han",2018,decbuus,2018,Johannes F. Schmieder,psc344,decbuus,True,"{""age"": 29, ""hea"": 17, ""eur"": 13, ""dem"": 10, ""lab"": 8, ""lma"": 5}"
+psc969,"Schechter, Lauren",2022,decolus,2023,Brian Charles Cadena,pca991,decolus,True,"{""lab"": 1, ""law"": 1, ""lma"": 1, ""ure"": 1}"
+pbu516,"Burton, Anne M.",2021,decorus,2020,John Cawley,pca6,decorus,True,"{""law"": 2, ""hea"": 1}"
+pde1537,"Deneault, Christa",2023,decorus,2023,,,decorus,True,"{""edu"": 4, ""lma"": 4, ""mid"": 2, ""uep"": 2, ""ure"": 2}"
+pfi368,"Fieldhouse, Andrew Jack",2019,decorus,2018;2019;2020,,,decorus,True,"{""mac"": 6, ""eff"": 5, ""ure"": 5, ""tid"": 4}"
+ppi427,"Pitsuwan, Fikri",2021,decorus,2020,David Easley; Kaushik Basu,pea15; pba464,decorus,True,"{""mic"": 2, ""cdm"": 1, ""cmp"": 1, ""gth"": 1, ""pay"": 1, ""pol"": 1, ""pub"": 1}"
+psi928,"Sim, Khai Zhi",2019,decorus,2018;2019;2020,Karl Shell,psh2,decorus,True,{}
+pwa1105,"Wasser, David N",2023,decorus,2023,,,decorus,True,"{""lab"": 5, ""ure"": 5, ""lma"": 4}"
+pga1073,"Galvez-Soriano, Oscar de Jesus",2023,decuhus,2023,Aimee Chin,pch902,decuhus,True,"{""ene"": 2, ""env"": 2, ""age"": 1, ""dev"": 1, ""for"": 1, ""mac"": 1}"
+pmo1067,"Mota Aquino, Jose Manuel",2023,decuhus,2023,,,decuhus,True,{}
+psi513,"Singleton, John D.",2017,dedukus,2018,Peter Arcidiacono; Patrick Bayer,par211; pba636,dedukus,True,"{""ure"": 11, ""edu"": 7}"
+pco723,"Colella, Fabrizio",2022,deelsch,2023,Rafael Lalive; David E. Card,pla4; pca271,deelsch,True,"{""hrm"": 4, ""lab"": 3, ""spo"": 2}"
+pgo812,"Gong, Xiangyu",2018,deemous,2018,David Tomás Jacho-Chávez; Kim P. Huynh,pja134; phu77,deemous,True,{}
+plu393,"Lundberg, Alexander",2017,deemous,2018,David Tomás Jacho-Chávez; Kim P. Huynh,pja134; phu77,deemous,True,{}
+pbe571,"Bee, C. Adam",2011,deendus,2012,William N. Evans,pev28,deendus,True,{}
+pcu166,"Curtis, Chadwick C.",2012,deendus,2012,Nelson C. Mark,pma186,deendus,True,{}
+pga833,"Garin, Julio",2012,deendus,2012,Michael J. Pries,ppr181,deendus,True,{}
+pjo272,"Jones, Michael David",2012,deendus,2012,William N. Evans,pev28,deendus,True,{}
+pmu777,"Munnich, Elizabeth",2013,deendus,2012,William N. Evans,pev28,deendus,True,{}
+pbo1012,"Borusyak, Kirill",2018,deharus,2018;2019,Pol Antras,pan181,deharus,True,"{""ecm"": 12, ""int"": 9}"
+pcr186,"Craig, Ashley Cooper",2019,deharus,2018;2019;2020,Stefanie Stantcheva,pst824,deharus,True,"{""pub"": 6, ""pbe"": 5}"
+pde955,"de Gortari, Alonso",2018,deharus,2018;2019,Pol Antras,pan181,deharus,True,"{""int"": 9}"
+pem53,"Emanuel, Natalia",2021,deharus,2020;2021,Lawrence F. Katz; Nathaniel Hendren,pka266; phe527,deharus,True,{}
+phe605,"He, Kevin",2019,deharus,2018;2019;2020,Drew Fudenberg; Matthew Rabin,pfu49; pra660,deharus,True,"{""mic"": 15, ""gth"": 12, ""exp"": 6}"
+pja645,"Jagadeesan, Ravi",2020,deharus,2019;2020;2021,,,deharus,True,"{""upt"": 3, ""des"": 2, ""mic"": 2, ""cta"": 1, ""net"": 1, ""ore"": 1}"
+pka1464,"Kaufmann, Marc",2017,deharus,2018,Matthew Rabin,pra660,deharus,True,{}
+pla982,"Lashkari, Danial",2017,deharus,2018,Marc J. Melitz; Pol Antras,pme260; pan181,deharus,True,"{""mac"": 7, ""gro"": 6, ""eff"": 5, ""tid"": 5}"
+pla883,"Lazarus, Eben",2018,deharus,2018;2019,John Y. Campbell; Emmanuel Farhi,pca54; pfa207,deharus,True,"{""exp"": 1, ""fmk"": 1, ""isf"": 1, ""mac"": 1, ""mon"": 1, ""neu"": 1}"
+pli1430,"Libgober, Jonathan",2018,deharus,2018;2019,Drew Fudenberg; Eric S. Maskin,pfu49; pma498,deharus,True,"{""mic"": 8, ""gth"": 7, ""exp"": 4}"
+ppi445,"Pinter, Frank",2022,deharus,2021;2023,Ariel Pakes,ppa20,deharus,True,{}
+ppr277,"Prinz, Daniel",2021,deharus,2020;2021,Timothy James Layton; David M. Cutler,pla866; pcu64,deharus,True,"{""hea"": 17, ""eur"": 7, ""bec"": 6, ""lma"": 6, ""pbe"": 6, ""tra"": 5}"
+pth382,"Thakral, Neil",2018,deharus,2018;2019,Lawrence F. Katz; Andrei Shleifer,pka266; psh93,deharus,True,"{""ecm"": 1}"
+pgo908,"Gonzalez-Ramirez, Jimena",2016,deiasus,2017,Catherine Louise Kling,pkl29,deiasus,True,{}
+pla946,"Lacy, Katherine",2018,deiasus,2017,Wallace E. Huffman; Peter Orazem,phu263; por6,deiasus,True,{}
+pli989,"Li, Ziran",2017,deiasus,2017,Dermot James Hayes; Keri L. Jacobs,pha113; pja495,deiasus,True,{}
+ppe806,"Perry, Edward D.",2016,deiasus,2017,GianCarlo Moschini; David A. Hennessy,pmo240; phe77,deiasus,True,"{""env"": 6}"
+pli1669,"Li, Muxin",2019,deiubus,2019,Filomena Garcia,pga210,deiubus,True,"{""pay"": 2, ""big"": 1, ""com"": 1, ""cta"": 1, ""ict"": 1, ""ind"": 1, ""mic"": 1, ""ore"": 1}"
+pma3177,"Mao, Ruoyun",2020,deiubus,2019,,,deiubus,True,"{""cba"": 2, ""dge"": 2, ""mac"": 2, ""mon"": 2, ""ban"": 1}"
+pne315,"Nelson, Jaeger",2018,deiubus,2019,Gerhard Glomm,pgl33,deiubus,True,{}
+ppa1351,"Park, Kwangyong",2018,deiubus,2019,Eric Leeper,ple3,deiubus,True,"{""mon"": 5}"
+plv21,"Alvarez Pereira, Brais",2017,deiueit,2017;2018,Andrea Mattozzi,pma622,deiueit,True,{}
+pan652,"Andreottola, Giovanni",2017,deiueit,2017;2018,Andrea Mattozzi,pma622,deiueit,True,"{""mic"": 2, ""pol"": 2, ""com"": 1}"
+pbo1108,"Bonk, Alica Ida",2020,deiueit,2019,,,deiueit,True,"{""ban"": 1, ""cta"": 1, ""fdg"": 1, ""gen"": 1, ""int"": 1, ""isf"": 1, ""lma"": 1, ""mac"": 1, ""opm"": 1, ""ure"": 1}"
+pbr774,"Brendler, Pavel",2016,deiueit,2017,Andrea Mattozzi; Arpad J. Abraham,pma622; pab40,deiueit,True,"{""dge"": 5, ""pbe"": 5, ""pub"": 4, ""age"": 2}"
+pci194,"Cintolesi, Andrea",2019,deiueit,2018;2019,Andrea Mattozzi; Andrea Ichino,pma622; pic3,deiueit,True,"{""eur"": 2, ""lab"": 2, ""lma"": 2, ""reg"": 2}"
+pde1177,"De Moragas, Antoni-Italo",2018,deiueit,2017;2018;2019,Andrea Mattozzi; David Knudsen Levine,pma622; ple26,deiueit,True,"{""pol"": 2, ""com"": 1, ""eur"": 1, ""law"": 1, ""mic"": 1}"
+pfe487,"Ferrari, Alessandro",2020,deiueit,2019,Ramon Marimon; Philipp Albert Theodor Kircher,pma763; pki184,deiueit,True,"{""int"": 5}"
+pga868,"Gazzani, Andrea Giovanni",2017,deiueit,2017;2018,Evi Paraskevi Pappa,ppa381,deiueit,True,"{""mac"": 9, ""ecm"": 5, ""ene"": 5, ""fdg"": 5}"
+pko956,"Kolb, Benedikt Mario",2017,deiueit,2017;2018,Fabio Canova; Juan J. Dolado,pca50; pdo103,deiueit,True,"{""mac"": 9, ""cba"": 7, ""ban"": 6, ""eec"": 5, ""mon"": 5}"
+pma2613,"Macci, Gabriele",2023,deiueit,2024,Philipp Albert Theodor Kircher; Russell Cooper,pki184; pco940,deiueit,True,{}
+pma2900,"Marinkov, Viktor",2019,deiueit,2018;2019,Ramon Marimon,pma763,deiueit,True,"{""cba"": 1, ""mac"": 1, ""mon"": 1}"
+pma3042,"Mazur, Karol",2019,deiueit,2018;2019,Arpad J. Abraham; Ramon Marimon,pab40; pma763,deiueit,True,{}
+pmo1538,"Moracci, Elia",2024,deiueit,2024,Russell Cooper; Andrea Ichino,pco940; pic3,deiueit,True,"{""ain"": 1, ""cba"": 1, ""dcm"": 1, ""eur"": 1, ""hea"": 1, ""mon"": 1, ""pay"": 1}"
+poh57,"Oh, Joonseok",2019,deiueit,2018;2019,Evi Paraskevi Pappa; Axelle Ferriere,ppa381; pfe389,deiueit,True,"{""mac"": 9, ""dge"": 8, ""cba"": 5, ""mon"": 5, ""lab"": 3, ""ore"": 3}"
+pro316,"Rojas, Luis E.",2016,deiueit,2017,Ramon Marimon,pma763,deiueit,True,"{""cba"": 5, ""mac"": 5, ""mon"": 5}"
+psa313,"Sanz-de-Galdeano, Anna",2023,deiueit,2024,,,deiueit,True,"{""hea"": 18, ""lab"": 7, ""eec"": 6, ""ias"": 6, ""ltv"": 5}"
+ptr399,"Tripodi, Egon",2020,deiueit,2019,David Levine,ple26,deiueit,True,"{""exp"": 19, ""hea"": 8}"
+ptr346,"Tryphonides, Andreas",2017,deiueit,2017;2018,Fabio Canova,pca50,deiueit,True,"{""ecm"": 4, ""mac"": 4}"
+pvi368,"Vicondoa, Alejandro",2017,deiueit,2017;2018,Evi Paraskevi Pappa,ppa381,deiueit,True,"{""mac"": 11, ""opm"": 10, ""fdg"": 7, ""mon"": 6, ""ifn"": 5}"
+pfo283,"Fonseca, Luis",2022,delbsuk,2023,Helene Rey,pre8,delbsuk,True,"{""eec"": 9, ""cba"": 7, ""mon"": 7, ""mac"": 5}"
+pne320,"Nenova, Tsvetelina",2024,delbsuk,2023,,,delbsuk,True,"{""opm"": 15, ""mon"": 10, ""ifn"": 9, ""mac"": 9, ""cba"": 8}"
+pag144,"Agbaglah, Messan Hova",2013,demtlca,2014,Lars Ehlers; Massimiliano Amarante,peh7; pam125,demtlca,True,{}
+pbe831,"Beland, Louis-Philippe",2014,demtlca,2014,Baris Kaymak; Daniel Parent,pka696; ppa285,demtlca,True,"{""ure"": 11, ""lma"": 10, ""edu"": 7, ""ent"": 6, ""pol"": 6, ""hea"": 5, ""tre"": 5}"
+pbe884,"Benatia, David",2018,demtlca,2018,Marine Carrasco; Etienne Billette de Villemeur,pca65; pbi70,demtlca,True,"{""ene"": 6, ""reg"": 5}"
+pge224,"Gendron-Saulnier, Catherine",2015,demtlca,2014,Sidartha Gordon,pgo523,demtlca,True,{}
+ptc16,"Tchuente, Guy",2014,demtlca,2014,Marine Carrasco; Baris Kaymak,pca65; pka696,demtlca,True,"{""ecm"": 11, ""ure"": 8, ""net"": 7, ""hea"": 6}"
+pze86,"Zeida, Teegawende Herve",2019,demtlca,2018,Baris Kaymak,pka696,demtlca,True,"{""ent"": 2, ""dge"": 1, ""isf"": 1, ""pbe"": 1, ""sbm"": 1, ""ure"": 1}"
+pau85,"Afzal, Uzma",2021,denotuk,2021,Abigail Margaret Barr; Daniele Nosenzo,pba943; pno102,denotuk,True,"{""exp"": 6}"
+pah241,"Ahmadzai, Hayatullah",2019,denotuk,2019,Oliver Morrissey,pmo1306,denotuk,True,"{""agr"": 5, ""dev"": 4, ""env"": 2}"
+pba1631,"Baader, Malte",2022,denotuk,2021,Chris Starmer; Fabio Tufano,pst59; ptu86,cdnotuk,True,"{""exp"": 8, ""gth"": 3, ""hrm"": 2}"
+pbr674,"Brey, Bjoern",2021,denotuk,2021,Giovanni Facchini,pfa31,denotuk,True,"{""his"": 10, ""pol"": 7, ""int"": 5}"
+pbu488,"Burdea, Valeria",2018,denotuk,2019,Maria Montero; Martin Sefton,pmo27; pse334,cdnotuk,True,"{""exp"": 6}"
+pca1591,"Carrillo-Viramontes, Jose Antonio",2018,denotuk,2019,Gianni De Fraja; Vincent Anesi,pde20; pan206,denotuk,True,{}
+pga740,"Gatt, William",2020,denotuk,2019;2021,Margarita Rubio; Alex Possajennikov,pru219; ppo15,denotuk,True,"{""mac"": 12, ""ure"": 5}"
+pji268,"Jin, Zhangfeng",2018,denotuk,2019,Richard Upward; Paolo Epifani,pup10; pep4,denotuk,True,"{""cna"": 11, ""lma"": 5, ""tra"": 5, ""mig"": 4, ""age"": 3, ""ure"": 3}"
+pha1239,"Haddad, Joanne",2021,deottca,2022,Abel Brodeur,pbr467,deottca,True,"{""his"": 12, ""lab"": 8}"
+pka1427,"Kattan, Lamis",2022,deottca,2022,Abel Brodeur,pbr467,deottca,True,"{""his"": 8, ""hea"": 4, ""soc"": 4}"
+pya729,"Yassin, Kareman",2023,deottca,2022,Abel Brodeur,pbr467,deottca,True,"{""ene"": 6, ""env"": 4, ""ecm"": 2}"
+pwi500,"Winichakul, Kanatip Pun",2022,depghus,2023,Lise Vesterlund,pve25,depghus,True,"{""cul"": 1, ""gro"": 1, ""his"": 1, ""int"": 1, ""mig"": 1, ""ure"": 1}"
+pca807,"Capelle, Damien",2020,deprius,2019;2020,,,deprius,True,"{""fdg"": 8, ""mon"": 7}"
+pch1966,"Chatterjee, Shoumitro",2018,deprius,2019,Esteban Rossi-Hansberg; Richard Rogerson,pro72; pro53,deprius,True,"{""gro"": 3, ""agr"": 2, ""his"": 2}"
+pfe639,"Ferdowsian, Andrew",2023,deprius,2023,Leeat Yariv,,deprius,True,{}
+phe640,"Herbst, Daniel",2018,deprius,2019,,,irprius,True,{}
+pho801,"Ho, Paul",2019,deprius,2019;2020,Mark W. Watson; Christopher Sims,pwa582; psi12,deprius,True,{}
+pli843,"Lieberman, Carl Adam",2021,deprius,2020,Alexandre Mas,pma2363,deprius,True,"{""exp"": 2, ""law"": 2, ""lma"": 2, ""ure"": 2}"
+pme1049,"Mendo, Fernando",2019,deprius,2019;2020,Markus K. Brunnermeier,pbr31,deprius,True,"{""dge"": 1, ""fdg"": 1, ""rmg"": 1}"
+pos173,"Ostrizek, Franz",2020,deprius,2019;2020,Roland J. Benabou,pbe27,deprius,True,"{""mic"": 7}"
+pqu176,"Quach, Simon",2021,deprius,2020,David Lee; Henry Farber,; ,deprius,True,"{""lab"": 4, ""lma"": 3, ""ias"": 2, ""pbe"": 2}"
+psc940,"Schnell, Molly",2018,deprius,2019,,,deprius,True,"{""hea"": 12, ""ure"": 8}"
+pzh736,"Zhou, Haonan",2024,deprius,2023,Mark Aguiar,pag57,isprius,True,"{""mon"": 9, ""ifn"": 7, ""opm"": 7, ""ban"": 4, ""cba"": 3, ""fdg"": 3}"
+pco997,"Compton, Olivia Ann",2019,depurus,2018,Trevor Spencer Gallen,pga944,depurus,True,{}
+pma2553,"Mallatt, Justine",2018,depurus,2018,Kevin J. Mumford,pmu208,depurus,True,"{""hea"": 3, ""dem"": 1, ""lab"": 1, ""law"": 1, ""lma"": 1, ""mac"": 1}"
+psh1029,"Shen, Danqing",2018,depurus,2018,Kevin J. Mumford,pmu208,depurus,True,"{""lma"": 1, ""ure"": 1}"
+pwa1123,"Wai, Sebastian",2017,depurus,2018,Stephen Martin,pma284,depurus,True,{}
+pev71,"Evdokimov, Kirill S.",2022,dericus,2022,Hülya K. K. Eraslan (Hulya K. K. Eraslan),per31,dericus,True,"{""cdm"": 2, ""mic"": 2, ""pol"": 1}"
+pma2763,"Maaitah, Ahmad",2020,desotuk,2019,Tapas Mishra,pmi121,desotuk,True,{}
+pma2869,"Marioni, Larissa da Silva",2019,desotuk,2019,Thomas Gall,pga183,desotuk,True,{}
+pre651,"Ren, Xiaohang",2020,desotuk,2019,,,desotuk,True,{}
+pca1716,"Caratelli, Daniele",2023,destaus,2022;2024,Adrien Auclert; Patrick Kehoe,pau84; pke4,destaus,True,"{""mac"": 4, ""big"": 2, ""for"": 2}"
+pco1032,"Conway, Jacob C.",2024,destaus,2024,Matthew Aaron Gentzkow,pge43,destaus,True,"{""ure"": 4, ""mac"": 2}"
+pwa1169,"Watt, Mitchell",2025,destaus,2024,Paul Milgrom,pmi34,destaus,True,"{""des"": 1, ""mic"": 1}"
+pzo102,"Zohar, Tom",2021,destaus,2022,,,destaus,True,"{""lab"": 11, ""dem"": 7, ""hea"": 6, ""bec"": 5}"
+pde1130,"Delventhal, Matthew Johnston",2018,deuabes,2019,Nezih Guner,pgu40,deuabes,True,"{""his"": 3, ""evo"": 2, ""gro"": 2, ""cmp"": 1, ""dem"": 1, ""dge"": 1, ""geo"": 1, ""int"": 1, ""lab"": 1, ""ore"": 1, ""tre"": 1, ""ure"": 1}"
+pga1039,"Garcia-Louzao, Jose",2019,deuabes,2019,Ana Rute Cardoso,pca97,deuabes,True,"{""lma"": 14, ""eur"": 12, ""lab"": 7, ""tra"": 7}"
+pho780,"Houstecka, Anna",2020,deuabes,2019,Nezih Guner,pgu40,deuabes,True,"{""ger"": 2, ""hea"": 2, ""mac"": 1}"
+ppi556,"Pietrobon, Davide",2019,deuabes,2019,Tomás Ródriguez-Barraquer; Pau Milán,; ,deuabes,True,"{""dem"": 1, ""hea"": 1, ""inv"": 1}"
+pru342,"Ruggieri, Alessandro",2019,deuabes,2019,Nezih Guner,pgu40,deuabes,True,"{""dge"": 12, ""eur"": 9, ""lma"": 9, ""lab"": 7, ""com"": 5}"
+pta791,"Tapsoba, Augustin",2019,deuabes,2019,Joan Llull; Hannes Felix Mueller,pll15; pmu156,deuabes,True,"{""afr"": 2, ""dev"": 2, ""for"": 2, ""hea"": 2}"
+pcu195,"Curci, Federico",2019,deuc3es,2019,Ricardo Mora Villarrubia,pmo261,deuc3es,True,{}
+pgx10,"Galvez Iniesta, Ismael",2020,deuc3es,2019,Matthias Kredler,pkr58,deuc3es,True,"{""eur"": 6, ""lab"": 3, ""lma"": 3, ""mac"": 3}"
+pgo845,"Gonzalez, Beatriz",2019,deuc3es,2019,Andres Erosa,per18,deuc3es,True,"{""mac"": 8, ""dge"": 6, ""ent"": 6, ""mon"": 6, ""sbm"": 6}"
+pta382,"Taufemback, Cleiton Guollo",2018,deuc3es,2019,Carlos Velasco,pve103,deuc3es,True,{}
+pad209,"Adams, Jonathan J.",2016,deuchus,2017,Loukas Karabarbounis,pka357,deuchus,True,"{""dge"": 11, ""cba"": 9, ""mon"": 8, ""mac"": 7}"
+pga905,"Gay, Victor",2018,deuchus,2017;2019,Richard Hornbeck,pho502,deuchus,True,"{""his"": 30, ""dem"": 7, ""gro"": 7, ""lab"": 7, ""pol"": 5, ""ure"": 5}"
+phu293,"Humphries, John Eric",2017,deuchus,2017,James J. Heckman; Magne Mogstad,phe22; pmo570,deuchus,True,"{""ure"": 20, ""edu"": 13, ""ltv"": 13, ""lab"": 10, ""hea"": 6, ""law"": 5, ""lma"": 5}"
+pki668,"Kikkawa, Ken",2018,deuchus,2017;2019,,,deuchus,True,"{""int"": 17, ""com"": 11, ""ind"": 5}"
+ple868,"Lenzu, Simone",2018,deuchus,2017;2019,,,deuchus,True,"{""mac"": 6, ""mon"": 6, ""eff"": 5}"
+pmo1210,"Mountjoy, Jack",2018,deuchus,2017;2019,Magne Mogstad,pmo570,deuchus,True,"{""lma"": 5, ""edu"": 4, ""ure"": 3, ""eur"": 2, ""isf"": 2, ""law"": 2}"
+pos133,"Ospina-Tejeiro, Juan J.",2017,deuchus,2017,Erik Hurst,phu87,deuchus,True,"{""mac"": 8, ""cba"": 6, ""dge"": 6, ""mon"": 6, ""lma"": 5}"
+ppo758,"Pope, Nolan",2017,deuchus,2017,,,deuchus,True,"{""edu"": 5}"
+pro1077,"Rodriguez, Jorge",2018,deuchus,2017;2019,Derek A. Neal,pne138,deuchus,True,{}
+pse737,"Setzler, Bradley",2017,deuchus,2017,,,deuchus,True,"{""lma"": 13, ""com"": 9, ""int"": 7, ""ure"": 6, ""bec"": 5, ""geo"": 5, ""ltv"": 5}"
+pso699,"Sollaci, Alexandre Balduino",2020,deuchus,2019,Ufuk Akcigit; Chad Syverson,pak203; psy13,deuchus,True,{}
+pxi58,"Xie, Danxia Daniel",2017,deuchus,2017,Casey Mulligan,pmu64,deuchus,True,{}
+pye130,"Ye, Karen J.",2019,deuchus,2019,,,deuchus,True,{}
+pco1042,"Couture, Cody",2021,deucius,2022,Eric T. Swanson,psw16,deucius,True,"{""mon"": 2, ""soc"": 2, ""cba"": 1, ""ure"": 1}"
+psu355,"Sullivan, Aaron David",2024,deucius,2023,Guillaume Rocheteau,pro264,deucius,True,{}
+pza467,"Zamarripa, Rene",2022,deucius,2022;2023,,,deucius,True,"{""for"": 1, ""mac"": 1}"
+pan515,"Andrew, Alison Ruth",2022,deucluk,2022;2023,,,deucluk,True,{}
+pce249,"Cerkez, Nicolas",2024,deucluk,2023;2024,Imran Rasul,pra365,deucluk,True,"{""dev"": 2, ""afr"": 1, ""agr"": 1, ""bec"": 1, ""ent"": 1, ""env"": 1, ""iue"": 1, ""pol"": 1}"
+pco852,"Costa Dias, Monica",2002,deucluk,2003,Richard Blundell; Costas Meghir,pbl81; pme144,deucluk,True,"{""ltv"": 32, ""eur"": 17, ""dem"": 13, ""lab"": 13, ""hrm"": 11, ""pbe"": 11, ""lma"": 9, ""dge"": 6, ""ecm"": 6, ""edu"": 6, ""upt"": 6, ""hea"": 5}"
+pdi41,"Di Liberto, Adriana",2004,deucluk,2003,Wendy Carlin,pca277,deucluk,True,"{""edu"": 10, ""eff"": 9, ""eur"": 9, ""ure"": 9, ""geo"": 6, ""hrm"": 6}"
+pmc283,"McNally, Sandra",2003,deucluk,2003,Christian Dustmann,pdu62,deucluk,True,"{""edu"": 62, ""ure"": 55, ""lab"": 17, ""eur"": 8, ""hrm"": 8}"
+pmi1079,"Miglino, Enrico",2023,deucluk,2022;2023;2024,,,deucluk,True,"{""ure"": 3, ""lam"": 2}"
+pob67,"Obermeier, Tim",2022,deucluk,2022;2023,,,deucluk,True,"{""dge"": 1, ""ias"": 1, ""lab"": 1, ""lma"": 1, ""pbe"": 1}"
+ppe604,"Pereira, Sonia",2002,deucluk,2003,Christian Dustmann,pdu62,deucluk,True,{}
+ppi33,"Pijoan-Mas, Josep",2002,deucluk,2003,Giovanni Luca Violante,pvi7,deucluk,True,"{""dge"": 28, ""mac"": 15, ""bec"": 12, ""eff"": 9, ""sbm"": 8, ""hea"": 7, ""ltv"": 7, ""cfn"": 6, ""dem"": 6, ""eec"": 6, ""ent"": 6, ""lma"": 6, ""eur"": 5, ""lab"": 5, ""pbe"": 5, ""pub"": 5}"
+ppo295,"Postl, Peter",2004,deucluk,2003,Tilman Matthias Börgers,pbo407,deucluk,True,{}
+pre629,"Read, Matthew",2022,deucluk,2022;2023,Vincent Sterk; Raffaella Giacomini,pst482; pgi20,deucluk,True,"{""ets"": 9, ""ecm"": 8}"
+psa1537,"Salvati, Francesca",2021,deucluk,2022,Orazio Attanasio; Richard Blundell,pat7; pbl81,deucluk,True,"{""exp"": 6, ""ure"": 6}"
+psi28,"Sianesi, Barbara",2002,deucluk,2003,Costas Meghir; Richard Blundell,pme144; pbl81,deucluk,True,"{""lab"": 7, ""ltv"": 5}"
+psm177,"Smith, Kate",2022,deucluk,2022;2023,Richard Blundell; Aureo de Paula,pbl81; pde704,deucluk,True,"{""pbe"": 10, ""pub"": 9, ""hea"": 8, ""agr"": 7, ""reg"": 7, ""his"": 6}"
+psm259,"Smurra, Andrea",2023,deucluk,2022;2023;2024,Imran Rasul; Oriana Bandiera,pra365; pba451,deucluk,True,{}
+pvo46,"von Graevenitz, Georg",2002,deucluk,2003,David Ulph; Malcolm Pemberton,; ,deucluk,True,"{""ino"": 18, ""ipr"": 14, ""com"": 9, ""tid"": 9, ""mic"": 7, ""sbm"": 5}"
+pal1324,"Aleksenko, Stepan",2024,deuclus,2023,Moritz Meyer-ter-Vehn,pme270,deuclus,True,"{""ain"": 1, ""com"": 1, ""des"": 1, ""ind"": 1, ""mic"": 1, ""reg"": 1}"
+pbu613,"Burkovskaya, Anastasia",2016,deuclus,2017,Rosa Liliana Matzkin; William R. Zame,pma1417; pza30,deuclus,True,{}
+pch2242,"Cho, Sungwoo",2024,deuclus,2023,,,deuclus,True,"{""law"": 2, ""ure"": 2, ""lab"": 1, ""lma"": 1}"
+phe236,"Hernandez, Carlos Eduardo",2016,deuclus,2017,Leah Platt Boustan,pbo332,deuclus,True,{}
+pko1018,"Kospentaris, Ioannis",2018,deuclus,2017,Gary D. Hansen; Pierre-Olivier Weill,pha52; pwe79,deuclus,True,"{""dge"": 9, ""lma"": 5, ""ure"": 4}"
+pma3425,"Maruyama, Toshitaka",2024,deuclus,2023,Lee Edward Ohanian,poh1,deuclus,True,{}
+por105,"Orak, Musa",2016,deuclus,2017,Gary D. Hansen; Lee Edward Ohanian,pha52; poh1,deuclus,True,"{""mac"": 5}"
+pro890,"Sebastian Rojas, Juan Sebastian",2022,deuclus,2023,Dora L. Costa,pco358,deuclus,True,{}
+psh1012,"Shi, Ruoyao",2017,deuclus,2017,Jinyong Hahn; Zhipeng Liao,pha1189; pli1071,deuclus,True,"{""ecm"": 11, ""ore"": 10}"
+pst840,"Stecher, Chad Daniel",2018,deuclus,2017,Dora L. Costa,pco358,deuclus,True,{}
+pus32,"Uslu, Semih",2016,deuclus,2017,Pierre-Olivier Weill,pwe79,deuclus,True,{}
+pch1900,"Chen-Zion, Ayal",2016,deucsus,2017,James E. Rauch,pra166,deucsus,True,"{""bec"": 2, ""hrm"": 2, ""lab"": 2, ""ore"": 2, ""com"": 1, ""des"": 1, ""gth"": 1, ""mic"": 1, ""net"": 1, ""pay"": 1}"
+pfe581,"Feldman, Paul Joseph",2019,deucsus,2018;2020,Charles David Sprenger,psp176,deucsus,True,"{""exp"": 5, ""cbe"": 3, ""gth"": 3, ""evo"": 2, ""soc"": 2, ""upt"": 2}"
+pfe580,"Feng, Ying",2019,deucsus,2018;2020,David Lagakos; James E. Rauch,pla492; pra166,deucsus,True,{}
+pgo1049,"Gouin-Bonenfant, Emilien",2019,deucsus,2018;2020,James Hamilton; David Lagakos,pha60; pla492,deucsus,True,{}
+phw16,"Hwang, Jungbin",2016,deucsus,2017,Yixiao Sun,psu5,deucsus,True,"{""ecm"": 10, ""ets"": 6}"
+ple1159,"Leganza, Jonathan Michael",2021,deucsus,2020,,,deucsus,True,"{""age"": 4, ""pbe"": 3, ""cwa"": 2, ""eur"": 2, ""hea"": 2, ""lab"": 2}"
+ple1231,"Levere, Michael",2016,deucsus,2017,Prashant Bharadwaj,pbh62,deucsus,True,"{""ias"": 5}"
+ple1341,"Levin, Remy",2020,deucsus,2020,David Lagakos,pla492,deucsus,True,"{""agr"": 2, ""dev"": 2, ""hea"": 2, ""sea"": 2}"
+pli910,"Lind, Nelson",2017,deucsus,2017;2018,Valerie Ann Ramey,pra154,deucsus,True,"{""int"": 7, ""cse"": 6}"
+pna749,"Nakab, Alejandro",2021,deucsus,2020,David Lagakos,pla492,deucsus,True,"{""lma"": 5, ""int"": 4, ""dge"": 3, ""iaf"": 3}"
+pti341,"Titova, Maria",2021,deucsus,2020,Joel Sobel; T. Renee Bowen,pso40; pbo759,deucsus,True,{}
+pvi481,"Vidart, Daniela",2020,deucsus,2020,David Lagakos,pla492,deucsus,True,"{""lma"": 8, ""his"": 5, ""dge"": 4, ""mac"": 4}"
+pba1528,"Baerlocher, Diogo",2019,deuiuus,2020,Stephen Parente,ppa5,deuiuus,True,{}
+pbo338,"Bonilla Mejia, Leonardo",2016,deuiuus,2017,Richard Akresh,pak31,deuiuus,True,"{""edu"": 5}"
+pbo727,"Bottan, Nicolas Luis",2018,deuiuus,2017,Dan Bernhardt,pbe65,deuiuus,True,{}
+pco618,"Cortes, Gustavo S.",2019,deuiuus,2020,Dan Bernhardt,pbe65,deuiuus,True,{}
+pdu385,"Duarte, Joao B.",2016,deuiuus,2017,Dan Bernhardt; Stephen Parente,pbe65; ppa5,deuiuus,True,"{""mon"": 14, ""mac"": 12, ""cba"": 9, ""ure"": 9, ""opm"": 6}"
+pfe570,"Feld, Brian",2020,deuiuus,2020,Rebecca L. Thornton,pth143,deuiuus,True,{}
+phw14,"Hwang, In Do",2016,deuiuus,2017,,,deuiuus,True,"{""age"": 3, ""cba"": 2, ""exp"": 2, ""mac"": 2, ""mon"": 2}"
+pma2036,"Malasquez, Eduardo A.",2017,deuiuus,2017,Richard Akresh,pak31,deuiuus,True,"{""com"": 5}"
+pmo1208,"Mockus, Domininkas",2022,deuiuus,2022,Nolan Millier,,deuiuus,True,{}
+pni385,"Nivin, Rafael",2018,deuiuus,2017,,,deuiuus,True,"{""fdg"": 7, ""mac"": 5}"
+ppa1561,"Park, Hyejin",2017,deuiuus,2017,Charles Milton Kahn,pka119,deuiuus,True,{}
+psa1762,"Saenz, Luis Felipe",2018,deuiuus,2017,Stephen Parente,ppa5,deuiuus,True,"{""eec"": 1, ""eff"": 1, ""gro"": 1, ""tid"": 1}"
+psa1671,"Sant'Anna, Vinicios Poloni",2022,deuiuus,2022,Dan Bernhardt; Greg Howard,pbe65; pho470,deuiuus,True,{}
+psc903,"Schneider, Rodrigo",2018,deuiuus,2017,Rebecca L. Thornton,pth143,deuiuus,True,"{""ure"": 2, ""pol"": 1}"
+pth411,"Thakur, Prakrati",2022,deuiuus,2022,George Deltas,pde138,deuiuus,True,{}
+pgr717,"Graziano, Alejandro G.",2020,deumdus,2019,Nuno M. Limao,pli22,deumdus,True,"{""int"": 9}"
+pha1276,"Hardy, Bryan James",2018,deumdus,2019,Sebnem Kalemli-Ozcan,pka37,deumdus,True,"{""opm"": 15, ""ifn"": 13, ""fdg"": 7, ""ban"": 5, ""mac"": 5, ""mon"": 5}"
+pkr424,"Kroff, Zachary",2019,deumdus,2019,,,deumdus,True,"{""tid"": 9, ""bec"": 7, ""sbm"": 7, ""ain"": 4, ""ent"": 4}"
+ptu259,"Tuttle, Cody",2020,deumdus,2019,Melissa Schettini Kearney,pke151,deumdus,True,"{""mkt"": 1, ""ure"": 1}"
+pwi451,"Wilson, Riley",2018,deumdus,2019,Melissa Schettini Kearney,pke151,deumdus,True,"{""lab"": 14, ""ure"": 9}"
+pad114,"Adams, Brian Michael",2013,deumnus,2012,Thomas J. Holmes,pho45,deumnus,True,{}
+pal847,"Albrecht, Brian C.",2020,deumnus,2020,David Rahman,pra219,deumnus,True,"{""com"": 4, ""ind"": 3, ""gth"": 2, ""mic"": 2, ""reg"": 2}"
+pal1132,"Alvarez, Camilo",2021,deumnus,2020,Manuel Amador; Timothy J. Kehoe,pam50; pke16,deumnus,True,{}
+par626,"Arce, Fernando",2021,deumnus,2020,Manuel Amador; Timothy J. Kehoe,pam50; pke16,deumnus,True,"{""dge"": 5, ""opm"": 5, ""mac"": 4, ""mon"": 4, ""cba"": 3, ""fdg"": 2}"
+pas154,"Asturias, Jose G.",2013,deumnus,2012,Timothy J. Kehoe; Fabrizio Perri,pke16; ppe52,deumnus,True,"{""bec"": 10, ""dge"": 6}"
+pba1015,"Barnette, Justin",2012,deumnus,2012,Fabrizio Perri; Timothy J. Kehoe,ppe52; pke16,deumnus,True,"{""mac"": 2, ""dge"": 1, ""int"": 1, ""lab"": 1}"
+pbr522,"Brooks, Wyatt James",2012,deumnus,2012,Timothy J. Kehoe; Fabrizio Perri,pke16; ppe52,deumnus,True,"{""com"": 6}"
+pch1233,"Chen, Pu",2011,deumnus,2012,Timothy J. Kehoe; Fabrizio Perri,pke16; ppe52,deumnus,True,{}
+ple1165,"de Almeida, Victor",2021,deumnus,2020,Timothy J. Kehoe; Manuel Amador,pke16; pam50,deumnus,True,"{""dge"": 3, ""opm"": 2, ""his"": 1, ""mon"": 1}"
+pes201,"Esquivel, Carlos",2020,deumnus,2020,Manuel Amador; Timothy J. Kehoe,pam50; pke16,deumnus,True,"{""dge"": 8, ""opm"": 7, ""fdg"": 4}"
+pga1282,"Garcia-Villegas, Salomon",2020,deumnus,2020,Ellen R. McGrattan; Varadarajan Chari,pmc46; pch40,deumnus,True,"{""dge"": 6, ""mon"": 4, ""cba"": 3, ""ure"": 2}"
+pgl52,"Glover, Andy",2011,deumnus,2012,José-Víctor Ríos-Rull,pri8,deumnus,True,"{""dge"": 8, ""mac"": 5}"
+pgo239,"Golyaev, Konstantin",2011,deumnus,2012,Patrick Bajari,,deumnus,True,{}
+pgu441,"Guo, Si",2013,deumnus,2012,Fabrizio Perri; Timothy J. Kehoe,ppe52; pke16,deumnus,True,{}
+pha1524,"Handlan, Amy",2021,deumnus,2020,Loukas Karabarbounis,pka357,deumnus,True,"{""cba"": 1, ""mon"": 1}"
+pho512,"Hou, Yenan",2011,deumnus,2012,Timothy J. Kehoe; Fabrizio Perri,pke16; ppe52,deumnus,True,{}
+phu375,"Hur, Sewon",2012,deumnus,2012,Timothy J. Kehoe; Fabrizio Perri,pke16; ppe52,deumnus,True,"{""dge"": 30, ""mac"": 21, ""bec"": 9, ""opm"": 8, ""int"": 7, ""ban"": 6, ""ent"": 5, ""mon"": 5, ""sbm"": 5, ""tid"": 5}"
+pka830,"Karibzhanov, Iskander",2013,deumnus,2012,Timothy J. Kehoe; Fabrizio Perri,pke16; ppe52,deumnus,True,{}
+ple1063,"Lee, Sora",2019,deumnus,2020,Timothy J. Kehoe; Manuel Amador,pke16; pam50,deumnus,True,{}
+pli796,"Li, Ka Fai",2011,deumnus,2012,Timothy J. Kehoe; Fabrizio Perri,pke16; ppe52,deumnus,True,{}
+pmo1235,"Mondragon, Jorge",2019,deumnus,2020,Manuel Amador; Timothy J. Kehoe,pam50; pke16,deumnus,True,"{""dge"": 3, ""opm"": 3, ""cba"": 2, ""mac"": 2, ""mon"": 2, ""eec"": 1}"
+pna547,"Narita, Futoshi",2011,deumnus,2012,Erzo G.J. Luttmer; Christopher Phelan,plu199; pph1,deumnus,True,{}
+pna548,"Narita, Machiko",2011,deumnus,2012,Jose-Victor Rios-Rull,pri8,deumnus,True,{}
+pny34,"Nygaard, Vegard Mokleiv",2019,deumnus,2020,Timothy J. Kehoe; Manuel Amador,pke16; pam50,deumnus,True,"{""age"": 5, ""dge"": 5, ""hea"": 4, ""pbe"": 4, ""ias"": 3}"
+poc21,"Ocampo, Sergio",2019,deumnus,2020,Fatih Guvenen; Loukas Karabarbounis,pgu24; pka357,deumnus,True,"{""mac"": 9, ""dge"": 6, ""pbe"": 6}"
+ppi307,"Pieters, Gina Christelle",2012,deumnus,2012,Timothy J. Kehoe; Fabrizio Perri,pke16; ppe52,deumnus,True,{}
+ppr480,"Priolo, Anthony Stephen",2020,deumnus,2020,Timothy J. Kehoe; Manuel Amador,pke16; pam50,deumnus,True,"{""bec"": 1, ""com"": 1, ""ind"": 1, ""mac"": 1}"
+pre551,"Reimers, Imke",2013,deumnus,2012,Thomas Holmes,pho45,deumnus,True,"{""com"": 5}"
+psa1929,"Samano, Agustin",2021,deumnus,2020,Manuel Amador; Timothy J. Kehoe,pam50; pke16,deumnus,True,"{""dge"": 2, ""fdg"": 1, ""mon"": 1, ""opm"": 1}"
+psh346,"Shourideh, Ali",2011,deumnus,2012,Larry E. Jones; Varadarajan Chari,pjo88; pch40,deumnus,True,"{""cta"": 7, ""dge"": 7, ""com"": 6, ""mic"": 5, ""mst"": 5}"
+psm160,"Smith, Dominic Aloysius",2019,deumnus,2020,Thomas J. Holmes,pho45,deumnus,True,"{""com"": 3, ""ind"": 3, ""eff"": 2, ""pay"": 2, ""reg"": 2, ""ure"": 2}"
+pso547,"Solis-Garcia, Mario",2011,deumnus,2012,Varadarajan Chari; Ellen R. McGrattan,pch40; pmc46,deumnus,True,"{""mac"": 10, ""dge"": 9, ""iue"": 6}"
+pst598,"Steinberg, Joseph Bowlin",2013,deumnus,2012,Timothy J. Kehoe; Fabrizio Perri,pke16; ppe52,deumnus,True,"{""int"": 10}"
+pta452,"Tanaka, Satoshi",2012,deumnus,2012,José-Víctor Ríos-Rull,pri8,deumnus,True,"{""mac"": 7}"
+pwa505,"Waki, Yuichiro",2011,deumnus,2012,Narayana Kocherlakota,pko25,deumnus,True,"{""mac"": 11, ""cba"": 8, ""mon"": 8, ""dge"": 7}"
+pwi218,"Wiczer, David Geoffrey",2013,deumnus,2012,José-Víctor Ríos-Rull,pri8,deumnus,True,"{""dge"": 26, ""mac"": 20, ""ias"": 10, ""lab"": 7, ""lma"": 7, ""hea"": 5}"
+pxu87,"Xu, Nan",2011,deumnus,2012,Timothy J. Kehoe; Fabrizio Perri,pke16; ppe52,deumnus,True,{}
+pzh916,"Zhang, Lichen",2020,deumnus,2020,Timothy J. Kehoe; Manuel Amador,pke16; pam50,deumnus,True,"{""dem"": 1, ""lma"": 1}"
+pzh1044,"Zhou, Yang",2021,deumnus,2020,Timothy J. Kehoe; Manuel Amador,pke16; pam50,deumnus,True,{}
+pgo887,"Gonzalez, Robert M.",2016,deuncus,2017,Klara Sabirianova Peter; Erica Field,psa214; ,deuncus,True,"{""pay"": 2, ""exp"": 1, ""fle"": 1, ""mfd"": 1, ""mon"": 1}"
+pca1719,"Caracciolo, Giacomo",2019,deupfes,2018,Davide Debortoli; Jordi Gali,pde294; pga43,deupfes,True,"{""age"": 2, ""eec"": 2, ""agr"": 1, ""dem"": 1, ""dge"": 1, ""ene"": 1, ""env"": 1, ""his"": 1, ""isf"": 1, ""mac"": 1}"
+phu473,"Huber, Stefanie Jeanette",2018,deupfes,2018,Jordi Gali,pga43,deupfes,True,"{""exp"": 7}"
+pni415,"Nieddu, Marco Giovanni",2018,deupfes,2018,Albrecht Glitz,pgl16,deupfes,True,"{""ure"": 8, ""lma"": 5}"
+ppa1239,"Pandolfi, Lorenzo",2018,deupfes,2018,,,deupfes,True,"{""opm"": 7}"
+ppo707,"Pozo, Jorge",2019,deupfes,2018,Andrea Caggese; Luca Fornaro,pca345; pfo237,deupfes,True,"{""ban"": 5, ""cba"": 5, ""mac"": 5, ""fdg"": 4, ""mon"": 4}"
+pwi197,"Williams, Tomas",2017,deupfes,2018,Fernando Broner; Alberto Martin,pbr162; pma513,deupfes,True,"{""opm"": 15, ""ifn"": 14, ""fmk"": 11, ""cfn"": 6}"
+pab417,"Abboud, Ali",2019,deuscus,2018,Matthew E. Kahn,pka41,deuscus,True,"{""ara"": 7, ""edu"": 3, ""iue"": 3, ""lma"": 3, ""lab"": 2, ""soc"": 2}"
+pch1744,"Chin, Seungwoo",2018,deuscus,2018,Matthew E. Kahn,pka41,deuscus,True,"{""edu"": 2, ""sea"": 2, ""ure"": 2, ""geo"": 1, ""ppm"": 1, ""tre"": 1}"
+pfi345,"Fioretti, Michele",2019,deuscus,2018,Geert Ridder; Giorgio Coricelli,pri30; pco100,deuscus,True,"{""com"": 14, ""ene"": 13, ""env"": 10, ""hea"": 9, ""hrm"": 8, ""ias"": 8, ""int"": 7, ""cfn"": 6, ""reg"": 6, ""ind"": 5}"
+pja675,"Jain, Urvashi",2018,deuscus,2018,John Strauss,pst198,deuscus,True,{}
+poc42,"O'Connor, Kelsey J.",2017,deuscus,2018,Richard A. Easterlin,pea25,deuscus,True,"{""hap"": 21, ""hea"": 7, ""eur"": 6, ""ltv"": 6}"
+pay65,"Ayerst, Stephen B.",2019,deutoca,2018,Diego Restuccia,pre7,deutoca,True,"{""eff"": 9, ""agr"": 5, ""sea"": 5}"
+pch1344,"Chen, Chaoran",2017,deutoca,2018,Diego Restuccia,pre7,deutoca,True,"{""agr"": 16, ""eff"": 12, ""mac"": 11, ""dev"": 7, ""dge"": 5}"
+pda575,"Daviet, Remi",2018,deutoca,2018,Martin Burda; Christian S. Gourieroux,pbu134; pgo144,deutoca,True,"{""cmp"": 1, ""dcm"": 1, ""ecm"": 1, ""ets"": 1, ""ore"": 1}"
+pgi455,"Gilraine, Michael",2017,deutoca,2018,,,deutoca,True,"{""ure"": 13, ""edu"": 9}"
+pla823,"Lavecchia, Adam Michael",2017,deutoca,2018,Michael Smart; Kory Kroft,psm6; pkr410,deutoca,True,"{""pbe"": 11, ""ure"": 8, ""edu"": 7, ""pub"": 7, ""lma"": 6, ""law"": 5}"
+ple1053,"Lee, Tomy",2018,deutoca,2018,Xianwen Shi; Jordi Mondria,psh258; pmo186,deutoca,True,{}
+pma3182,"Marcoux, Mathieu",2017,deutoca,2018,Victor Aguirregabiria,pag15,deutoca,True,"{""gth"": 5, ""ore"": 4, ""com"": 2, ""ecm"": 2, ""reg"": 2}"
+pmo1122,"Morales, Juan S.",2017,deutoca,2018,Gustavo J. Bobonis,pbo221,deutoca,True,{}
+pxi194,"Xie, Erhao",2018,deutoca,2018,Victor Aguirregabiria,pag15,deutoca,True,"{""gth"": 6}"
+pke408,"Kebede, Hundanol A",2020,deuvaus,2021,A. Kerem Cosar,pco958,deuvaus,True,{}
+psa1416,"Saldain, Joaquin",2022,deuvaus,2021,Eric R. Young,pyo3,deuvaus,True,{}
+paz138,"Azizon, A.",2019,dewaruk,2020,Nick Chater,,dewaruk,True,{}
+pfe513,"Ferrara, Andreas",2019,dewaruk,2020,Sascha O. Becker,pbe98,dewaruk,True,"{""his"": 22, ""ure"": 8}"
+psc921,"Schwarz, Carlo",2020,dewaruk,2020,Mirko Draca; Fabian Waldinger,pdr157; pwa360,dewaruk,True,"{""pol"": 12, ""his"": 10, ""sog"": 8, ""pay"": 6, ""soc"": 6, ""big"": 5}"
+ptr423,"Trombetta, Federico",2020,dewaruk,2020,Ben Lockwood; Helios Herrera,plo65; phe284,dewaruk,True,"{""pol"": 8, ""cdm"": 6, ""mic"": 5}"
+ppi514,"Pineda-Hernandez, Kevin",2023,dulbebe,2022,Francois Rycx; Melanie Volral,pry5; pvo108,dulbebe,True,"{""lab"": 14, ""ure"": 8}"
+pba187,"Bachan, Ray",2015,ecsusuk,2016,Barry Reilly,pre338,ecsusuk,True,{}
+pca810,"Cabrera-Hernandez, Francisco",2016,ecsusuk,2016,Richard Frederick Dickens; Shqiponja Telhaj,pdi51; pte68,ecsusuk,True,"{""ure"": 5}"
+pfa488,"Farina, Egidio",2017,ecsusuk,2016,Vikram Singh Pathania; Paolo Masella,ppa785; pma1753,ecsusuk,True,"{""pol"": 2, ""cdm"": 1, ""eur"": 1, ""lma"": 1, ""mig"": 1, ""ure"": 1}"
+pgu394,"Gutierrez Rufrancos, Hector Elias",2016,ecsusuk,2016,Barry Reilly; Paolo Masella,pre338; pma1753,ecsusuk,True,"{""his"": 8}"
+pke331,"Keerthiratne, Subhani",2017,ecsusuk,2016,Richard S.J. Tol; Sambit Bhattacharyya,pto90; pbh45,ecsusuk,True,"{""agr"": 1, ""dev"": 1, ""env"": 1}"
+pme675,"Mendez Parra, Maximiliano",2015,ecsusuk,2016,Andrew Thomas Newell; Andy McKay,pne39; pmc217,ecsusuk,True,{}
+por268,"Orraca Romano, Pedro Paulo",2016,ecsusuk,2016,Richard Frederick Dickens; Shqiponja Telhaj,pdi51; pte68,ecsusuk,True,{}
+ppo412,"Poggi, Cecilia",2017,ecsusuk,2016,Iftikhar Hussain; Richard S.J. Tol,phu378; pto90,ecsusuk,True,"{""iue"": 5}"
+psa1079,"Salgado Chavez, Edgar",2017,ecsusuk,2016,Andy McKay; Paolo Masella,pmc217; pma1753,ecsusuk,True,{}
+psh556,"Shabab, Chowdhury Rashaad",2015,ecsusuk,2016,Julie Litchfield; Andy McKay,pli400; pmc217,ecsusuk,True,{}
+psi566,"Silwal, Ani Rudra",2015,ecsusuk,2016,Andy McKay; Barry Reilly,pmc217; pre338,ecsusuk,True,{}
+pte283,"Tekleselassie, Tsegay Gebrekidan",2017,ecsusuk,2016,Barry Reilly; Andy McKay,pre338; pmc217,ecsusuk,True,"{""exp"": 6}"
+pal497,"Alves, Guillermo",2017,edbrous,2018,Matthew Turner; Nathaniel Baum-Snow,ptu3; pba599,edbrous,True,"{""lam"": 7, ""exp"": 5}"
+pan761,"Angelis, Georgios",2020,edbrous,2020,Gauti B. Eggertsson,peg7,edbrous,True,"{""net"": 2}"
+pbl276,"Blanc, Guillaume",2022,edbrous,2022;2023,Oded Galor; Romain Wacziarg,pga46; pwa67,edbrous,True,"{""his"": 10, ""gro"": 8, ""dem"": 5, ""evo"": 5}"
+pca1355,"Carillo, Mario",2018,edbrous,2018,Oded Galor,pga46,edbrous,True,"{""gro"": 5, ""his"": 5, ""ure"": 4, ""mig"": 3}"
+pca1044,"Casey, Gregory P.",2018,edbrous,2018,Oded Galor; David N. Weil,pga46; pwe24,edbrous,True,"{""gro"": 27, ""env"": 25, ""ene"": 17, ""agr"": 5, ""evo"": 5}"
+pfe660,"Ferlenga, Francesco",2024,edbrous,2023,,,edbrous,True,"{""cdm"": 5, ""pol"": 5, ""ure"": 5, ""eur"": 3, ""his"": 3, ""tra"": 3, ""mig"": 2}"
+pku738,"Kumagai, Motohiro",2023,edbrous,2022;2023,Oded Galor,pga46,edbrous,True,{}
+pma2834,"Machelett, Margarita",2019,edbrous,2018;2020,Emily Oster; John N. Friedman,pos39; pfr119,edbrous,True,"{""exp"": 6, ""ure"": 6, ""gen"": 3}"
+pma3641,"Marcus, Michelle",2017,edbrous,2018,Anna Aizer,pai9,edbrous,True,"{""env"": 6, ""hea"": 4, ""agr"": 2, ""ene"": 2, ""tre"": 2, ""ure"": 2}"
+ppe1016,"Pellegrina, Heitor Sandes",2017,edbrous,2018,Jonathan Eaton; Andrew Foster,pea5; pfo3,edbrous,True,"{""agr"": 8, ""env"": 6, ""int"": 5}"
+ppe453,"Perez Perez, Jorge Eduardo",2018,edbrous,2018,Matthew Turner,ptu3,edbrous,True,"{""ure"": 8, ""dev"": 6, ""lma"": 6, ""iue"": 5}"
+ppe963,"Petracchi, Cosimo",2023,edbrous,2022;2023,Gauti B. Eggertsson; Matteo Maggiori,peg7; pma2176,edbrous,True,"{""his"": 3, ""opm"": 3, ""cba"": 2, ""fdg"": 2, ""mon"": 2}"
+ppe1025,"Petterson, Marco Stenborg",2022,edbrous,2022;2023,Jesse M. Shapiro; Andriy Norets,psh70; pno189,edbrous,True,{}
+pra916,"Ramirez-Alvarez, Aurora Alejandra",2017,edbrous,2018,Brian G. Knight; Jesse M. Shapiro,pkn7; psh70,edbrous,True,"{""isf"": 3, ""law"": 3, ""ure"": 3}"
+pra753,"Ramos-Toro, Diego",2020,edbrous,2020,Oded Galor,pga46,edbrous,True,{}
+pri447,"Riva, Luca",2023,edbrous,2022;2023,Gauti B. Eggertsson,peg7,edbrous,True,"{""cba"": 3, ""eur"": 3, ""mon"": 3, ""dge"": 2, ""mac"": 2, ""opm"": 2, ""ure"": 2}"
+psh1318,"Shen, Yang",2018,edbrous,2018,Jonathan Eaton,pea5,edbrous,True,{}
+psh1178,"Shimizu, Kenichi",2021,edbrous,2020;2022,Andriy Norets; Eric Michel Renault,pno189; pre313,edbrous,True,"{""ore"": 7, ""dcm"": 6, ""ecm"": 6}"
+psi739,"Singh, Sanjay R.",2017,edbrous,2018,Gauti B. Eggertsson,peg7,edbrous,True,"{""mac"": 21, ""mon"": 15, ""dge"": 13, ""cba"": 10, ""fdg"": 9, ""opm"": 7, ""rmg"": 7}"
+pwa1100,"Wainstock, Daniel",2024,edbrous,2023,Oded Galor,pga46,edbrous,True,"{""gro"": 13, ""evo"": 10, ""cul"": 7, ""his"": 7, ""mid"": 4}"
+pzl12,"Zelity, Balazs",2022,edbrous,2022;2023,Oded Galor,pga46,edbrous,True,"{""fdg"": 2, ""mac"": 2, ""opm"": 2}"
+pam152,"Ambashi, Masahito",2017,edessuk,2017,,,edessuk,True,"{""sea"": 14, ""int"": 6}"
+pmo540,"Morciano, Marcello",2016,edessuk,2017,Stephen Pudney,ppu13,edessuk,True,"{""age"": 9, ""hea"": 6, ""cmp"": 5}"
+pom74,"Omoyele, Daramola Joseph",2023,edessuk,2022,Adebayo Augustine Kutu,,edessuk,True,"{""fdg"": 1, ""mig"": 1}"
+ppa1517,"Park, Junghum",2022,edessuk,2022,Piero Gottardi,pgo21,edessuk,True,{}
+ppo680,"Poupakis, Stavros",2018,edessuk,2017,Thomas F. Crossley; João M.C. Santos Silva,pcr47; psa51,edessuk,True,"{""hea"": 5, ""his"": 4}"
+pte338,"Terrazas-Santamaria, Diana",2017,edessuk,2017,Katharine Eleanor Rockett; Helen Weeds,pro265; pwe135,edessuk,True,"{""ene"": 1, ""gen"": 1, ""isf"": 1, ""net"": 1, ""sog"": 1}"
+pva919,"Vaccari, Federico",2018,edessuk,2017,Santiago Oliveros,pol171,edessuk,True,"{""mic"": 13, ""gth"": 8, ""com"": 4}"
+pdr141,"Drechsel, Thomas",2019,edlseuk,2019,Silvana Tenreyro,pte171,edlseuk,True,"{""mac"": 21, ""dge"": 14, ""opm"": 12, ""int"": 7, ""mon"": 7, ""cba"": 6, ""fdg"": 5, ""ifn"": 5}"
+phu629,"Huang, Hanwei",2018,edlseuk,2017;2019,Gianmarco I.P. Ottaviano,pot15,edlseuk,True,"{""int"": 18, ""cna"": 13, ""bec"": 5, ""env"": 5}"
+phu488,"Huber, Kilian",2018,edlseuk,2017;2019,,,edlseuk,True,"{""mac"": 18, ""ban"": 12, ""cfn"": 12, ""bec"": 11, ""fdg"": 7}"
+pma3110,"Martinez, Luis Roberto",2016,edlseuk,2017,Gerard Padro i Miquel; Timothy J. Besley,; pbe46,edlseuk,True,"{""his"": 19, ""cdm"": 10, ""pol"": 10, ""dev"": 6, ""hea"": 5}"
+pde1432,"Dean, Joshua T.",2018,edmitus,2019,Esther Duflo; Frank Schilbach,pdu166; psc824,edmitus,True,"{""ene"": 1, ""env"": 1, ""hea"": 1}"
+pfo353,"Fornino, Michele",2021,edmitus,2022,Daron Acemoglu; Martin Beraja,pac16; pbe1273,edmitus,True,"{""afr"": 1, ""cna"": 1, ""env"": 1, ""int"": 1, ""mac"": 1}"
+pka1133,"Karnani, Mohit",2023,edmitus,2022,Esther Duflo; Parag Pathak,pdu166; ppa503,edmitus,True,{}
+ple1069,"Leder-Luis, Jetson",2020,edmitus,2019,James Poterba; Benjamin Olken,ppo19; pol170,edmitus,True,"{""law"": 8}"
+pst944,"Straub, Ludwig",2018,edmitus,2019,Ivan Werning; Jonathan A. Parker,pwe141; ppa21,edmitus,True,"{""mac"": 24, ""dge"": 23, ""mon"": 8, ""cba"": 5, ""ore"": 5}"
+psu644,"Sun, Liyang",2021,edmitus,2022,,,edmitus,True,"{""ecm"": 10}"
+pwa667,"Wang, Olivier",2019,edmitus,2019,Ricardo J. Caballero; Ivan Werning,pca44; pwe141,edmitus,True,"{""env"": 9, ""agr"": 7, ""cba"": 6, ""ban"": 4, ""mac"": 4}"
+pwa684,"Wang, Sean Yixiang",2022,edmitus,2022,Daron Acemoglu,pac16,edmitus,True,"{""lma"": 2, ""bec"": 1, ""ent"": 1, ""inv"": 1, ""sbm"": 1}"
+pac118,"Acton, Riley Kaitlin",2020,edmsuus,2020,Scott Andrew Imberman,pim24,edmsuus,True,"{""ure"": 9, ""edu"": 7, ""lab"": 4}"
+pbr837,"Brewer, Dylan",2019,edmsuus,2020,Soren T. Anderson,pan315,edmsuus,True,"{""big"": 4, ""cmp"": 4}"
+pca1490,"Carlson, Alyssa",2019,edmsuus,2020,Jeffrey Marc Wooldridge,pwo39,edmsuus,True,"{""dcm"": 6, ""ecm"": 6, ""ore"": 5, ""big"": 4, ""cmp"": 4}"
+pco992,"Cox, Christian",2021,edmsuus,2020,Jon X Eguia,peg4,edmsuus,True,"{""net"": 1, ""rmg"": 1}"
+pko1128,"Kocaoglu, Babur",2021,edmsuus,2020,,,edmsuus,True,"{""mon"": 2, ""ene"": 1, ""ifn"": 1}"
+por240,"Orr, Cody Taylor",2021,edmsuus,2020,Steven J. Haider,pha224,edmsuus,True,"{""edu"": 1, ""lma"": 1, ""ure"": 1}"
+pwa742,"Watson, Christopher Luke",2021,edmsuus,2020,John Douglas Wilson,pwi122,edmsuus,True,"{""com"": 1, ""pbe"": 1, ""pub"": 1, ""ure"": 1}"
+pbr765,"Braun, Christine",2018,educsus,2019,,,educsus,True,"{""dge"": 1, ""law"": 1, ""mig"": 1, ""ure"": 1}"
+pgr639,"Griffy, Benjamin",2018,educsus,2019,Peter Rupert,pru6,educsus,True,"{""dge"": 2, ""hrm"": 1, ""ias"": 1, ""lab"": 1, ""mac"": 1}"
+phe785,"Helo Sarmiento, Juliana",2020,educsus,2019;2020,,,educsus,True,{}
+pwi490,"Wibbenmeyer, Matthew",2018,educsus,2019,Andrew Plantinga,,educsus,True,{}
+pba2180,"Baldomero-Quintana, Luis Alberto",2020,edumius,2020,Andrei A. Levchenko; Hoyt Bleakley,ple223; pbl17,edumius,True,{}
+pbo1170,"Bonadio, Barthelemy",2021,edumius,2020,Andrei A. Levchenko,ple223,edumius,True,"{""int"": 13, ""opm"": 9}"
+pbo1018,"Boning, William C.",2019,edumius,2020,Joel Slemrod,psl10,edumius,True,"{""pbe"": 3, ""acc"": 2, ""iue"": 2, ""pub"": 2, ""exp"": 1}"
+pbr81,"Brusco, Sandro",2020,edumius,2020,James R. Hines Jr.,phi111,edumius,True,{}
+pfe656,"Feng, Yingjie",2019,edumius,2020,Matias D. Cattaneo,pca473,edumius,True,"{""ecm"": 7}"
+pni447,"Nie, Owen",2019,edumius,2020,Kathryn Mary Elizabeth Dominguez; Linda L. Tesar,pdo227; pte111,edumius,True,"{""cba"": 1, ""dge"": 1, ""fdg"": 1, ""ifn"": 1, ""mac"": 1, ""mon"": 1}"
+psi964,"Simon, Andrew",2021,edumius,2020,James R. Hines Jr.,phi111,edumius,True,"{""edu"": 6, ""ure"": 6, ""lma"": 5, ""exp"": 4, ""lab"": 4}"
+pti305,"Timpe, Brenden",2019,edumius,2020,Martha J. Bailey,pba669,edumius,True,"{""bec"": 2, ""lab"": 2, ""ure"": 2, ""dem"": 1}"
+pwi501,"Wilson, Matthew Graham",2021,edumius,2020,Linda L. Tesar,pte111,edumius,True,{}
+pan779,"An, Yang",2020,edumous,2019,Cory Koedel,pko283,edumous,True,"{""isf"": 1, ""ure"": 1}"
+par647,"Arjmandi, Nabi",2023,edumous,2023,Joseph Haslag; Chao Gu,pha73; pgu383,edumous,True,"{""ban"": 1, ""cta"": 1, ""fdg"": 1, ""fmk"": 1, ""mic"": 1}"
+pdh69,"Dhital, Saroj",2019,edumous,2019,Joseph Haslag,pha73,edumous,True,"{""cba"": 1, ""dge"": 1, ""gen"": 1, ""mac"": 1, ""mon"": 1}"
+pko1211,"Kong, Wei",2018,edumous,2019,Shawn Ni,pni294,edumous,True,"{""age"": 2, ""ure"": 2, ""lma"": 1}"
+ple1317,"Lee, Heon",2022,edumous,2023,Chao Gu,pgu383,edumous,True,"{""ban"": 2, ""dge"": 2, ""mon"": 2, ""cba"": 1, ""fdg"": 1, ""mac"": 1, ""pay"": 1}"
+pna753,"Nam, Kyungsik",2018,edumous,2019,J. Isaac Miller,pmi148,edumous,True,"{""agr"": 1, ""ecm"": 1, ""ene"": 1, ""env"": 1, ""isf"": 1, ""ore"": 1}"
+ppa1645,"Park, William",2023,edumous,2023,Chao Gu,pgu383,edumous,True,{}
+pwa1186,"Wang, Xiqian",2019,edumous,2019,Shawn Ni,pni294,edumous,True,"{""age"": 2, ""lma"": 2, ""ure"": 2, ""big"": 1, ""cna"": 1, ""fdg"": 1, ""fle"": 1}"
+pwe549,"Wei, Xingpeng",2018,edumous,2019,Chao Gu,pgu383,edumous,True,{}
+pwr50,"Wright, Harrison",2024,edumous,2023,Saku Aura,pau7,epumous,True,{}
+pwu230,"Wu, Qian",2023,edumous,2023,David M. Kaplan,pka649,edumous,True,"{""ecm"": 3}"
+pzh1114,"Zhao, Wei",2024,edumous,2023,David M. Kaplan,pka649,edumous,True,"{""ecm"": 2, ""des"": 1, ""mac"": 1, ""mfd"": 1, ""upt"": 1}"
+pan760,"Anstreicher, Garrett",2023,eduwius,2024,,,eduwius,True,"{""lab"": 3, ""ure"": 3, ""dge"": 2, ""his"": 2, ""lma"": 2}"
+pch1986,"Chaves, Daniel",2019,eduwius,2019,Kenneth Hendricks,,eduwius,True,"{""com"": 2, ""ind"": 2, ""dem"": 1, ""ene"": 1, ""law"": 1, ""reg"": 1}"
+pch1567,"Choi, Jason",2023,eduwius,2024,,,eduwius,True,{}
+pis232,"Ishimaru, Shoya",2020,eduwius,2019,John Kennan,pke13,eduwius,True,"{""ecm"": 3}"
+ple1090,"Lee, Siha",2019,eduwius,2019,John Kennan,pke13,eduwius,True,"{""dem"": 2, ""hea"": 2, ""ias"": 2, ""age"": 1, ""dge"": 1, ""lab"": 1, ""lma"": 1, ""pbe"": 1}"
+pmc356,"McClure, Jonathon C",2024,eduwius,2024,,,eduwius,True,{}
+pme1081,"Mereb, Julio",2025,eduwius,2024,Charles Engel; P. Dean Corbae,pen14; pco94,eduwius,True,{}
+pte307,"Tenev, Nicholas Hingston",2018,eduwius,2019,Steven N. Durlauf,pdu117,eduwius,True,"{""mic"": 3, ""ure"": 2}"
+pwu202,"Wu, Steve Pak Yeung",2020,eduwius,2019,Charles Engel; Kenneth D. West,pen14; pwe16,eduwius,True,"{""mon"": 10, ""opm"": 10, ""ifn"": 5, ""cba"": 4, ""for"": 3}"
+pch1937,"Chang, Jin-Wook",2019,edyalus,2019,John Geanakoplos; Andrew Metrick,; pme99,edyalus,True,"{""ban"": 4, ""mac"": 4, ""net"": 4, ""cfn"": 3, ""fdg"": 3, ""his"": 3, ""mon"": 3}"
+pec58,"Eckert, Fabian",2019,edyalus,2019,Giuseppe Moscarini; Costas Arkolakis,pmo86; par274,edyalus,True,"{""ure"": 19, ""geo"": 14, ""lma"": 6}"
+pga708,"Gao, Wayne Yuan",2019,edyalus,2019,,,edyalus,True,"{""ecm"": 9}"
+phu515,"Hubmer, Joachim",2019,edyalus,2019,Giuseppe Moscarini,pmo86,edyalus,True,{}
+phw20,"Hwang, Yujung",2019,edyalus,2019,Joseph G. Altonji; Mark R. Rosenzweig,pal266; pro558,edyalus,True,{}
+pmc176,"McKibbin, Rebecca Jay",2018,edyalus,2019,Jason Abaluck; Amanda Ellen Kowalski,; pko425,edyalus,True,{}
+psc837,"Schrey, Fabian L.",2019,edyalus,2019,Timothy W. Guinnane,pgu29,edyalus,True,{}
+psh1147,"Shi, Xiangyu",2025,edyalus,2024,Ahmed Mushfiq Mobarak; Costas Arkolakis,pmo232; par274,egyalus,True,"{""cna"": 5, ""env"": 4, ""net"": 3, ""sbm"": 3}"
+pve529,"Venkat, Aishwarya",2025,edyalus,2024,,,edyalus,True,"{""agr"": 4, ""env"": 2, ""sea"": 1}"
+pal443,"Almeida, Vanda",2019,eeparfr,2019,Romain Ranciere,pra52,eeparfr,True,"{""eec"": 7, ""tre"": 5}"
+pan377,"Antipa, Pamfili",2018,eeparfr,2019,Pierre Cyrille Hautcoeur; Xavier Ragot,pha108; pra60,eeparfr,True,"{""his"": 7}"
+pau97,"Aurissergues, Elliot",2018,eeparfr,2019,Bertrand Wigniolle; Florin O. Bilbiie,pwi232; pbi78,eeparfr,True,"{""cis"": 15, ""mac"": 5}"
+pba1688,"Baku, Elisa",2021,eeparfr,2021;2022,Jean-Bernard Chatelain,pch87,eeparfr,True,{}
+pba2027,"Bartal, Mehdi",2019,eeparfr,2019,Jean-Olivier Hairault,pha62,eeparfr,True,"{""ban"": 1, ""cba"": 1, ""eec"": 1, ""mon"": 1}"
+pba1752,"Batut, Cyprien",2020,eeparfr,2019;2021,Eric Maurin,pma182,eeparfr,True,"{""lma"": 5, ""eur"": 4, ""his"": 4, ""com"": 3}"
+pba2042,"Bauluz, Luis",2018,eeparfr,2019,Thomas Piketty,ppi17,eeparfr,True,"{""his"": 9, ""geo"": 4, ""tid"": 4, ""ure"": 4}"
+pbe1231,"Becard, Yvan",2018,eeparfr,2019,Florin O. Bilbiie,pbi78,eeparfr,True,"{""ban"": 1, ""fdg"": 1, ""mac"": 1}"
+pbl265,"Blanc, Corin",2022,eeparfr,2021;2022,,,eeparfr,True,"{""env"": 9, ""ene"": 7, ""eur"": 4}"
+pbl212,"Blanchet, Thomas",2020,eeparfr,2019;2021,Thomas Piketty,ppi17,eeparfr,True,"{""his"": 6}"
+pbo960,"Bock, Sebastien",2020,eeparfr,2019;2021,Jean-Olivier Hairault; Francois Langot,pha62; pla49,eeparfr,True,"{""eec"": 2, ""mac"": 2, ""eff"": 1, ""eur"": 1, ""ict"": 1, ""tid"": 1}"
+pbo1094,"Boeckelmann, Lukas",2022,eeparfr,2021;2022,Jean M. Imbs; Matthieu Bussiere,pim10; pbu118,eeparfr,True,"{""int"": 3, ""cis"": 1, ""cna"": 1, ""ecm"": 1, ""eec"": 1, ""ene"": 1, ""env"": 1, ""ets"": 1, ""ore"": 1, ""rmg"": 1}"
+pbo896,"Bouguen, Adrien",2019,eeparfr,2019,Marc Gurgand,pgu99,eeparfr,True,"{""ure"": 10, ""exp"": 8, ""dev"": 6, ""edu"": 6, ""sea"": 6}"
+pbr762,"Briole, Simon",2019,eeparfr,2019,Eric Maurin,pma182,eeparfr,True,"{""ure"": 9, ""eur"": 6, ""neu"": 6, ""edu"": 5}"
+pca1349,"Carantino, Benjamin",2019,eeparfr,2019,Laurent Gobillon; Miren Lafourcade,pgo279; pla137,eeparfr,True,"{""ene"": 3, ""env"": 3, ""eur"": 3, ""tre"": 3, ""ure"": 3, ""res"": 1}"
+pch1559,"Chancel, Lucas",2018,eeparfr,2019,Thomas Piketty,ppi17,eeparfr,True,"{""ltv"": 9, ""his"": 8}"
+pch1773,"Chavez, Emmanuel",2022,eeparfr,2021;2022,,,eeparfr,True,"{""pbe"": 6}"
+pda716,"Darpeix, Pierre-Emmanuel",2018,eeparfr,2019,François J. Bourguignon,pbo225,eeparfr,True,"{""ias"": 5}"
+pdo537,"Douenne, Thomas",2020,eeparfr,2019;2021,Katheline Schubert,psc372,eeparfr,True,"{""ene"": 10, ""env"": 7}"
+pdo463,"Doumbia, Djeneba",2018,eeparfr,2019,Jean-Bernard Chatelain,pch87,eeparfr,True,"{""fdg"": 5}"
+pes138,"Escudero, Veronica",2018,eeparfr,2019,Philippe Askenazy,pas3,eeparfr,True,"{""dev"": 6}"
+pfa548,"Fabre, Adrien",2020,eeparfr,2019;2021,Mouez Fodha,pfo81,eeparfr,True,"{""env"": 29, ""ene"": 27, ""reg"": 7, ""agr"": 6}"
+pfa592,"Fajeau, Maxime",2020,eeparfr,2019;2021,Jean-Bernard Chatelain,pch87,eeparfr,True,"{""fdg"": 1}"
+pfo355,"Fortes, Roberta",2022,eeparfr,2021;2022,Jean-Bernard Chatelain; Fabrizio Coricelli,pch87; pco163,eeparfr,True,"{""big"": 1, ""cba"": 1, ""mac"": 1, ""mon"": 1}"
+pfr425,"Franceschi, Emanuele",2021,eeparfr,2021;2022,Fabrizio Coricelli,pco163,eeparfr,True,"{""mon"": 4, ""cba"": 3, ""eec"": 2}"
+pge254,"Georges-Kot, Simon",2020,eeparfr,2019;2021,Eric Maurin,pma182,eeparfr,True,{}
+phe647,"Heipertz, Jonas",2019,eeparfr,2019,Romain Ranciere; Amine Ouazad,pra52; pou20,eeparfr,True,"{""cba"": 3, ""mac"": 3, ""opm"": 3, ""mon"": 2, ""net"": 2}"
+pho763,"Hotte, Rozenn",2019,eeparfr,2019,Sylvie Lambert,pla156,eeparfr,True,"{""dev"": 5, ""ure"": 2}"
+pis285,"Ishara Musimwa, Gentil",2023,eeparfr,2022;2024,Gilles Saint-Paul,,eeparfr,True,"{""afr"": 1, ""min"": 1}"
+ple1070,"Le Forner, Helene",2019,eeparfr,2019,Hippolyte d'Albis; Arnaud Lefranc,pda145; ple93,eeparfr,True,"{""neu"": 8, ""eur"": 6}"
+pmo1535,"Mo, Zhexun",2024,eeparfr,2024,Denis Cogneau,pco463,eeparfr,True,"{""exp"": 5, ""cna"": 4}"
+pmu676,"Music, Almedina",2018,eeparfr,2019,Elena G F Stancanelli,pst50,eeparfr,True,"{""ara"": 2, ""dev"": 2}"
+pol199,"Olckers, Matthew",2019,eeparfr,2019,Margherita Comola; Francis Bloch,pco485; pbl45,eeparfr,True,"{""pay"": 2}"
+ppi361,"Piton, Sophie",2018,eeparfr,2019,Agnès Benassy-Quere,pbe105,eeparfr,True,"{""mac"": 8, ""eec"": 6}"
+ppo613,"Pouliquen, Victor",2019,eeparfr,2019,Marc Gurgand,pgu99,eeparfr,True,"{""exp"": 5}"
+pra1014,"Ranaldi, Marco",2019,eeparfr,2019,Bruno Amable,pam16,eeparfr,True,"{""hme"": 16, ""pke"": 5}"
+pre600,"Reisinezhad, Arsham",2021,eeparfr,2021;2022,Jean M. Imbs; Gilles Saint-Paul,pim10; psa60,eeparfr,True,"{""opm"": 2, ""dev"": 1, ""ene"": 1, ""env"": 1, ""ger"": 1}"
+pri431,"Rion, Normann",2020,eeparfr,2019;2021,Gilles Saint-Paul,psa60,eeparfr,True,"{""dge"": 8, ""mac"": 5, ""cta"": 3}"
+psa1117,"Saldarriaga, Victor",2023,eeparfr,2022;2024,David N. Margolis; Francois Fontaine,pma385; pfo23,eeparfr,True,{}
+psa1334,"Sandoz-dit-Bragard, Charlotte",2018,eeparfr,2019,Jean M. Imbs; Lionel Fontagné,pim10; pfo9,eeparfr,True,{}
+psa1720,"Sardoschau, Sulin",2018,eeparfr,2019,Hillel Rapoport,pra576,eeparfr,True,"{""ure"": 4, ""lab"": 3, ""mig"": 3, ""eur"": 2}"
+pse640,"Seror, Avner",2018,eeparfr,2019,Thierry A. Verdier,pve75,eeparfr,True,"{""evo"": 9, ""gro"": 8, ""his"": 7, ""soc"": 7, ""upt"": 6, ""cul"": 5, ""law"": 5, ""mic"": 5, ""pol"": 5}"
+pst920,"Stein, Mattea Regina",2018,eeparfr,2019,Sylvie Lambert,pla156,eeparfr,True,{}
+pte363,"Tenand, Marianne",2018,eeparfr,2019,Pierre Yves Geoffard; Agnès Gramain,pge5; pgr543,eeparfr,True,"{""age"": 8, ""eur"": 6, ""hea"": 5}"
+pun50,"Ungaro, Stefano",2018,eeparfr,2019,Pierre Cyrille Hautcoeur,pha108,eeparfr,True,"{""his"": 3, ""mac"": 3, ""pay"": 3}"
+pur102,"Uraz, Juliet-Nil",2020,eeparfr,2019;2021,Thomas Piketty,ppi17,eeparfr,True,"{""ara"": 1, ""cdm"": 1, ""isf"": 1, ""pol"": 1}"
+pvi352,"Vinas, Frederic",2018,eeparfr,2019,Jean-Bernard Chatelain,pch87,eeparfr,True,"{""cfn"": 8, ""ban"": 5}"
+pvi434,"Violon, Aurelien",2021,eeparfr,2021;2022,Jean-Bernard Chatelain,pch87,eeparfr,True,{}
+pzo90,"Zouri, Stephane",2020,eeparfr,2019;2021,Jean-Bernard Chatelain,pch87,eeparfr,True,"{""mac"": 2, ""fdg"": 1, ""int"": 1}"
+pin83,"Ingebretsen Carlson, Jim Sr.",2018,ehlunse,2018,Tommy Andersson,pan168,delunse,True,{}
+pkr272,"Kratz, Jorgen",2018,ehlunse,2018,Tommy Andersson,pan168,delunse,True,{}
+ple753,"Lennard, Jason",2018,ehlunse,2018,Anders Ogren; Kerstin Sofia Enflo,pgr428; pen31,dhlunse,True,"{""his"": 37, ""mac"": 17, ""mon"": 8, ""gro"": 6, ""fdg"": 5, ""int"": 5}"
+psa1113,"Samahita, Margaret",2017,ehlunse,2018,Hakan J Holm,pho430,delunse,True,"{""exp"": 8}"
+pbr827,"Bratta, Barbara",2016,febolit,2017,,,febolit,True,"{""acc"": 4, ""pbe"": 3, ""pub"": 3}"
+pat58,"Attema, Arthur Ewoud",2008,feeurnl,2008,Han Bleichrodt,pbl268,rheurnl,True,"{""hea"": 13, ""upt"": 13, ""exp"": 7}"
+pba397,"Babus, Ana",2008,feeurnl,2008,Casper G. de Vries; Sanjeev Goyal,pde225; pgo329,feeurnl,True,"{""ban"": 10, ""mic"": 7, ""mst"": 6}"
+pni60,"Nicolai, Robin P.",2008,feeurnl,2008,Rommert Dekker,pde16,eieurnl,True,{}
+pwi126,"Wildenbeest, Matthijs R.",2007,feeurnl,2008,,,feeurnl,True,"{""com"": 23, ""mkt"": 14, ""ict"": 7, ""mic"": 6, ""cmp"": 5, ""ind"": 5}"
+pbe1396,"Bernasconi, Mario",2024,fekubnl,2025,Arthur Herman Otto Van Soest; Alexandros Theloudis,pva270; pth301,exkubnl,True,"{""agr"": 4, ""ind"": 4, ""int"": 4, ""dev"": 3, ""iaf"": 3, ""com"": 2, ""edu"": 2}"
+par725,"Aradhye, Aditya",2020,femaanl,2019,Dries Vermeulen; János Flesch,pve191; ,femaanl,True,{}
+pav90,"Avenyo, Elvis Korku",2018,femaanl,2017;2019,Pierre Mohnen; Maty Konte,pmo6; pko521,femaanl,True,{}
+pla1182,"Lahiri, Abhinaba",2016,femaanl,2017,Hans J.m. Peters; Ton Storcken,ppe433; ,femaanl,True,{}
+ppe889,"Perilla Jimenez, Juan Ricardo",2019,femaanl,2019,Thomas H.W. Ziesemer; Bart Verspagen,pzi7; pve27,vamaanl,True,{}
+pva414,"Vallizadeh, Ehsan",2016,femaanl,2017,Thomas H.W. Ziesemer; Joan Muysken,pzi7; pmu106,vamaanl,True,"{""ger"": 6}"
+pva317,"Van Opstal, Wim",2026,femaanl,2025,,,femaanl,True,{}
+pwe394,"Wehner, Caroline",2018,femaanl,2017;2019,Lex Borghans; Trudie Schils,pbo190; psc359,femaanl,True,{}
+pba1622,"Bah, Tijan L",2019,feunlpt,2019,Catia Batista,pba327,feunlpt,True,"{""int"": 2, ""mig"": 2, ""ure"": 2, ""dem"": 1, ""eur"": 1, ""exp"": 1, ""ore"": 1}"
+pco985,"Costa, Eduardo",2021,feunlpt,2021,Pedro Pita Barros,pba45,cgunlpt,True,"{""lab"": 2}"
+pde1247,"Deuster, Christoph",2018,feunlpt,2019,Frédéric Docquier; Catia Batista,pdo36; pba327,feunlpt,True,"{""env"": 6, ""mig"": 6, ""ure"": 5, ""edu"": 4, ""gro"": 4, ""lma"": 4, ""mac"": 4, ""dev"": 3, ""ore"": 3}"
+pga1382,"Gama, Joao Vasco",2022,feunlpt,2021,Andre C. Silva (Andre de Castro Silva),psi224,feunlpt,True,{}
+pgr726,"Grancini, Stefano",2021,feunlpt,2021,Pedro Brinca,pbr150,feunlpt,True,"{""mac"": 1, ""upt"": 1}"
+pma3622,"Marujo, Erica",2019,feunlpt,2019,Andre C. Silva (Andre de Castro Silva),psi224,feunlpt,True,"{""ene"": 1, ""env"": 1, ""mac"": 1}"
+pse642,"Seither, Julia",2019,feunlpt,2019,Catia Batista,pba327,feunlpt,True,"{""exp"": 5, ""mig"": 5, ""cdm"": 4, ""ent"": 4, ""int"": 4, ""pol"": 4, ""ure"": 4, ""soc"": 3}"
+pku782,"Kurz, Antonia",2025,fewvunl,2025,Gerard van der Meijden; Carolyn Fischer,pva466; pfi105,fewvunl,True,"{""ene"": 2, ""env"": 2, ""int"": 2}"
+pwa633,"Wache, Benjamin",2024,fewvunl,2025,Eric J. Bartelsman; Steven Poelhekke,pba253; ppo113,fewvunl,True,{}
+pco972,"Conteduca, Francesco Paolo",2018,fvmande,2018,Volker Nocke; Harald Fadinger,pno17; pfa156,fvmande,True,"{""int"": 12}"
+pex7,"Exler, Florian",2017,fvmande,2018,Michele Tertilt,pte114,fvmande,True,"{""mac"": 10, ""dge"": 7, ""law"": 5}"
+pha1110,"Hassan, Sherif Maher",2017,fwmarde,2016,Mohammad Reza Farzanegan,pfa173,fwmarde,True,{}
+pga1281,"Gabriel, Ricardo Duque",2023,gsbonde,2022;2023,Farzad Saidi; Moritz Schularick,psa757; psc129,gsbonde,True,"{""mac"": 3, ""eec"": 2, ""mon"": 2}"
+pca1366,"Camilli, Andrea",2018,hhstose,2018,David Domeij,pdo11,hhstose,True,"{""dge"": 3, ""lab"": 2, ""ure"": 2, ""cba"": 1, ""mac"": 1}"
+pfr371,"Freddi, Eleonora",2017,hhstose,2018,Tore Ellingsen,Pel76,dehhsse,True,{}
+ppa1292,"Papetti, Andrea",2019,hhstose,2018,Lars Ljungqvist,plj7,hhstose,True,"{""cba"": 5, ""eec"": 5, ""mon"": 4, ""age"": 3, ""dge"": 3, ""mac"": 3, ""ban"": 2, ""lab"": 2}"
+pma3640,"Markkanen, Jaakko",2025,hkkkkfi,2024,Otto Toivanen,pto106,khkkkfi,True,"{""com"": 3, ""reg"": 3, ""int"": 2}"
+pha1515,"Hase, Carl",2024,hoffmde,2023,,,hoffmde,True,"{""des"": 1, ""ind"": 1, ""law"": 1, ""mac"": 1, ""ure"": 1}"
+pma2496,"Manu, Ana-Simona",2023,hoffmde,2023,Michael Binder; Rainer Klump,pbi4; ,hoffmde,True,{}
+ppa544,"Paredes, Joan",2016,hoffmde,2016,Thomas Laubach,pla255,hoffmde,True,"{""eec"": 12, ""cba"": 10, ""mac"": 10, ""for"": 8}"
+pqu207,"Quintana, Jorge",2022,hoffmde,2023,Alexander Ludwig; Volker Wieland,plu177; pwi9,hoffmde,True,"{""dge"": 5, ""mac"": 4, ""ure"": 3}"
+pri459,"Riedel, Max",2019,hoffmde,2020,Loriana Pelizzon; Christian Schlag,ppe207; psc783,hoffmde,True,"{""ene"": 5}"
+pne274,"Neidhoefer, Guido",2017,iofubde,2017,Giacomo Corneo,pco636,iofubde,True,"{""lam"": 38, ""ltv"": 27, ""dev"": 26, ""lab"": 23, ""eur"": 15, ""his"": 12, ""ure"": 12, ""edu"": 11, ""dem"": 6, ""big"": 5, ""int"": 5, ""lma"": 5, ""mig"": 5}"
+pbo794,"Boeri, Filippo",2020,lsepsuk,2020;2021,Olmo Silva,psi140,dglseuk,True,{}
+pbu393,"Bush, Oliver Paul Hollingsworth",2024,lsepsuk,2023,Albrecht Ritschl,pri57,chlseuk,True,"{""cba"": 6}"
+pbu577,"Bussy, Adrien",2021,lsepsuk,2020;2021,,,lsepsuk,True,{}
+pca1101,"Carranza, Rafael",2021,lsepsuk,2020;2021,Stephen P. Jenkins; Berkay Ozcan,pje7; pzc2,splseuk,True,"{""eur"": 7, ""lam"": 6}"
+pci185,"Citino, Luca",2020,lsepsuk,2020;2021,Jorn-Steffen Pischke,ppi29,celseuk,True,"{""ene"": 3, ""env"": 3, ""lab"": 2}"
+pvi302,"de Almeida Vilares, Hugo",2021,lsepsuk,2020;2021,Stephen Machin,pma110,lsepsuk,True,{}
+pde1245,"del Rio, Mariana",2022,lsepsuk,2021;2023,,,pplseuk,True,"{""com"": 1, ""cse"": 1, ""ino"": 1}"
+pdi623,"Diemer, Andreas",2020,lsepsuk,2020;2021,Michael Storper; Simona Iammarino,pst139; pia22,dglseuk,True,"{""ure"": 10, ""geo"": 8, ""soc"": 6, ""tid"": 5, ""net"": 4, ""ino"": 3}"
+pdr141,"Drechsel, Thomas",2019,lsepsuk,2020,Silvana Tenreyro,pte171,edlseuk,True,"{""mac"": 21, ""dge"": 14, ""opm"": 12, ""int"": 7, ""mon"": 7, ""cba"": 6, ""fdg"": 5, ""ifn"": 5}"
+pgr816,"Grozinger, Philipp",2024,lsepsuk,2023,,,lsepsuk,True,{}
+pha1292,"Han, Brandon Yueyang",2019,lsepsuk,2020,Ian Martin,pma1585,fdlseuk,True,{}
+phi244,"Hinrichsen, Simon",2021,lsepsuk,2020;2021,Albrecht Ritschl,pri57,chlseuk,True,"{""ara"": 2, ""his"": 1}"
+pki239,"Kim, Heeho",2021,lsepsuk,2020;2021,Tirthankar Roy; P. Willis,pro689; ,lsepsuk,True,{}
+pkr367,"Kremens, Lukas",2019,lsepsuk,2020,Ian Martin; Daniel Ferreira,pma1585; ,fdlseuk,True,"{""for"": 2, ""mon"": 2, ""fmk"": 1, ""opm"": 1}"
+pla1089,"Langlois-Berthelot, Jean",2021,lsepsuk,2020;2021,,,lsepsuk,True,{}
+pli1367,"Linsenmeier, Manuel",2022,lsepsuk,2021;2023,Simon Dietz,,lsepsuk,True,"{""env"": 13, ""agr"": 5}"
+pma3436,"Matcham, William Oliver",2023,lsepsuk,2023,Alessandro Gavazza,pga173,lsepsuk,True,"{""dcm"": 2, ""ecm"": 2, ""bec"": 1}"
+pmi1118,"Miller, Hugh",2021,lsepsuk,2020;2021,,,dglseuk,True,"{""env"": 8, ""ene"": 6, ""min"": 3}"
+ppa1320,"Papadimitriou, Dimitris",2019,lsepsuk,2020,Ian Martin; Péter Kondor,pma1585; pko157,fdlseuk,True,"{""upt"": 2, ""mac"": 1, ""mst"": 1}"
+pra817,"Rachel, Lukasz",2021,lsepsuk,2020;2021,Ricardo Reis; Benjamin Moll,pre73; pmo661,lsepsuk,True,"{""mac"": 7}"
+pre602,"Regan, Tanner",2021,lsepsuk,2020;2021,,,lsepsuk,True,"{""ure"": 24, ""big"": 7, ""iue"": 6, ""geo"": 5}"
+psa880,"Sager, Lutz",2019,lsepsuk,2020,,,dglseuk,True,"{""env"": 20, ""ene"": 18, ""ure"": 6}"
+psh1156,"Shi, Xuezhu",2019,lsepsuk,2020,,,lsepsuk,True,"{""cna"": 2, ""hea"": 2, ""ltv"": 2, ""dem"": 1}"
+pso375,"Soto Díaz, Juan Daniel",2023,lsepsuk,2023,Andres Rodriguez-Pose,pro131,lsepsuk,True,"{""geo"": 5}"
+pta925,"Takeda, Kohei",2022,lsepsuk,2021;2023,Daniel M. Sturm; Gianmarco I.P. Ottaviano,pst443; pot15,lsepsuk,True,"{""his"": 10, ""ure"": 7, ""geo"": 5, ""dge"": 3, ""int"": 3, ""tid"": 3}"
+pto525,"Todorov, Karamfil",2020,lsepsuk,2020;2021,,,fmlseuk,True,"{""fmk"": 3, ""mon"": 3, ""mst"": 3}"
+pxi244,"Xiao, Kezhou",2021,lsepsuk,2020;2021,Philippe Aghion; Timothy J. Besley,pag175; pbe46,lsepsuk,True,{}
+ppo723,"Poignant, Adrian Olov Daniel",2022,nekuuse,2021,,,nekuuse,True,{}
+pje185,"Jelnov, Pavel",2016,setauil,2016,Yoram Weiss; Joel Mokyr,pwe155; pmo1560,setauil,True,"{""his"": 3}"
+pan599,"Angrist, Noam",2020,sfeixuk,2020;2021,Paul Collier; Stefan Dercon,pco353; pde40,egpoxuk,True,"{""ure"": 5}"
+pas39,"Asadullah, M Niaz",2005,sfeixuk,2006,Stefan Dercon,pde40,sfeixuk,True,"{""dev"": 28, ""ure"": 15, ""edu"": 12, ""lab"": 11, ""soc"": 10, ""sea"": 7, ""cwa"": 6}"
+pca273,"Castle, Jennifer L.",2006,sfeixuk,2006,David F. Hendry,phe33,sfeixuk,True,"{""ecm"": 24, ""for"": 16, ""ets"": 13, ""cba"": 8, ""mon"": 6, ""ore"": 6}"
+pes54,"Esteves, Rosa Branca",2005,sfeixuk,2006,Mark Armstrong,par85,sfeixuk,True,"{""com"": 14, ""mic"": 10, ""mkt"": 9, ""ind"": 5}"
+pgi59,"Gill, David",2005,sfeixuk,2006,Paul Klemperer,pkl5,sfeixuk,True,"{""exp"": 42, ""cbe"": 34, ""neu"": 19, ""gth"": 18, ""evo"": 14, ""hrm"": 14, ""hpe"": 10, ""lma"": 8, ""edu"": 6, ""lab"": 6, ""mic"": 5}"
+phe11,"Helg, Rodolfo",2007,sfeixuk,2006,,,sfeixuk,True,{}
+pma1768,"Martinez, Andrew B.",2019,sfeixuk,2020,David F. Hendry; Jennifer L. Castle,phe33; pca273,sfeixuk,True,"{""for"": 8, ""ecm"": 5, ""mon"": 5}"
+pme976,"Memon, Sonan Ahmed",2020,sfeixuk,2020;2021,Michael Francis McMahon,pmc143,sfeixuk,True,"{""big"": 2, ""cba"": 2, ""mon"": 2, ""cmp"": 1, ""dge"": 1, ""ecm"": 1, ""for"": 1, ""pay"": 1}"
+pme1065,"Mengel, Philipp-Leo",2021,sfeixuk,2020;2021,Gianmarco I.p. Ottaviano,pot15,sfeixuk,True,"{""eec"": 1, ""ino"": 1}"
+pna587,"Nakane, Marcio Issao",2005,sfeixuk,2006,Anthony Courakis,,sfeixuk,True,"{""dge"": 6, ""mac"": 6, ""com"": 5}"
+ppr52,"Prowse, Victoria Liza",2007,sfeixuk,2006,,,sfeixuk,True,"{""exp"": 38, ""lab"": 29, ""cbe"": 28, ""dge"": 25, ""neu"": 16, ""gth"": 14, ""ias"": 14, ""lma"": 14, ""pbe"": 13, ""hrm"": 11, ""evo"": 10, ""age"": 9, ""dem"": 8, ""edu"": 6, ""hpe"": 6, ""dcm"": 5}"
+pra399,"Rankin, Neil Andrew",2006,sfeixuk,2006,Francis John Teal,pte104,csaoxuk,True,"{""afr"": 8}"
+pre128,"Reade, J James",2007,sfeixuk,2006,David F. Hendry,phe33,sfeixuk,True,"{""spo"": 40, ""cul"": 11, ""exp"": 11, ""for"": 7, ""mon"": 6, ""mst"": 5}"
+pru161,"Rungcharoenkitkul, Phurichai",2005,sfeixuk,2006,Kevin Roberts,pro259,sfeixuk,True,"{""mac"": 23, ""mon"": 18, ""cba"": 13, ""dge"": 7, ""opm"": 5}"
+psi261,"Simpson, Helen",2007,sfeixuk,2006,Gavin Cameron,pca1,sfeixuk,True,"{""geo"": 12, ""ure"": 12, ""ino"": 7, ""ifn"": 6, ""lab"": 5}"
+pue11,"Ueda, Kozo",2006,sfeixuk,2006,,,sfeixuk,True,"{""mac"": 65, ""mon"": 34, ""dge"": 23, ""cba"": 22, ""ban"": 11, ""gth"": 9, ""exp"": 8, ""bec"": 6, ""age"": 5}"
+pvo150,"Voitchovsky, Sarah",2007,sfeixuk,2006,Anthony Barnes Atkinson; Stephen Roy Bond,pat36; pbo9,sfeixuk,True,{}
+pkr219,"Kreisman, Daniel Michael",2012,spuchus,2012,Jeffrey T. Grogger,pgr125,spuchus,True,"{""ure"": 6}"
+pwh68,"Wherry, Laura R",2012,spuchus,2012,,,spuchus,True,"{""hea"": 15, ""dem"": 8, ""ias"": 5}"
+pza275,"Zanoni, Wladimir",2011,spuchus,2012,Robert John LaLonde; Dan A. Black,pla194; pbl23,spuchus,True,"{""exp"": 7, ""ure"": 5}"
+pca1162,"Candel-Haug, Katharina",2019,vfmunde,2018,Oliver Falck; Tobias Kretschmer,pfa153; pkr60,mgsemde,True,{}
+phe573,"Heimisch-Roecker, Alexandra",2018,vfmunde,2017;2018,Oliver Falck; Simon Wiederhold,pfa153; pwi133,mgsemde,True,{}
+plo430,"Lohse, Tobias",2019,vfmunde,2018,Oliver Falck; Stephan Heblich,pfa153; phe224,mgsemde,True,{}
+pma2339,"Mazat, Andreas",2019,vfmunde,2018,Oliver Falck; Ingo Vogelsang,pfa153; pvo120,mgsemde,True,{}
+psa1994,"Sabet, Navid",2019,vfmunde,2018,Davide Cantoni,pca549,vfmunde,True,"{""pol"": 7, ""mig"": 6}"
+psc608,"Schindler, David",2017,vfmunde,2017;2018,Martin Georg Kocher,pko29,vfmunde,True,"{""exp"": 14, ""cbe"": 7, ""hrm"": 7, ""lma"": 6}"
+psc526,"Schinke, Christoph",2016,vfmunde,2017,Niklas Potrafke,ppo212,vfmunde,True,{}
+pwe412,"Westcott, Mark",2017,vfmunde,2017;2018,Davide Cantoni,pca549,mgsemde,True,"{""his"": 1}"
+pwi326,"Wichert, Sebastian",2017,vfmunde,2017;2018,Joachim Klaus Winter,pwi1,vfmunde,True,"{""eur"": 4, ""hea"": 4, ""ure"": 3}"
+pzi149,"Zierow, Larissa Viviane",2017,vfmunde,2017;2018,Uwe Sunde; Ludger Woessmann,psu51; pwo29,vfmunde,True,"{""ure"": 15, ""eur"": 14, ""edu"": 11, ""lma"": 6}"
+pzi139,"Zilic, Ivan",2017,vlinzat,2018,Rudolf Winter-Ebmer,pwi7,vlinzat,True,"{""tra"": 6, ""eur"": 5}"
+ple843,"Legge, Stefan",2016,vwasgch,2016,Reto Foellmi,pfo2,siasrch,True,"{""int"": 6}"
+pma1777,"Martinez, Isabel Z.",2016,vwasgch,2016,Reto Foellmi; Monika Bütler,pfo2; pbt1,siasrch,True,"{""pbe"": 10, ""pub"": 9, ""eur"": 8, ""ure"": 7, ""his"": 5}"
+pgr719,"Grossmann, Max R. P.",2025,wskoede,2024,Axel Ockenfels; Frederik Schwerter,poc7; ,wskoede,True,"{""exp"": 6, ""dcm"": 3, ""ain"": 2}"
+pun42,"Ungerer, Martin",2018,wskoede,2019,David A. Jaeger,pja17,cgkoede,True,{}

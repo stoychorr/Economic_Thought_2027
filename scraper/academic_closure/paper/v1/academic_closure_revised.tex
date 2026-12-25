@@ -1,0 +1,361 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,threeparttable}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=sc,labelsep=period]{caption}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\urlstyle{same}
+
+\setstretch{1.08}
+\setlength{\parskip}{0.25em}
+
+\titleformat*{\section}{\large\scshape}
+\titleformat*{\subsection}{\normalsize\itshape}
+\titlespacing*{\section}{0pt}{1.1em}{0.5em}
+\titlespacing*{\subsection}{0pt}{0.8em}{0.3em}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+
+% Title information
+\title{
+    \Large Academic Closure by Nomination\\[0.3em]
+    \large Individually Rational Exclusion and
+    Collective Inefficiency in the IZA@LISER Network
+}
+
+\author{
+    Stoycho Rusinov\thanks{
+        For the purposes of this manuscript, the author
+        prefers to present himself as an independent
+        researcher, Germany.
+        Contact: \href{mailto:srrusinov@yahoo.com}
+        {srrusinov@yahoo.com}.
+        Membership data were collected from the public
+        IZA@LISER directory on 22 October 2026.
+        All errors are mine.
+    }
+}
+
+\date{October 2026}
+
+\begin{document}
+
+\maketitle
+\begin{abstract}
+Academic closure is the proportion of academics in an institution or network who are either educated within that institution or network, or who have been `carried up' through the network via connections with other insiders. In this paper, I ask whether closure can arise when academics act rationally and pursue their own private interests, without collusive agreements or explicit corruption or discrimination. I ask whether such a system can still be Pareto inefficient. To achieve this goal, I construct a simple model of nomination based admissions in which incumbents benefit privately from nominating their own connections. I assume that the benefit of screening the unconnected outsiders is shared across the whole club. Since the cost of screening is privatized by the nomination committee and the benefit is socialised, the unconnected outsiders are not screened in equilibrium even when screening them would be to the benefit of every incumbent. The model implies that membership will grow less than in proportion to the size of the pool of potential candidates and will be determined by historical incumbency. I take these predictions and apply them to a full census of the IZA@LISER network (2,336 members in 54 countries) which has been merged with World Bank data. The negative binomial models yield an elasticity of membership with respect to the national research workforce of 0.63 (95\% CI 0.41 to 0.85), clearly rejecting proportional access. The large research systems of East Asia and Russia are found to have a very small share of the membership relative to their size and income, while entire regions are not represented at all. The empirical results demonstrate two hypotheses derived from the theoretical model. Namely, that conditional on the quality of national research systems, the elasticity of membership with respect to the national research workforce should be below one (H1), and second, that countries where the network's incumbency originated should be over-represented relative to their research capacity, implying that research systems without historical incumbency should be under-represented (H2).
+
+\medskip
+\noindent\textit{Keywords} academic closure, academic inbreeding, nomination, club goods, Pareto inefficiency, research networks
+
+\noindent\textit{JEL} D62, D71, H41, I23, J44
+\end{abstract}
+
+
+
+\section{Introduction}
+
+Academic closure is the proportion of academics in an institution or network who either studied within that institution or network or were promoted within it via connections to other insiders. This phenomenon has previously been referred to as academic inbreeding. At the time, the term “academic inbreeding” was generally reasonable, as it was both semantically provocative and sufficient in describing the relatively simple situation of universities hiring their own graduates \citep{horta2010navel,altbach2015inbreeding}. Because of its simplicity, it allowed actionable policy recommendations. It enabled researchers to run a regression of a binary inbred indicator against research output and to advise on the extent to which incumbents influence science. The questions that have arisen since have far outstripped the scope of that definition, particularly in the context of the EU where there are now a number of initiatives to make Europe a global destination for research talent. To attract talent, one needs to know more than just who stays where they studied. One needs to know whether access is itself open.
+
+Recently, a much more fundamental question has arisen in the policy world, and it has proven to be a question of economics. More specifically, this question pertains to whether academic closure is the natural outcome of a system where everyone acts rationally and maximizes their own private interest by favoring the internal and well-connected candidates. What if the private benefit of exclusion results in a system which is not Pareto efficient, whilst at the same time maximising the private benefit of all or some of the academics? What are the assumptions and empirical patterns that describe such a system?
+
+To answer this question, we focus on the IZA@LISER network as a textbook example of institutionalised closure. It's an international network of some 2000 economists in the field of labour economics, where no one actually applies to join. More specifically, the individual has to be nominated by an existing Research Fellow and have that nomination backed up by a second Fellow. Only complete nominations are considered by a committee of existing members \citep{iza_membership}. This effectively separates scientific quality from access to scientific assessment, since a researcher with the requisite productivity and potential can't simply walk in and apply; they have to be nominated by someone already in the network. The nomination criteria therefore restrict the pool of people who can be assessed and may automatically exclude a productive outsider who has no incumbent sponsors. The private benefits of such selective membership can thus be different from the social benefits of greater openness, making the IZA case a very clear instance in which to ask whether the decisions of a decentralised academic community lead to a socially sub-optimal level of openness.
+
+The paper makes two contributions. The first is theoretical: I show that a nomination rule turns the screening of outsiders into a public good for the incumbents. Each incumbent bears the full cost of screening an outsider (i.e. of evaluating an unconnected candidate) and only captures a fraction of the value that a strong member would add to the network. For a wide range of screening costs there will be no outsider nominated at all; each incumbent will act in their own interest, and an alternative rule under which screening is collectively financed would make every incumbent strictly better off. I show that closure can be individually rational and collectively Pareto inefficient. The second contribution is empirical. I scrape the IZA network's full public directory, extract each member's workplace country, and merge it with World Bank data on research workforce, income, and research intensity. The model predicts that membership will grow less than proportionally with the national pool of potential candidates and will be geographically correlated with the location of the incumbents. 
+
+
+\section{From inbreeding to closure}
+
+The empirical literature on academic inbreeding is almost entirely concerned with the consequences. The reason for this has been part of the social fabric of academia for decades. Defending incumbents as the most rational social and intellectual fit has been justified for a variety of reasons (e.g., the best-prepared candidate, the only candidate suitable for a specific position, the individual with the best teaching capacity, etc.). Hence, the literature needed a practical, grounded, and reasonable explanation as to why the practice has been problematic. This has led to productivity regressions, claims of a hierarchical and repressive order in academia, and multiple other politically and institutionally explosive statements, specifically targeted at national governments to address the practice explicitly. 
+
+It has been shown that inbred faculty publish less and are less likely to engage with the wider academic community \citep{horta2010navel}; inbreeding is also a persistent feature of many national systems which have strong local labor markets \citep{altbach2015inbreeding}. The second wave of research -- where the connections behind the binary indicators are themselves examined -- exposes academic closure as a potentially problematic condition for science itself, because this time the network connections have contaminated not just the hiring process but also evaluations of scientific merit, academic publications and possibly even research agendas and grant funding. Candidates with connections are more likely to be promoted if those connections are on the promotion committee \citep{zinovyeva2015connections}; hiring in the French economics profession is both a function of skill and of network \citep{combes2008publish}; authors with social ties to an editor are more likely to get their work published in that editor's journal \citep{colussi2018ties}; and editors who publish their colleagues' work are more likely to publish the work of those colleagues who are subsequently cited more \citep{laband1994favoritism}. Recognition in science is, of course, cumulative, and the advantage goes to those who are already visible \citep{merton1968matthew}, also known as the Matthew effect.
+ 
+ 
+The mentioned studies demonstrate the importance of connections, but they do not explain why a system which rewards connections remains stable over time, even when it generates collective inefficiencies. For that, we need the theory of clubs and the theory of public goods. A club regulates its membership according to the welfare of its members \citep{buchanan1965clubs}, while goods whose benefits are non-rival in consumption may be under-supplied when each member makes their own private decision \citep{samuelson1954pure}. Hence, the argument that follows in the next sections is a fusion of these two. The quality of a research network is a club good for the incumbents and the information generated by screening an outsider is a public good within the club. In this framework, each incumbent has an incentive to favor connected candidates, whose admission may generate private benefits, with the cost of evaluating an unconnected candidate being borne individually and its potential benefits shared collectively. Under these conditions, academic closure can emerge as an individually rational equilibrium even when greater openness would make every incumbent better off.
+
+
+\section{The IZA@LISER nomination rule}
+
+IZA was set up in Bonn by the Deutsche Post Foundation in 1998 \citep{iza_history}. Following the closure of the Bonn institute at the end of 2025, the network and its activities have moved to the Luxembourg Institute of Socio-Economic Research (LISER) with effect from 1 January 2026 \citep{iza_liser2025}. There are two types of membership. Research Fellows are generally established researchers, and Research Affiliates are usually junior researchers just about to complete their doctorate (and who can then be promoted). Applications are not accepted. Current Fellows and IZA in-house researchers can nominate candidates in February each year. Each nomination must be supported by a second Fellow who will submit a separate letter of support, and the full nomination is then assessed by a rotating committee of members. Appointments are for five years and are renewable based on review \citep{iza_membership}.
+
+Three features of the rule are important for what comes next. Entry requires an incumbent to act, and so an outsider's prospects will depend on whether some incumbent is prepared to invest in a nomination. The incumbent bears the cost (the letter, the recruitment of a second Fellow, and the timing of the window). The benefit of a good new member goes to the network as a whole in terms of the label, the discussion paper series, and the collaborations that it enables.
+
+\section{A model of nomination-based closure}
+
+\subsection{Setup}
+
+A network has $n\geq 1$ incumbents. In each round a candidate $j$ appears with research quality $q_j$ drawn from a distribution $F$ with full support on $[\underline{q},\bar{q}]$. Admitting $j$ changes the value of the network by $v(q_j)$, where $v$ is continuous and strictly increasing with $v(\underline{q})<0<v(\bar{q})$. A strong member raises the value of the label and a weak member dilutes it. This value is shared by all incumbents, so each receives $v(q_j)/n$. The committee admits a complete nomination if and only if $v(q_j)\geq 0$.
+
+Candidates come in two types. A connected candidate is a former student, coauthor or colleague of some incumbent $i$. That incumbent observes $q_j$ at no cost and enjoys a private patronage benefit $b\geq 0$ if $j$ is admitted, which captures reciprocity, the placement value of a student and the strength of one's position inside the network. An unconnected candidate has no such tie. An incumbent who wants to nominate such a candidate must first pay a screening cost $s>0$ to learn $q_j$. Every nomination costs the nominator $k>0$. Payoffs are additive, so each incumbent's decision is independent of what the others do.
+
+\subsection{Equilibrium}
+
+An incumbent nominates a connected candidate of quality $q$ if and only if $v(q)\geq 0$ and $v(q)/n+b\geq k$, that is, if $v(q)\geq\max\{0,\,n(k-b)\}$. Consider next an unconnected candidate. Having paid $s$, the incumbent nominates if and only if $v(q)/n\geq k$, so the expected value of screening is
+\begin{equation}\label{eq:phi}
+\Phi_n=\frac{1}{n}\,\E\big[\max\{v(q)-nk,\,0\}\big],
+\end{equation}
+and the incumbent screens if and only if $s\leq\Phi_n$. Because $\Phi_n$ is strictly decreasing in $n$ and tends to zero, the private incentive to look at outsiders vanishes as the network grows.
+
+\begin{proposition}[Closure]\label{prop:closure}
+If $s>\Phi_n$, then in the unique equilibrium no unconnected candidate is screened or nominated, whatever the candidate's quality. A connected candidate of quality $q$ is admitted if and only if $v(q)\geq\max\{0,\,n(k-b)\}$. When $b\geq k$, every connected candidate who would pass the committee is admitted, while an unconnected candidate of the highest possible quality $\bar{q}$ is never admitted.
+\end{proposition}
+
+The proof follows directly from the two decision rules. The proposition states the distinction between merit and access in its sharpest form. Two candidates of identical quality face entirely different chances, and the difference is a tie to an incumbent.
+
+\subsection{Pareto inefficiency}
+
+Consider an alternative rule under which unconnected candidates may apply, the committee screens every application, and the screening cost is shared equally so that each incumbent pays $s/n$ per applicant. Connected candidates keep their existing channel. An outsider is admitted if and only if $v(q)\geq 0$. Even if every outsider applies, each incumbent's expected gain per applicant is
+\begin{equation}\label{eq:open}
+\frac{1}{n}\Big(\E\big[\max\{v(q),0\}\big]-s\Big).
+\end{equation}
+
+\begin{proposition}[Individually rational, collectively inefficient]\label{prop:pareto}
+Let $\Phi_n<s<\E[\max\{v(q),0\}]$. This interval is non-empty for every $n\geq 1$. Within it, every incumbent behaves optimally under the nomination rule and no outsider is admitted, while the open application rule makes every incumbent strictly better off, leaves connected candidates unaffected, and leaves outsiders weakly better off because applying is voluntary. The closure equilibrium is therefore Pareto dominated.
+\end{proposition}
+
+\begin{proof}
+For $n=1$, $\Phi_1=\E[\max\{v(q)-k,0\}]<\E[\max\{v(q),0\}]$ because $k>0$ and $v(\bar{q})>0$. For $n\geq 2$, $\Phi_n\leq\E[\max\{v(q),0\}]/n<\E[\max\{v(q),0\}]$. The rest follows from Proposition~\ref{prop:closure} and the expression above.
+\end{proof}
+
+This is the answer to the question posed in the introduction. The nomination rule privatizes the cost of evaluating an outsider and socializes the benefit of admitting a good one. Each incumbent compares $s$ with a $1/n$ share of the value created, while the network as a whole would compare $s$ with all of it. The wedge grows with the size of the network. Patronage plays a different role. It explains why the insider channel keeps working while the outsider channel stays silent, and the inefficiency itself comes from the screening externality. Spillovers to non-members and the gains of admitted candidates themselves widen the gap between the closure equilibrium and the social optimum further, beyond what the Pareto argument requires.
+
+\subsection{Implications for the geography of membership}
+
+Let country $c$ contain $R_c$ potential candidates with quality distribution $F_c$, and $m_c$ incumbents. Each incumbent maintains ties to $\lambda$ potential candidates in his or her own research system, so a candidate in $c$ is connected with probability $\pi_c=\min\{1,\lambda m_c/R_c\}$. In the closure region of Proposition~\ref{prop:closure}, expected entry from $c$ is
+\begin{equation}\label{eq:entry}
+E^{\text{closed}}_c=R_c\,\pi_c\,[1-F_c(q^*)]=\lambda\,m_c\,[1-F_c(q^*)]\quad\text{whenever }\lambda m_c<R_c,
+\end{equation}
+which does not depend on $R_c$ once incumbency is given. Under open application with application rate $\theta$, $E^{\text{open}}_c=\theta R_c[1-F_c(q^*)]$, proportional to $R_c$. The elasticity of entry with respect to the candidate pool is therefore zero under pure closure, one under open access, and between the two when both channels operate. Because incumbency accumulates, $m_{c,t+1}=(1-\delta)m_{c,t}+E_{c,t}$, the stock of members inherits the geography of the founding cohorts.
+
+Two testable implications follow. First, conditional on the quality of national research systems, the elasticity of membership with respect to the national research workforce should be below one (H1). Second, countries where the network's incumbency originated should be over-represented relative to their research capacity, and large research systems without historical incumbency should be under-represented (H2). These predictions provide the empirical basis for examining how nomination-based membership follows existing academic connections.
+
+\section{Data and measurement}
+
+Membership data come from the public IZA@LISER directory, scraped in full on 22 October 2026. The scrape returned 2,336 unique profiles. An independent count from the directory's default view gives 2,337, so one profile without a listed institution was not captured in this snapshot. The sample contains 2,000 Research Fellows, 310 Research Affiliates and 26 Emeritus Fellows.
+
+The unit of geography is the country of the workplace listed in each profile, never nationality. Countries were coded in a fixed order of reliability. An institution dictionary resolves 1,617 members (69.2\%), the country domain of the public e-mail address 411 (17.6\%), close matches in the OpenAlex institution registry \citep{priem2022openalex} 130 (5.6\%), and international organisations coded to their headquarters 88 (3.8\%). A further 8 members (0.3\%) rest on weak registry matches and 82 (3.5\%) remain unresolved. The analysis uses the 2,254 members with a coded country, spread over 54 countries. Fifty-five profiles carry an e-mail domain from a different country than the coded workplace, which is itself a trace of mobility.
+
+Country data come from the World Development Indicators \citep{worldbank2026wdi}. The research workforce is the number of researchers in R\&D per million people multiplied by population. Income is GDP per capita at purchasing power parity in constant 2021 international dollars, and research intensity is R\&D expenditure as a share of GDP. The baseline uses the latest available value for each variable, so reference years differ across countries, with researcher counts ranging from 2005 to 2024. Fifty countries have complete data and contain 2,223 members.
+
+\section{Empirical strategy}
+
+I estimate count models of the form
+\begin{equation}
+\E[M_c\mid X_c]=\exp\big(\alpha+\beta\log R_c+\gamma\log Y_c+\rho\,RD_c\big),
+\end{equation}
+where $M_c$ is the number of members working in country $c$, $R_c$ the research workforce, $Y_c$ GDP per capita and $RD_c$ research intensity. The coefficient $\beta$ is the elasticity of membership with respect to the research workforce, which is the object of H1. Under open access with comparable quality, $\beta=1$. I report a Poisson baseline without research intensity, a Poisson and a negative binomial model with it, and a Poisson model that imposes $\beta=1$ through an offset, so that the remaining coefficients describe membership per researcher. Standard errors are HC3 for the Poisson models \citep{mackinnon1985hc} and HC0 for the negative binomial \citep{cameron2013count}. Stars in the tables use Benjamini and Hochberg adjusted p-values across all slope coefficients of the four baseline models \citep{benjamini1995fdr}. The test of H1 is a robust Wald test of $\beta=1$. For H2, I compare each country's observed membership with the prediction of the negative binomial model.
+
+
+
+\section{Results}
+
+\subsection{Concentration}
+
+Membership is highly concentrated. The United States, the United Kingdom and Germany account for 55.8\% of coded members, and the ten largest countries for 80.2\%. The Herfindahl index across countries is 0.147, equivalent to fewer than seven equally sized countries. Across the 50 countries with researcher data, the Gini coefficient of membership is 0.77, against 0.73 for the research workforce, so membership is somewhat more concentrated than the capacity it might be expected to follow.
+
+Table~\ref{tab:countries} reports representation ratios, defined as a country's share of members divided by its share of researchers across the same 50 countries. A ratio of one means that a country is represented in proportion to its research workforce. The United Kingdom (4.06), Denmark (4.31), Switzerland (3.79), Italy (3.44) and the Netherlands (3.34) are strongly over-represented, and Germany (2.28) and the United States (2.07) hold roughly twice their proportional share. Luxembourg, the network's new host, has 28 members and a ratio of 35.5. At the other end, China, Russia, Korea and Japan hold between 4\% and 9\% of the membership their research workforce would imply.
+
+\begin{table}[t]
+\centering\small
+\begin{threeparttable}
+\caption{IZA@LISER membership and research capacity, selected countries}\label{tab:countries}
+\begin{tabular}{lrrrrr}
+\toprule
+ & Members & Share (\%) & Per million & Per 10,000 & Representation \\
+ &  &  & population & researchers & ratio \\
+\midrule
+United States & 746 & 33.1 & 2.18 & 4.42 & 2.07 \\
+United Kingdom & 270 & 12.0 & 3.89 & 8.69 & 4.06 \\
+Germany & 241 & 10.7 & 2.89 & 4.87 & 2.28 \\
+Italy & 124 & 5.5 & 2.10 & 7.37 & 3.44 \\
+France & 94 & 4.2 & 1.37 & 2.55 & 1.19 \\
+Netherlands & 85 & 3.8 & 4.70 & 7.16 & 3.34 \\
+Australia & 77 & 3.4 & 2.79 & 6.10 & 2.85 \\
+Canada & 74 & 3.3 & 1.78 & 3.16 & 1.48 \\
+Denmark & 49 & 2.2 & 8.15 & 9.23 & 4.31 \\
+Spain & 48 & 2.1 & 0.97 & 2.66 & 1.24 \\
+Sweden & 48 & 2.1 & 4.53 & 5.08 & 2.37 \\
+Switzerland & 45 & 2.0 & 4.95 & 8.10 & 3.79 \\
+Norway & 31 & 1.4 & 5.52 & 7.42 & 3.46 \\
+Luxembourg & 28 & 1.2 & 40.76 & 76.06 & 35.53 \\
+\addlinespace
+China & 23 & 1.0 & 0.02 & 0.08 & 0.04 \\
+Japan & 14 & 0.6 & 0.11 & 0.20 & 0.09 \\
+Korea & 9 & 0.4 & 0.17 & 0.18 & 0.09 \\
+India & 12 & 0.5 & 0.01 & 0.32 & 0.15 \\
+Russia & 3 & 0.1 & 0.02 & 0.08 & 0.04 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \textit{Note.} Share is relative to the 2,254 members with a coded workplace country. The representation ratio is the country's share of members divided by its share of researchers in R\&D across the 50 countries with complete data (2,223 members). Researchers are researchers per million people multiplied by population, latest available year.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Concentration across institutions is much weaker. The 2,336 members work at 789 distinct institutions, 48.5\% of which host a single member, and the ten largest employers together account for 9.8\% of members. The largest is the World Bank with 50 members, followed by the London School of Economics, University College London, Cornell University and the University of Bonn. Closure in this network therefore works through ties that cross institutions within national and linguistic research systems, which is how the model treats them, and no small group of departments holds a large block of seats.
+
+\subsection{Membership and research capacity}
+
+Table~\ref{tab:main} reports the main estimates. The Poisson models show severe overdispersion, with a Pearson dispersion of about 34, and the negative binomial reduces it to 1.16 and lowers the AIC from 1,650 to 399. I therefore treat the negative binomial as the preferred specification. Its elasticity with respect to the research workforce is 0.63, with a 95\% confidence interval from 0.41 to 0.85. The hypothesis of proportional access, $\beta=1$, is rejected ($z=-3.24$, $p=0.001$). The Poisson point estimates of 0.85 and 0.89 are also below one, but their standard errors are about twice as large and they cannot reject proportionality. Imposing $\beta=1$ through an offset worsens the Poisson fit, with the AIC rising by 30 points relative to the unrestricted model.
+
+\begin{table}[t]
+\centering\small
+\begin{threeparttable}
+\caption{Membership and national research capacity}\label{tab:main}
+\begin{tabular}{lcccc}
+\toprule
+ & (1) & (2) & (3) & (4) \\
+ & Poisson & Poisson & Neg.\ binomial & Poisson offset \\
+\midrule
+log researchers & 0.850*** & 0.886*** & 0.633*** & 1 (fixed) \\
+ & (0.201) & (0.250) & (0.113) & \\
+log GDP per capita & 1.969*** & 2.027** & 1.225*** & 2.173*** \\
+ & (0.709) & (0.796) & (0.325) & (0.672) \\
+R\&D share of GDP & & $-0.082$ & 0.077 & $-0.193$ \\
+ & & (0.342) & (0.165) & (0.187) \\
+\midrule
+Wald $z$ for $\beta=1$ & $-0.75$ & $-0.45$ & $-3.24$ & \\
+$p$ for $\beta=1$ & 0.456 & 0.650 & 0.001 & \\
+Countries & 50 & 50 & 50 & 50 \\
+AIC & 1,656.4 & 1,650.0 & 398.7 & 1,680.2 \\
+Pearson dispersion & 33.68 & 34.29 & 1.16 & 37.99 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \textit{Note.} Dependent variable is the number of members working in the country. Robust standard errors in parentheses, HC3 for Poisson and HC0 for negative binomial models. Stars use Benjamini and Hochberg adjusted p-values across all slope coefficients of the four models, with *** $p<0.01$, ** $p<0.05$, * $p<0.10$. The $\beta=1$ test is a robust Wald test. Constants are not reported.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Income has a strong and stable association with membership. A 1\% higher GDP per capita goes with between 1.2\% and 2.2\% more members, depending on the model. Research intensity adds nothing once workforce and income are controlled for, with small and imprecise coefficients of both signs. Membership tracks the size and wealth of research systems, and research spending relative to output adds no information.
+
+Table~\ref{tab:sens} reports two sensitivity checks. Excluding the United States, the United Kingdom and Germany, which hold over half of all members, lowers the elasticity to about 0.51 in both the Poisson and the negative binomial models, and both now reject $\beta=1$. Using macroeconomic values from a single common year, 2021, leaves 44 countries and gives a negative binomial elasticity of 0.68, again significantly below one, while the Poisson estimate moves to 0.96 with a wide confidence interval. The sub-proportional elasticity in the preferred specification survives both checks.
+
+\begin{table}[t]
+\centering\small
+\begin{threeparttable}
+\caption{Sensitivity of the research workforce elasticity}\label{tab:sens}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Top three excluded} & \multicolumn{2}{c}{Common year 2021} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & Poisson & Neg.\ binomial & Poisson & Neg.\ binomial \\
+\midrule
+log researchers & 0.512*** & 0.518*** & 0.958*** & 0.681*** \\
+ & (0.158) & (0.115) & (0.303) & (0.116) \\
+log GDP per capita & 1.345*** & 1.247*** & 2.309** & 1.547*** \\
+ & (0.485) & (0.306) & (0.882) & (0.381) \\
+R\&D share of GDP & $-0.133$ & $-0.056$ & $-0.135$ & $-0.040$ \\
+ & (0.257) & (0.174) & (0.334) & (0.168) \\
+\midrule
+Wald $z$ for $\beta=1$ & $-3.09$ & $-4.19$ & $-0.14$ & $-2.75$ \\
+$p$ for $\beta=1$ & 0.002 & $<$0.001 & 0.890 & 0.006 \\
+Countries & 47 & 47 & 44 & 44 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \textit{Note.} Top three excluded drops the United States, the United Kingdom and Germany. Common year uses 2021 values for all covariates. Each pair of columns forms its own Benjamini and Hochberg adjustment family. Robust standard errors in parentheses as in Table~\ref{tab:main}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Where membership departs from capacity}
+
+Figure~\ref{fig:obspred} plots observed against predicted membership from the negative binomial model. Among countries with a meaningful number of members, the largest positive deviations are the United Kingdom, with 3.9 times its predicted membership, Italy (3.0), Luxembourg (2.7), the United States (2.3), Germany (2.1) and Australia (1.9). The largest negative deviations are Russia (0.06), Korea (0.08), Japan (0.13), Singapore (0.13), China (0.21), Hong Kong (0.21) and Poland (0.22). Japan, Korea and China together have a predicted membership of 330 and an observed membership of 46.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{fig_obs_pred.pdf}
+\caption{Observed and predicted membership by country, negative binomial model with research workforce, GDP per capita and R\&D intensity. Both axes on log scale. The dashed line marks equality.}\label{fig:obspred}
+\end{figure}
+
+This pattern is what H2 describes. Germany is the country where the network was founded and where its incumbency was built for more than a quarter of a century, and Luxembourg is the country that now hosts it. The Anglo-American core of applied labour economics is over-represented beyond what its size and wealth predict. The large research systems of East Asia and Russia, which entered the international economics profession later and hold few historical incumbents, are far below their predicted membership. 
+
+\section{Discussion}
+
+The theoretical and empirical findings point to the same institutional mechanism. Nomination gives incumbents control over which candidates reach evaluation, while the cost of identifying promising outsiders falls on individual sponsors. The resulting allocation can perpetuate the network's established geography even as research capacity expands elsewhere. The sub-proportional membership elasticity and the over-representation of countries associated with the network's historical core provide an empirical illustration of this process.
+
+The empirical design cannot isolate nomination effects from differences in field specialization, language or research quality. Researcher counts cover all disciplines, sometimes using older observations, and the snapshot contains neither zero-member countries nor individual nomination histories. These issues limit causal interpretation without obscuring the substantial concentration and systematic departures from research capacity documented here.
+
+The scale of these imbalances matters for network governance. IZA@LISER membership is concentrated in a small group of countries and is systematically less responsive to research capacity than an open-access benchmark predicts. Because candidates require sponsorship before evaluation, existing members occupy a pivotal position in determining the network's future composition.
+
+The policy implication follows from the source of the inefficiency. If closure comes from the private cost of screening outsiders, the remedy is to make screening a collective task. An open application track evaluated by the existing committee, with the cost of review carried by the network, would leave the insider channel intact and add an outsider channel that every incumbent should welcome in expectation. Such a reform is cheap relative to the value it can unlock, and it speaks directly to the European objective of attracting global research talent. A network that wants to be a magnet for talent cannot require talent to know someone first.
+
+\section{Conclusion}
+
+Academic closure need not rest on bad intentions. In the model developed here, every incumbent behaves rationally, the committee admits only good candidates, and the network still excludes every outsider whom no incumbent has an incentive to evaluate. The system is effective for each academic and ineffective for the field. The IZA@LISER Network offers a concrete illustration. In the preferred specification, membership grows less than proportionally with national research capacity, and the geography of over- and under-representation closely follows the network's institutional history. Opening applications and financing screening collectively would address the incentive problem identified by the model.
+
+\bibliographystyle{apalike}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.15em}
+\small
+
+\bibitem[Altbach et~al.(2015)]{altbach2015inbreeding}
+Altbach, P.~G., Yudkevich, M., \& Rumbley, L.~E. (2015). Academic inbreeding: Local challenge, global problem. In M.~Yudkevich, P.~G. Altbach, \& L.~E. Rumbley (Eds.), \textit{Academic inbreeding and mobility in higher education: Global perspectives} (pp.~1--16). Palgrave Macmillan. \url{https://doi.org/10.1057/9781137461254_1}
+
+\bibitem[Benjamini and Hochberg(1995)]{benjamini1995fdr}
+Benjamini, Y., \& Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. \textit{Journal of the Royal Statistical Society Series B: Statistical Methodology, 57}(1), 289--300. \url{https://doi.org/10.1111/j.2517-6161.1995.tb02031.x}
+
+\bibitem[Buchanan(1965)]{buchanan1965clubs}
+Buchanan, J.~M. (1965). An economic theory of clubs. \textit{Economica, 32}(125), 1--14. \url{https://doi.org/10.2307/2552442}
+
+\bibitem[Cameron and Trivedi(2013)]{cameron2013count}
+Cameron, A.~C., \& Trivedi, P.~K. (2013). \textit{Regression analysis of count data} (2nd ed.). Cambridge University Press. \url{https://doi.org/10.1017/CBO9781139013567}
+
+\bibitem[Colussi(2018)]{colussi2018ties}
+Colussi, T. (2018). Social ties in academia: A friend is a treasure. \textit{The Review of Economics and Statistics, 100}(1), 45--50. \url{https://doi.org/10.1162/REST_a_00666}
+
+\bibitem[Combes et~al.(2008)]{combes2008publish}
+Combes, P.-P., Linnemer, L., \& Visser, M. (2008). Publish or peer-rich? The role of skills and networks in hiring economics professors. \textit{Labour Economics, 15}(3), 423--441. \url{https://doi.org/10.1016/j.labeco.2007.04.003}
+
+\bibitem[Horta et~al.(2010)]{horta2010navel}
+Horta, H., Veloso, F.~M., \& Grediaga, R. (2010). Navel gazing: Academic inbreeding and scientific productivity. \textit{Management Science, 56}(3), 414--429. \url{https://doi.org/10.1287/mnsc.1090.1109}
+
+\bibitem[{IZA@LISER Network}(n.d.)]{iza_membership}
+IZA@LISER Network. (n.d.). \textit{Membership}. Retrieved October 22, 2026, from \url{https://www.iza.org/netzwerk/membership}
+
+\bibitem[{IZA}(n.d.)]{iza_history}
+IZA. (n.d.). \textit{History}. Retrieved October 22, 2026, from \url{https://www.iza.org/en/about-us/history}
+
+\bibitem[{IZA}(2025)]{iza_liser2025}
+IZA. (2025, August 26). \textit{IZA network finds new home at Luxembourg's LISER}. \url{https://newsroom.iza.org/en/archive/news/iza-network-finds-new-home-at-luxembourgs-liser}
+
+\bibitem[Laband and Piette(1994)]{laband1994favoritism}
+Laband, D.~N., \& Piette, M.~J. (1994). Favoritism versus search for good papers: Empirical evidence regarding the behavior of journal editors. \textit{Journal of Political Economy, 102}(1), 194--203. \url{https://doi.org/10.1086/261927}
+
+\bibitem[MacKinnon and White(1985)]{mackinnon1985hc}
+MacKinnon, J.~G., \& White, H. (1985). Some heteroskedasticity-consistent covariance matrix estimators with improved finite sample properties. \textit{Journal of Econometrics, 29}(3), 305--325. \url{https://doi.org/10.1016/0304-4076(85)90158-7}
+
+\bibitem[Merton(1968)]{merton1968matthew}
+Merton, R.~K. (1968). The Matthew effect in science. \textit{Science, 159}(3810), 56--63. \url{https://doi.org/10.1126/science.159.3810.56}
+
+\bibitem[Priem et~al.(2022)]{priem2022openalex}
+Priem, J., Piwowar, H., \& Orr, R. (2022). \textit{OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts} [Preprint]. arXiv. \url{https://doi.org/10.48550/arXiv.2205.01833}
+
+\bibitem[Samuelson(1954)]{samuelson1954pure}
+Samuelson, P.~A. (1954). The pure theory of public expenditure. \textit{The Review of Economics and Statistics, 36}(4), 387--389. \url{https://doi.org/10.2307/1925895}
+
+\bibitem[{World Bank}(2026)]{worldbank2026wdi}
+World Bank. (2026). \textit{World development indicators} [Data set]. Retrieved October 22, 2026, from \url{https://databank.worldbank.org/source/world-development-indicators}
+
+\bibitem[Zinovyeva and Bagues(2015)]{zinovyeva2015connections}
+Zinovyeva, N., \& Bagues, M. (2015). The role of connections in academic promotions. \textit{American Economic Journal: Applied Economics, 7}(2), 264--292. \url{https://doi.org/10.1257/app.20120337}
+
+\end{thebibliography}
+
+\end{document}
