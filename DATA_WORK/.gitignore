@@ -1,0 +1,30 @@
+# session files and caches
+.Rhistory
+.RData
+.Rproj.user/
+*.nb.html
+*_cache/
+*_files/
+!3_data/4_iza/wb_cache/
+__pycache__/
+.ipynb_checkpoints/
+.iza_cache/
+nacid_debug/
+3_data/4_iza/iza_benchmark/cache/
+.build_env/
+build/
+dist/
+build_log.txt
+
+# temporary files of Word and Excel
+~$*
+
+# LaTeX by-products
+*.aux
+*.log
+*.out
+*.synctex.gz
+
+# keys stay outside the repository
+.Renviron
+.env

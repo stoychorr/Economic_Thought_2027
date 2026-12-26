@@ -1,0 +1,695 @@
+---
+title: "Academic inbreeding at Sofia University, step by step"
+subtitle: "How every number in the manuscript is calculated"
+author: "Stoycho Rusinov"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+    theme: readable
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, comment = "")
+# the data contain Cyrillic text, so the session must run in UTF-8
+if (!l10n_info()[["UTF-8"]]) for (loc in c("C.UTF-8", "en_US.UTF-8")) if (suppressWarnings(Sys.setlocale("LC_CTYPE", loc)) != "") break
+```
+
+# What this document does
+
+This file recomputes every result of the manuscript from the raw data, one step at a time. Each step is explained in words first, the formula is given where one is used, and the code follows. Nothing is hidden in other scripts. The file is placed in the root of the replication package and reads the files in `data/`.
+
+Six packages are used. readxl reads Excel files, dplyr transforms tables, ggplot2 draws charts, sandwich and lmtest give robust standard errors, and survival fits the Cox model.
+
+```{r packages}
+library(readxl)
+library(dplyr)
+library(ggplot2)
+library(sandwich)
+library(lmtest)
+library(survival)
+```
+
+# The data
+
+## The NACID register
+
+The register of academic staff kept by NACID publishes a profile for each academic. The profiles of all 1,737 Sofia University (SU) academics were scraped with the Python notebook in `scraper/`, and the names on the juries were afterwards re-parsed (the chapter "What the corrected parsing changed" explains why and what it changed). The corrected file is used throughout. In `events` each row is one degree or one academic position of one person. In `jury_long` each row is one person in one role (advisor, chair, jury member, reviewer) in one of those events. An event is identified by the profile link `NACID_URL` together with its number `Event_Order`.
+
+Three columns of `jury_long` matter for matching people. `Person_ID` is a stable identifier, so the same person carries the same ID on every jury, however the name was written. `Staff_NACID_URL` is filled when the person is himself an SU academic and holds the link to his own profile. `Match_Tier` says how certain the identification is, from A (exact full name) to D (unresolved, for example initials only).
+
+```{r read}
+ev <- read_excel("data/entire_su_corrected.xlsx", sheet = "events", guess_max = 1e5)
+jl <- read_excel("data/entire_su_corrected.xlsx", sheet = "jury_long", guess_max = 1e5)
+c(events = nrow(ev), people = n_distinct(ev$NACID_URL), jury_rows = nrow(jl))
+table(ev$Section)
+table(jl$Role)
+table(substr(jl$Match_Tier, 1, 1))
+```
+
+A few constants are fixed once. `SU` is the exact name of the university in the register, `DOC` the two names a doctoral degree can carry (the present "доктор" and the older "кандидат на науките"), and `RANKS` the four academic ranks.
+
+```{r constants}
+SU    <- 'Софийски университет "Св. Климент Охридски"'
+DOC   <- c('ОНС "доктор"', "кандидат на науките")
+RANKS <- c("Асистент", "Главен асистент", "Доцент", "Професор")
+```
+
+## Turning text into dates
+
+Dates are stored as text in the form day.month.year, sometimes with other words around them. The first such date in each cell is extracted and converted. For a position the start date is the "считано от" date when it exists and the date of the appointment act otherwise. For a degree the defence date is preferred to the diploma date.
+
+```{r dates}
+to_date <- function(x) {
+  found <- regmatches(x, regexpr("[0-9]{1,2}\\.[0-9]{1,2}\\.[0-9]{4}", x))
+  out <- rep(as.Date(NA), length(x))
+  out[grepl("[0-9]{1,2}\\.[0-9]{1,2}\\.[0-9]{4}", x)] <- as.Date(found, format = "%d.%m.%Y")
+  out
+}
+
+ev <- ev %>%
+  mutate(date     = to_date(Event_Date),
+         eff      = to_date(Effective_From),
+         start    = coalesce(eff, date),
+         def_date = to_date(Defense_Date))
+```
+
+# One row per person
+
+Most questions are about people, so a person table `P` is built. It is restricted to people who hold a current position at SU.
+
+The first doctoral degree of each person is kept, with its date and origin. The origin is "abroad" if the register marks the degree as defended abroad, "SU" if SU awarded it, "VAK" if the old Higher Attestation Commission (ВАК) awarded it, and "other_BG" otherwise. Degrees from the ВАК period do not say at which university the dissertation was defended, which is why "VAK" is kept apart.
+
+```{r degrees}
+deg <- ev %>%
+  filter(Section == "Degree", Rank_or_Degree %in% DOC) %>%
+  mutate(phd_date   = coalesce(def_date, date),
+         phd_origin = case_when(Defended_Abroad == "Yes" ~ "abroad",
+                                Institution == SU        ~ "SU",
+                                Institution == "ВАК"     ~ "VAK",
+                                TRUE                     ~ "other_BG")) %>%
+  arrange(phd_date) %>%
+  distinct(NACID_URL, .keep_all = TRUE)       # first doctoral degree only
+```
+
+Positions at SU are collected next. For each person the earliest start at SU (`first_su`) and the rank of that first recorded position (`first_rank`) are taken.
+
+```{r positions}
+su_pos <- ev %>% filter(Section != "Degree", Rank_or_Degree %in% RANKS, Institution == SU)
+
+first_su <- su_pos %>%
+  filter(!is.na(start)) %>%
+  group_by(NACID_URL) %>%
+  summarise(first_su = min(start))
+
+first_rank <- su_pos %>%
+  arrange(start) %>%
+  distinct(NACID_URL, .keep_all = TRUE) %>%
+  select(NACID_URL, first_rank = Rank_or_Degree)
+```
+
+The current SU position gives the faculty a person belongs to today. Everything is then joined into `P`. The gap between the first SU appointment and the PhD is measured in days,
+
+$$\text{gap}_i = \text{first\_su}_i - \text{phd\_date}_i ,$$
+
+so a negative gap means that the person was appointed at SU before obtaining the doctorate.
+
+```{r person-table}
+cur <- ev %>%
+  filter(Section == "Current position", Institution == SU) %>%
+  arrange(start) %>%
+  group_by(NACID_URL) %>% slice_tail(n = 1) %>% ungroup()     # latest current position
+
+P <- cur %>%
+  select(NACID_URL, Name, faculty = Faculty_or_Institute) %>%
+  left_join(deg %>% select(NACID_URL, phd_date, phd_origin, phd_faculty = Faculty_or_Institute), by = "NACID_URL") %>%
+  left_join(first_su, by = "NACID_URL") %>%
+  left_join(first_rank, by = "NACID_URL") %>%
+  mutate(gap_days = as.numeric(first_su - phd_date))
+
+nrow(P)
+table(P$phd_origin, useNA = "ifany")
+```
+
+# How inbred is SU (section 5.1)
+
+Three indicators are computed for each person. Each is equal to 1 for an inbred person, 0 for a non-inbred person, and missing when it cannot be determined.
+
+The strict indicator is 1 when the PhD was awarded by SU and 0 when it was awarded abroad or by another Bulgarian institution. It is missing for ВАК degrees and for people without a PhD.
+
+The faculty indicator is 1 when the PhD was awarded by the same SU faculty in which the person works today.
+
+The "silver cord" indicator does not need to know who awarded the degree, so it covers every period. It is 1 when the SU career started before the PhD or within one year after it,
+
+$$\text{SilverCord}_i = \mathbf{1}\left[\text{gap}_i \le 365 \text{ days}\right].$$
+
+The share of inbred staff is the mean of an indicator over the people for whom it is known,
+
+$$\text{share} = \frac{1}{N}\sum_{i=1}^{N} I_i .$$
+
+```{r inbreeding}
+P <- P %>%
+  mutate(inbred_strict = case_when(phd_origin == "SU" ~ 1,
+                                   phd_origin %in% c("abroad", "other_BG") ~ 0),
+         inbred_fac    = case_when(phd_origin == "SU" ~ as.numeric(!is.na(phd_faculty) & phd_faculty == faculty),
+                                   phd_origin %in% c("abroad", "other_BG") ~ 0),
+         inbred_proxy  = if_else(!is.na(gap_days), as.numeric(gap_days <= 365), NA_real_))
+
+P %>% summarise(strict = mean(inbred_strict, na.rm = TRUE), n_strict = sum(!is.na(inbred_strict)),
+                faculty = mean(inbred_fac, na.rm = TRUE),
+                silver_cord = mean(inbred_proxy, na.rm = TRUE), n_proxy = sum(!is.na(inbred_proxy)))
+```
+
+The same shares by faculty give Figure 5. Faculties with fewer than 18 people of known origin are left out.
+
+```{r by-faculty, fig.width = 8, fig.height = 5}
+by_fac <- P %>%
+  group_by(faculty) %>%
+  summarise(strict = mean(inbred_strict, na.rm = TRUE), n = sum(!is.na(inbred_strict))) %>%
+  filter(n >= 18) %>%
+  arrange(desc(strict))
+by_fac
+
+ggplot(by_fac, aes(100 * strict, reorder(faculty, strict))) +
+  geom_col(fill = "#2a78d6") +
+  labs(x = "Staff with a PhD from SU, %", y = NULL) +
+  theme_minimal()
+```
+
+# Hiring before the PhD and fast associate professors (section 5.2, Table 1)
+
+## Hired before the PhD
+
+A person counts as hired before the PhD when the gap is negative. Among people with both dates this share is
+
+```{r before-phd}
+P %>% filter(!is.na(gap_days)) %>% summarise(share = mean(gap_days < 0), n = n())
+```
+
+People who work at SU but have no doctorate yet were certainly hired before one. Adding them gives the second share in the text.
+
+```{r before-phd-all}
+H <- P %>%
+  filter(!is.na(first_su)) %>%
+  mutate(before = (!is.na(gap_days) & gap_days < 0) | is.na(phd_date))
+H %>% summarise(share = mean(before), n = n(), without_phd = sum(is.na(phd_date)))
+```
+
+## Table 1
+
+Three periods are used, up to 2009, 2010 to 2017 and from 2018. The first column of Table 1 groups people by the year of their first SU appointment.
+
+```{r table1-a}
+period <- function(year) cut(year, c(1900, 2009, 2017, 2100), labels = c("up to 2009", "2010 to 2017", "from 2018"))
+
+H %>%
+  mutate(per = period(as.numeric(format(first_su, "%Y")))) %>%
+  group_by(per) %>%
+  summarise(hired_before_phd = round(100 * mean(before), 1), n = n())
+```
+
+The other two columns concern associate professors (доцент). For each person the first SU appointment as доцент is taken, and the time since the PhD is computed in years,
+
+$$\text{years}_i = \frac{\text{date of appointment as доцент}_i - \text{phd\_date}_i}{365.25}.$$
+
+A "fast" associate professor is one with $0 \le \text{years}_i < 2$.
+
+```{r table1-b}
+docents <- su_pos %>%
+  filter(Rank_or_Degree == "Доцент") %>%
+  arrange(start) %>%
+  distinct(NACID_URL, .keep_all = TRUE) %>%
+  inner_join(P %>% select(NACID_URL, phd_date), by = "NACID_URL") %>%
+  mutate(years = as.numeric(start - phd_date) / 365.25,
+         per   = period(as.numeric(format(start, "%Y"))))
+
+docents %>%
+  filter(!is.na(per)) %>%
+  group_by(per) %>%
+  summarise(n = n(),
+            within_2_years = sum(years >= 0 & years < 2, na.rm = TRUE),
+            share_2_years  = round(100 * within_2_years / n, 1),
+            within_1_year  = sum(years >= 0 & years < 1, na.rm = TRUE),
+            median_years   = round(median(years, na.rm = TRUE), 1))
+```
+
+# Did the 2010 reform change hiring? (section 5.2)
+
+Positions held before 2010 are often missing from the register, so for older staff the first recorded position is frequently a senior one. To compare like with like, only people whose first recorded SU position is an entry rank are kept, and only faculties with at least 20 such people. The delay in years is
+
+$$\text{delay}_i = \frac{\text{first\_su}_i - \text{phd\_date}_i}{365.25}.$$
+
+Cohorts are compared over the same window. PhDs from 2000 to 2009 (before the reform) are compared with PhDs from 2010 to 2019 (after it), and only people hired at most five years after the PhD are kept, so every cohort had the same chance to be observed.
+
+```{r reform-sample}
+W <- P %>%
+  filter(!is.na(phd_date), !is.na(faculty), first_rank %in% c("Асистент", "Главен асистент")) %>%
+  mutate(delay = as.numeric(first_su - phd_date) / 365.25) %>%
+  group_by(faculty) %>% filter(n() >= 20) %>% ungroup() %>%
+  mutate(phd_year = as.numeric(format(phd_date, "%Y"))) %>%
+  filter(phd_year >= 2000, phd_year <= 2019, delay <= 5) %>%
+  mutate(post   = phd_year >= 2010,
+         before = as.numeric(delay < 0))
+
+W %>% group_by(post) %>% summarise(n = n(), hired_before_phd = round(100 * mean(before), 1))
+```
+
+The difference is tested with a linear probability model with faculty fixed effects,
+
+$$\text{before}_i = \alpha + \beta\,\text{Post}_i + \gamma_{f(i)} + \varepsilon_i ,$$
+
+where $\text{Post}_i = 1$ for PhDs from 2010 onwards and $\gamma_{f(i)}$ is a separate intercept for each faculty. The coefficient $\beta$ is the change in the probability of being hired before the PhD. Standard errors are clustered by faculty, because people in the same faculty share hiring practices.
+
+```{r reform-ols}
+m <- lm(before ~ post + factor(faculty), data = W)
+coeftest(m, vcov = vcovCL(m, cluster = ~faculty, type = "HC1"))["postTRUE", ]
+```
+
+Among people hired after the PhD, the speed of hiring is compared with a Cox model,
+
+$$h_i(t) = h_{0,f(i)}(t)\, \exp(\beta\,\text{Post}_i),$$
+
+where $h_i(t)$ is the chance of being hired at time $t$ after the PhD, given that it has not happened yet, and every faculty has its own baseline $h_{0,f}$. The hazard ratio $\exp(\beta)$ is above 1 if hiring became faster and below 1 if it became slower.
+
+```{r reform-cox}
+Q <- W %>% filter(delay >= 0) %>% mutate(time = delay + 1 / 365, hired = 1)
+cox <- coxph(Surv(time, hired) ~ post + strata(faculty), data = Q)
+summary(cox)$conf.int
+```
+
+# Matching people across profiles
+
+Before the correction, people were matched by their written names, which failed whenever a name was misread. Now every mention on a jury carries a `Person_ID`, and a mention that belongs to an SU academic also carries `Staff_NACID_URL`. A candidate is identified by the link of the profile the event belongs to (`NACID_URL`). So "the evaluator is an SU academic" means that `Staff_NACID_URL` is filled, and "the evaluator sits on his own jury" means that `Staff_NACID_URL` equals the candidate's `NACID_URL`.
+
+An event gets the key `eid`, made of the profile link and the event number. Sixteen people are recorded as scientific consultants next to the advisor. They are not advisors and are left out wherever advisors are used.
+
+```{r keys}
+ev <- ev %>% mutate(eid = paste0(NACID_URL, "#", Event_Order))
+jl <- jl %>% mutate(eid = paste0(NACID_URL, "#", Event_Order))
+sum(jl$Is_Consultant)
+```
+
+# Advisors on doctoral juries (section 5.3)
+
+For every SU doctoral defence with a recorded advisor and a recorded jury, the advisor's `Person_ID` is compared with the IDs of all jury members. A defence counts as a hit when the advisor is among them. The share of hits is then shown by period of defence.
+
+```{r advisor-phd}
+phd_events <- ev %>%
+  filter(Section == "Degree", Rank_or_Degree == 'ОНС "доктор"', Institution == SU) %>%
+  mutate(year = as.numeric(format(coalesce(def_date, date), "%Y")))
+advisors <- jl %>% filter(Role == "Advisor", !Is_Consultant) %>% distinct(eid, Person_ID)
+jurors   <- jl %>% filter(Role != "Advisor") %>% distinct(eid, Person_ID)
+hits     <- inner_join(advisors, jurors, by = c("eid", "Person_ID")) %>% distinct(eid)
+
+phd_events %>%
+  filter(eid %in% advisors$eid, eid %in% jurors$eid) %>%
+  mutate(hit = eid %in% hits$eid) %>%
+  group_by(period = cut(year, c(2009, 2012, 2015, 2018, 2021, 2026))) %>%
+  summarise(advisor_on_jury = round(100 * mean(hit), 1), n = n())
+```
+
+# Later juries, exchange and rings (sections 5.3 and 5.4)
+
+## The evaluator table
+
+Every seat on every jury, except the advisor's, is one row of the table `J`. Each row records the jury (`eid`), the candidate's profile (`url`) and the evaluator (`pid`). A chair who is listed again among the members is counted once. Each jury is also placed in a stratum, which is its professional field combined with its period. The strata are used by the random benchmark below.
+
+The whole analysis is written as one function, `run_network()`. Its argument says which match tiers are trusted. A mention with a tier that is not trusted is turned into a person of its own, so it can never create a link. The main analysis trusts all tiers. The robustness check at the end of this chapter distrusts the provisional tiers C1 to C5.
+
+```{r network-function}
+run_network <- function(accepted_tiers, n_perm, seed = 2026) {
+  set.seed(seed)
+  jl2 <- jl %>% mutate(pid       = if_else(Match_Tier %in% accepted_tiers, Person_ID, paste0("row", row_number())),
+                       staff_url = if_else(Match_Tier %in% accepted_tiers, Staff_NACID_URL, NA_character_))
+  staff_of <- setNames(jl2$staff_url, jl2$pid)        # Person_ID -> own SU profile, NA if not SU staff
+
+  # each person's doctoral advisors
+  adv <- jl2 %>% filter(Role == "Advisor", !Is_Consultant, Rank_or_Degree %in% DOC) %>% distinct(url = NACID_URL, a = pid)
+
+  # the evaluator table
+  J <- jl2 %>% filter(Role != "Advisor") %>% select(eid, pid) %>%
+    inner_join(ev %>% select(eid, url = NACID_URL, date, Field, Section, Rank_or_Degree, Institution), by = "eid") %>%
+    filter(!is.na(date)) %>%
+    mutate(per     = cut(as.numeric(format(date, "%Y")), c(1900, 2009, 2017, 2100), labels = c("pre2010", "2010_17", "2018p")),
+           stratum = paste(coalesce(Field, "?"), per, sep = "|")) %>%
+    distinct(eid, pid, .keep_all = TRUE)
+
+  juries <- J %>% group_by(eid) %>%
+    summarise(url = first(url), date = first(date), sec = first(Section), rank = first(Rank_or_Degree), inst = first(Institution)) %>%
+    arrange(date, eid) %>% mutate(order = row_number())             # position of the jury in time
+
+  # appointment juries at SU for chief assistant, associate and full professor, where the candidate has a known advisor
+  app <- juries %>% filter(sec != "Degree", rank %in% c("Главен асистент", "Доцент", "Професор"), inst == SU, url %in% adv$url)
+  # candidates whose advisor is himself an SU academic
+  eligible <- unique(adv$url[!is.na(staff_of[adv$a])])
+
+  # the five statistics, see the next section
+  statistics <- function(p) {
+    S <- data.frame(eid = J$eid, url = J$url, p = p, s = unname(staff_of[p]))
+    hit <- S %>% inner_join(app %>% select(eid), by = "eid") %>% inner_join(adv, by = c("url", "p" = "a")) %>% pull(eid)
+    a <- app %>% filter(url %in% eligible) %>% mutate(hit = eid %in% hit)
+    share_by_rank <- tapply(a$hit, a$rank, mean)
+    Si <- S %>% distinct(eid, url, p) %>% inner_join(juries %>% select(eid, order), by = "eid")
+    repeated <- Si %>% filter(eid %in% app$eid) %>%
+      inner_join(Si, by = c("url", "p"), suffix = c("", "_before"), relationship = "many-to-many") %>%
+      filter(order_before < order) %>% pull(eid)
+    E <- S %>% filter(!is.na(s), s != url) %>% distinct(from = s, to = url)
+    arrows <- paste(E$from, E$to)
+    two_steps <- inner_join(E, E, by = c("to" = "from"), suffix = c("", "_2"), relationship = "many-to-many") %>%
+      filter(to_2 != from)                                         # a -> b -> c with c different from a
+    c(advisor_chief_assistant = share_by_rank[["Главен асистент"]],
+      advisor_associate_prof  = share_by_rank[["Доцент"]],
+      advisor_full_prof       = share_by_rank[["Професор"]],
+      advisor_any_later_jury  = mean((a %>% group_by(url) %>% summarise(h = any(hit)))$h),
+      repeat_evaluator        = mean(app$eid %in% repeated),
+      arrows                  = nrow(E),
+      mutual_pairs            = sum(paste(E$to, E$from) %in% arrows) / 2,
+      rings_of_three          = sum(paste(two_steps$to_2, two_steps$from) %in% arrows) / 3,
+      hierarchical_triads     = sum(paste(two_steps$from, two_steps$to_2) %in% arrows))
+  }
+
+  # the random benchmark, see the section after next
+  strata <- split(seq_len(nrow(J)), J$stratum)
+  shuffle <- function() {
+    p <- J$pid
+    for (idx in strata) {
+      p[idx] <- p[idx][sample.int(length(idx))]
+      for (attempt in 1:20) {
+        pair <- paste(J$eid[idx], p[idx])
+        self <- !is.na(staff_of[p[idx]]) & staff_of[p[idx]] == J$url[idx]
+        bad <- idx[self | duplicated(pair) | duplicated(pair, fromLast = TRUE)]
+        if (length(bad) == 0) break
+        for (b in bad) {
+          s <- idx[sample.int(length(idx), 1)]
+          tmp <- p[b]; p[b] <- p[s]; p[s] <- tmp
+        }
+      }
+    }
+    p
+  }
+
+  observed <- statistics(J$pid)
+  random <- t(replicate(n_perm, statistics(shuffle())))
+  out <- data.frame(observed = observed, expected = colMeans(random),
+                    low_2.5 = apply(random, 2, quantile, 0.025), high_97.5 = apply(random, 2, quantile, 0.975))
+  out$ratio <- out$observed / out$expected
+  out$p <- sapply(names(observed), function(s)
+    if (s == "rings_of_three") mean(random[, s] <= observed[s]) else mean(random[, s] >= observed[s]))
+  list(result = out,
+       sizes = c(juries = nrow(juries), seats = nrow(J), strata = length(strata), appointment_juries = nrow(app),
+                 eligible_chief_assistant = sum(app$url %in% eligible & app$rank == "Главен асистент"),
+                 eligible_associate_prof = sum(app$url %in% eligible & app$rank == "Доцент"),
+                 eligible_full_prof = sum(app$url %in% eligible & app$rank == "Професор"),
+                 eligible_people = length(intersect(eligible, app$url))))
+}
+```
+
+## Five statistics
+
+The first three statistics are shares of appointment juries on which the candidate's own doctoral advisor sits, separately for chief assistant, associate professor and full professor, counting only candidates whose advisor is an SU academic. The fourth looks at people and gives the share of them whose advisor sat on at least one of their later juries. The fifth is the share of appointment juries with a repeat evaluator, i.e. someone who already evaluated the same candidate at an earlier step.
+
+The last three describe the network in which an arrow $a \to b$ means that $a$ sat on a jury of $b$, with both being SU academics. With $E$ the set of arrows,
+
+$$\text{mutual pairs} = \tfrac{1}{2}\,\#\{(a,b) \in E : (b,a) \in E\},$$
+
+$$\text{rings of three} = \tfrac{1}{3}\,\#\{(a,b,c) : (a,b),(b,c),(c,a) \in E\},$$
+
+$$\text{hierarchical triads} = \#\{(a,b,c) : (a,b),(b,c),(a,c) \in E\}.$$
+
+A mutual pair is a direct exchange. A ring is an exchange that is repaid by a third person. A hierarchical triad is a senior person who evaluates two people, one of whom evaluates the other, as along a line of advisor, student and student's student.
+
+## The random benchmark
+
+A high number means little without knowing what chance alone would produce. Juries in a small field necessarily reuse the same few people. The benchmark therefore keeps everything that chance cannot change and destroys only the link between a particular evaluator and a particular candidate.
+
+Within each stratum (same field, same period) the evaluator seats are shuffled at random among the juries. Every jury keeps its size and every evaluator keeps the number of seats he held. If the shuffle puts someone on his own jury or twice on the same jury, that seat is swapped with another random seat of the stratum. The shuffle is repeated $R = 200$ times and the statistics are computed each time.
+
+For each statistic the expected value under chance, the ratio and an empirical p-value are
+
+$$\bar{s} = \frac{1}{R}\sum_{r=1}^{R} s_r, \qquad \text{ratio} = \frac{s_{\text{observed}}}{\bar{s}}, \qquad p = \frac{1}{R}\sum_{r=1}^{R} \mathbf{1}\left[s_r \ge s_{\text{observed}}\right].$$
+
+For rings the inequality is reversed, because rings turn out to be rarer than chance. The 95% range of chance is the interval between the 2.5th and the 97.5th percentiles of the $s_r$.
+
+```{r network-main}
+ALL_TIERS <- c("A1", "A2", "B1", "B2", "B3", "C1", "C2", "C3", "C4", "C5", "D1", "D2", "D3", "D4", "D5")
+main <- run_network(ALL_TIERS, n_perm = 200)
+main$sizes
+round(main$result, 3)
+```
+
+## Robustness without provisional matches
+
+The tiers C1 to C5 are provisional identifications, for example a two-part name merged with a full name because only one person in the same field fits. The whole analysis is repeated with each such mention treated as a separate person, using 100 shuffles.
+
+```{r network-robust}
+robust <- run_network(setdiff(ALL_TIERS, c("C1", "C2", "C3", "C4", "C5")), n_perm = 100)
+round(robust$result[, c("observed", "expected", "ratio", "p")], 3)
+```
+
+# What the corrected parsing changed (section 3.5)
+
+## The problems of the original jury table
+
+The first version of the scraper cut the free text of each jury at the academic titles and built a key from the first and the last word of every name. The corrected file keeps a record of every original row that was wrong.
+
+```{r parse-problems}
+issues <- read_excel("data/entire_su_corrected.xlsx", sheet = "old_parser_issues")
+old_jl <- read_excel("data/entire_su_original.xlsx", sheet = "jury_long", guess_max = 1e5)
+c(original_rows = nrow(old_jl), rows_with_a_problem = nrow(issues), share = round(nrow(issues) / nrow(old_jl), 3))
+sort(table(issues$Issue), decreasing = TRUE)
+head(issues %>% select(Old_Person, Old_Person_Key, Corrected_Persons), 5)
+c(staff_rows_original = sum(old_jl$Is_Listed_Staff), staff_rows_corrected = sum(!is.na(jl$Staff_NACID_URL)))
+```
+
+## The same statistics with the original names
+
+To see how much the errors mattered, the observed statistics are computed once more on the original file with the original method. Candidates are keyed by first and last name, advisors and jurors by the first initial and the surname.
+
+```{r original-method}
+name_key <- function(n) sapply(strsplit(trimws(n), "\\s+"), function(x) if (length(x) >= 2) paste(x[1], x[length(x)]) else x[1])
+ini <- function(k) sapply(strsplit(trimws(gsub(".", ". ", k, fixed = TRUE)), "\\s+"), function(x)
+  if (length(x) >= 2 && !is.na(x[1])) paste0(toupper(substr(x[1], 1, 1)), "|", tolower(x[length(x)])) else NA)
+
+old_ev <- read_excel("data/entire_su_original.xlsx", sheet = "events", guess_max = 1e5) %>%
+  mutate(cand = name_key(Name), eid = paste0(NACID_URL, "#", Event_Order), date = to_date(Event_Date))
+ojl <- old_jl %>% mutate(eid = paste0(NACID_URL, "#", Event_Order), i = ini(Person_Key))
+staff <- unique(old_ev$cand); staff_i <- unique(na.omit(ini(staff)))
+oadv <- ojl %>% filter(Role == "Advisor", Rank_or_Degree %in% DOC, !is.na(i)) %>% distinct(NACID_URL, a_i = i)
+OJ <- ojl %>% filter(Role != "Advisor") %>% select(eid, NACID_URL, Person_Key, i) %>%
+  inner_join(old_ev %>% select(eid, cand, date, Section, Rank_or_Degree, Institution), by = "eid") %>%
+  filter(!is.na(date)) %>% distinct(eid, Person_Key, .keep_all = TRUE)
+ojur <- OJ %>% group_by(eid) %>% summarise(cand = first(cand), url = first(NACID_URL), date = first(date),
+  sec = first(Section), rank = first(Rank_or_Degree), inst = first(Institution)) %>% arrange(date, eid) %>% mutate(order = row_number())
+oapp <- ojur %>% filter(sec != "Degree", rank %in% c("Главен асистент", "Доцент", "Професор"), inst == SU, url %in% oadv$NACID_URL)
+oelig <- unique(oadv$NACID_URL[oadv$a_i %in% staff_i])
+ohit <- OJ %>% inner_join(oapp %>% select(eid, url), by = "eid") %>% inner_join(oadv, by = c("url" = "NACID_URL", "i" = "a_i")) %>% pull(eid)
+oa <- oapp %>% filter(url %in% oelig) %>% mutate(hit = eid %in% ohit)
+oSi <- OJ %>% filter(!is.na(i)) %>% distinct(eid, cand, i) %>% inner_join(ojur %>% select(eid, order), by = "eid")
+orep <- oSi %>% filter(eid %in% oapp$eid) %>% inner_join(oSi, by = c("cand", "i"), suffix = c("", "_before"), relationship = "many-to-many") %>%
+  filter(order_before < order) %>% pull(eid)
+oE <- OJ %>% filter(Person_Key %in% staff, Person_Key != cand) %>% distinct(from = Person_Key, to = cand)
+oarrows <- paste(oE$from, oE$to)
+otw <- inner_join(oE, oE, by = c("to" = "from"), suffix = c("", "_2"), relationship = "many-to-many") %>% filter(to_2 != from)
+obr <- tapply(oa$hit, oa$rank, mean)
+original <- c(advisor_chief_assistant = obr[["Главен асистент"]], advisor_associate_prof = obr[["Доцент"]],
+              advisor_full_prof = obr[["Професор"]],
+              advisor_any_later_jury = mean((oa %>% group_by(url) %>% summarise(h = any(hit)))$h),
+              repeat_evaluator = mean(oapp$eid %in% orep), arrows = nrow(oE),
+              mutual_pairs = sum(paste(oE$to, oE$from) %in% oarrows) / 2,
+              rings_of_three = sum(paste(otw$to_2, otw$from) %in% oarrows) / 3,
+              hierarchical_triads = sum(paste(otw$from, otw$to_2) %in% oarrows))
+data.frame(original_parsing = round(original, 3), corrected = round(main$result$observed, 3),
+           random_corrected = round(main$result$expected, 3))
+```
+
+Every jury result moves in the same direction as before and becomes stronger. The misread names had hidden part of the links between advisors and their former students, so the original numbers understated closure. The only share that falls is the full professor step, where exact matching leaves 13 cases instead of 26.
+
+# Points at the threshold (section 5.5)
+
+Since 2018 every candidate declares points against the minimum national requirements. The thresholds are 80 points for the doctorate in the social sciences and 400 points for associate professor in most fields. If points measured achievement, they would spread smoothly. If they measure only whether the threshold was passed, they pile up just above it.
+
+```{r points, fig.width = 9, fig.height = 3.5}
+pts <- ev %>% filter(!is.na(Total_Points), Total_Points > 0)
+doctor  <- pts$Total_Points[pts$Rank_or_Degree == 'ОНС "доктор"']
+docent  <- pts$Total_Points[pts$Rank_or_Degree == "Доцент" & pts$Section != "Degree"]
+
+c(doctor_n = length(doctor), doctor_median = median(doctor),
+  doctor_share_80_to_89 = mean(doctor >= 80 & doctor < 90),
+  docent_n = length(docent), docent_share_400_to_439 = mean(docent >= 400 & docent < 440))
+
+ggplot(data.frame(points = pmin(docent, 1200)), aes(points)) +
+  geom_histogram(binwidth = 25, boundary = 0, closed = "left", fill = "#2a78d6", colour = "white") +
+  geom_vline(xintercept = 400, colour = "#eb6834") +
+  labs(x = "Declared points, associate professor", y = "Count") +
+  theme_minimal()
+```
+
+# Publications at the Faculty of Economics (section 5.5, Table 3)
+
+## The data
+
+The sample has 83 staff of the Faculty of Economics and Business Administration. `AI` is 1 when the PhD is from the faculty. `AI_corr` applies the silver cord correction and is 0 for people who returned more than a year after the PhD. `Scopus_all` counts publications in Scopus.
+
+```{r feba-data}
+f <- read_excel("data/inbreeding_at_FEBA.xlsx", sheet = "main_database", .name_repair = "unique_quiet") %>%
+  filter(!is.na(AI)) %>%
+  mutate(log_pubs = log(Scopus_all + 1),
+         title = factor(trimws(Academic_title), levels = c("Ас.", "Гл. ас.", "Доц.", "Проф.")),
+         department = factor(Department))
+c(n = nrow(f), internal = mean(f$AI), internal_corrected = mean(f$AI_corr))
+```
+
+## The regression
+
+Publication counts are very skewed, so the outcome is $\ln(1 + \text{publications})$. The full model is
+
+$$\ln(1 + \text{Pubs}_i) = \alpha + \beta\,\text{Internal}_i + \sum_r \theta_r\,\text{Rank}_{ri} + \delta_{d(i)} + \lambda'\,\text{Collab}_i + \varepsilon_i ,$$
+
+with dummies for the academic rank (assistant is the base), a fixed effect $\delta_d$ for each department and the three collaboration shares. Five versions add the controls one at a time. With a log outcome the coefficient converts into a percentage difference as
+
+$$\%\Delta = 100\,(e^{\beta} - 1).$$
+
+Standard errors are made robust to unequal variances (HC1). The HC1 variance is
+
+$$\widehat{V} = \frac{n}{n-k}\,(X'X)^{-1}\Big(\sum_i \hat{e}_i^{2}\, x_i x_i'\Big)(X'X)^{-1}.$$
+
+```{r feba-ols}
+models <- list(
+  m1 = lm(log_pubs ~ AI, data = f),
+  m2 = lm(log_pubs ~ AI + title, data = f),
+  m3 = lm(log_pubs ~ AI + title + department, data = f),
+  m4 = lm(log_pubs ~ AI + title + department + International_collaboration + Only_national_collab + Only_institutional_collaboration, data = f),
+  m5 = lm(log_pubs ~ AI_corr + title + department + International_collaboration + Only_national_collab + Only_institutional_collaboration, data = f))
+
+for (name in names(models)) {
+  m <- models[[name]]
+  ct <- coeftest(m, vcov = vcovHC(m, type = "HC1"))
+  cat("\n", name, " R2 =", round(summary(m)$r.squared, 3), "\n")
+  print(round(ct[grepl("AI|title", rownames(ct)), , drop = FALSE], 3))
+}
+
+100 * (exp(coef(models$m1)["AI"]) - 1)     # raw percentage difference for internal staff
+```
+
+## Who becomes internal
+
+The probability of being internal is modelled with a logit,
+
+$$\Pr(\text{Internal}_i = 1) = \frac{1}{1 + \exp\!\big(-(\alpha + \beta_1 \ln(1+\text{Pubs}_i) + \beta_2\,\text{Fast}_i)\big)},$$
+
+where $\text{Fast}_i = 1$ for people hired before the PhD or within a year after it.
+
+```{r feba-logit}
+f <- f %>% mutate(fast = as.numeric(!is.na(suppressWarnings(as.numeric(Time_from_phd_to_FEBA))) &
+                                      suppressWarnings(as.numeric(Time_from_phd_to_FEBA)) > -365))
+logit <- glm(AI ~ log_pubs + fast + title + department, family = binomial, data = f)
+round(coeftest(logit, vcov = vcovHC(logit, type = "HC1"))[c("log_pubs", "fast"), ], 3)
+```
+
+# A university that does not hire its own PhDs (section 5.6)
+
+The Mannheim data list the 93 economics PhD graduates of 2018 to 2026, their first job and their works in OpenAlex. Profiles that merged two namesakes are dropped.
+
+```{r mannheim}
+g <- read.csv("data/graduates_publications.csv", encoding = "UTF-8")
+w <- read.csv("data/works_all.csv", encoding = "UTF-8")
+
+c(graduates = nrow(g),
+  first_job_at_university_of_mannheim = sum(grepl("University of Mannheim", g$first_placement)),
+  first_job_at_ZEW = sum(grepl("ZEW|European Economic Research", g$first_placement)))
+round(100 * prop.table(table(g$category)), 1)
+```
+
+A journal article counts as written after the PhD when its year is later than the graduation year. Titles are counted once per graduate.
+
+```{r mannheim-timing}
+articles <- w %>%
+  inner_join(g %>% select(name, cohort, merged_profile), by = c("grad_name" = "name")) %>%
+  filter(!merged_profile, source_type == "journal", type == "article") %>%
+  distinct(grad_name, title, .keep_all = TRUE) %>%
+  mutate(after_phd = year > cohort)
+
+c(articles = nrow(articles), share_after_phd = mean(articles$after_phd),
+  top_articles = sum(articles$tier != "other"), top_share_after_phd = mean(articles$after_phd[articles$tier != "other"]))
+
+g %>% filter(cohort <= 2021) %>%
+  summarise(n = n(), no_journal_article = mean(coalesce(journal_articles, 0) == 0),
+            any_top_article = mean(coalesce(top5, 0) + coalesce(top_field, 0) > 0))
+```
+
+# The games behind the figures (section 4)
+
+The game trees need no data. Each is solved by backward induction, starting from the last move. The payoffs are the illustrative numbers shown in the figures.
+
+## Exchange with a known end (Figure 1)
+
+A sits on B's jury first, and B sits on A's jury later. Support costs the evaluator $c = 1$ and gives the candidate $b = 3$.
+
+```{r game-qpq}
+b <- 3; c <- 1
+# last move: B decides whether to return the favour
+B_returns  <- c(A = b - c, B = b - c)      # (2, 2)
+B_defects  <- c(A = -c,    B = b)          # (-1, 3)
+B_choice   <- if (B_defects["B"] > B_returns["B"]) "does not return" else "returns"
+# first move: A anticipates B's choice
+A_support  <- if (B_choice == "returns") B_returns["A"] else B_defects["A"]
+A_choice   <- if (A_support > 0) "supports" else "evaluates independently"
+c(B = B_choice, A = A_choice)
+```
+
+Exchange can only last when the relationship has no known end. If $g$ is the chance that the two meet again with roles reversed and $\delta$ measures how much the future is valued, giving support today is worth it when the discounted gain from future support exceeds today's cost. For two symmetric academics this gives the threshold
+
+$$\delta \ge \delta^{*} = \frac{c}{c + g\,(b - c)} .$$
+
+```{r game-threshold}
+g_meet <- c(0.1, 0.3, 0.5)
+data.frame(g = g_meet, delta_star = round(c / (c + g_meet * (b - c)), 3))
+```
+
+Frequent meetings make exchange easy to sustain, and rare meetings make it hard. A full professor who will not be evaluated again has $g = 0$, so no favour to him can ever be repaid through juries.
+
+## The sponsorship ladder (Figure 2)
+
+At each of three steps the advisor supports (cost 1 to him, gain 3 to the candidate) or blocks. After an appointment the candidate is loyal (cost 1 to him, gain 2 to the advisor) or independent, and independence ends the relationship. At the top the advisor values the protégé's success at $v = 1.5$.
+
+```{r game-ladder}
+gain <- 3; cost <- 1; loyal_value <- 2; loyal_cost <- 1; v <- 1.5
+# step 3, professor: no further jury, so the candidate becomes independent (0 > -1)
+# the advisor still supports, because v - cost = 0.5 > 0
+# steps 1 and 2: loyalty costs 1 but keeps the next promotion worth 3, so the candidate stays loyal
+step_payoffs <- data.frame(step = c("chief assistant", "associate professor", "full professor"),
+                           advisor_supports = c(TRUE, TRUE, v - cost > 0),
+                           candidate_loyal  = c(gain > loyal_cost, gain > loyal_cost, FALSE))
+step_payoffs
+# accumulated payoffs on the equilibrium path (advisor; candidate)
+c(advisor = 3 * (-cost) + 2 * loyal_value + v, candidate = 3 * gain - 2 * loyal_cost)
+```
+
+## Gaming the threshold (Figure 3)
+
+```{r game-metrics}
+payoff <- data.frame(path = c("serious research, accept", "serious research, reject", "fast texts, accept", "fast texts, reject"),
+                     candidate = c(5, -5, 9, -1), jury = c(1, -1, 1, -2))
+payoff
+# the jury accepts in both cases (1 > -1 and 1 > -2), so the candidate compares 5 with 9 and takes the fast route
+```
+
+## Investment under a ban (Figure 4)
+
+```{r game-ban}
+invest_cost <- 2; value <- 4; reputation_share <- 1 / 4
+data.frame(regime = c("own PhDs may stay", "ban"),
+           invest = c(value - invest_cost, reputation_share * value - invest_cost),
+           do_not_invest = c(1, 0),
+           total_if_invest = c(value - invest_cost, reputation_share * value - invest_cost + value),
+           total_if_not = c(1, 0 + 1))
+# with the ban the faculty earns -1 from investing and 0 from not investing, so it does not invest,
+# and total value falls from 3 to 1
+```
+
+# Session
+
+```{r session}
+sessionInfo()
+```

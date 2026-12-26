@@ -1,0 +1,907 @@
+{
+ "format": "nacid-audit-session",
+ "version": 1,
+ "app_version": "1.1",
+ "created_utc": "2026-10-03 11:38:23",
+ "saved_utc": "2026-10-03 16:40:59",
+ "source": {
+  "file_name": "Fphys_careers_juries.xlsx",
+  "path": "C:\\Users\\Stoycho\\Desktop\\physics\\Data_cleaning\\Fphys_careers_juries.xlsx",
+  "sha1": "f9071e86b0700443093e0cc4d4c4528a224a30b4",
+  "size": 265189,
+  "events": 340,
+  "people": 112
+ },
+ "settings": {
+  "home": "Софийски университет",
+  "threshold": 0.9
+ },
+ "reviewer": "Stoycho Rusinov",
+ "view": {
+  "check": "person_profile",
+  "show": "needs review + unsure",
+  "item_id": "3d2e308b6042",
+  "position": 1
+ },
+ "progress": {
+  "entries": 585,
+  "auto_passed": 326,
+  "decided": 33,
+  "needs_review": 226,
+  "unsure": 0
+ },
+ "decisions": [
+  {
+   "ts_utc": "2026-10-03 11:39:55",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "3214a71f56fa",
+   "check": "advisor_on_jury",
+   "subject": "Христина Видинова",
+   "title": "Православа Гугучкова, advisor of Христина Видинова, sits on the Доцент jury of 2017-02-28",
+   "decision": "confirm_same_person",
+   "payload": {
+    "seat": "072a0983a255.0"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "one of the two records has no middle name, so the match rests on first and last name",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 11:40:01",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "35974e050da1",
+   "check": "advisor_on_jury",
+   "subject": "Пейчо Петков",
+   "title": "Леандър Литов, advisor of Пейчо Петков, sits on the Главен асистент jury of 2013-06-17",
+   "decision": "confirm_same_person",
+   "payload": {
+    "seat": "12a2eb28b013.0"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "one of the two records has no middle name, so the match rests on first and last name",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 11:40:04",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "cf6eb2f062f1",
+   "check": "advisor_on_jury",
+   "subject": "Антония Вълчева",
+   "title": "Петко Недялков, advisor of Антония Вълчева, sits on the Доцент jury of 2019-01-16",
+   "decision": "confirm_same_person",
+   "payload": {
+    "seat": "eab79ccc9459.0"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "one of the two records has no middle name, so the match rests on first and last name",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 11:44:21",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "9fe2aa0ea7d1",
+   "check": "advisor_on_jury",
+   "subject": "Асен Пашов",
+   "title": "Светослав Славов, advisor of Асен Пашов, sits on the Професор jury of 2012-05-30",
+   "decision": "confirm_same_person",
+   "payload": {
+    "seat": "12fafaea19b5.0"
+   },
+   "note": "He is a professor in Physics at BAS https://procedures.uni-plovdiv.bg/docs/procedure/479/1446436122480868181.pdf",
+   "auto_verdict": "review",
+   "auto_reason": "one of the two records has no middle name, so the match rests on first and last name",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 11:44:26",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "66c762d0f0e9",
+   "check": "advisor_on_jury",
+   "subject": "Велизар Стоянов",
+   "title": "Асен Пашов, advisor of Велизар Стоянов, sits on the Асистент jury of 2025-02-04",
+   "decision": "confirm_same_person",
+   "payload": {
+    "seat": "3a99635d4bca.0"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "one of the two records has no middle name, so the match rests on first and last name",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 11:48:20",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "aa2a6f704cf1",
+   "check": "same_name_split",
+   "subject": "Георги Петров",
+   "title": "\"Георги Петров\" may be more than one person",
+   "decision": "assign_rows",
+   "payload": {
+    "rows": {
+     "7dfd229ad3c3.0": "Георги Петров"
+    }
+   },
+   "note": "The same person - does astrophysics, he sits on a phd committee which is allowed for non-habilitated staff. Probably one of the very few who could review a dissertation of that caliber",
+   "auto_verdict": "review",
+   "auto_reason": "seated on a jury more than a year before their own PhD",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 11:49:42",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "eedf5789c12c",
+   "check": "same_name_split",
+   "subject": "Дфн Аврамов",
+   "title": "\"Дфн Аврамов\" may be more than one person",
+   "decision": "assign_rows",
+   "payload": {
+    "rows": {
+     "9c14ef4bd2ec.0": "Дфн Лъчезар Аспарухов Аврамов",
+     "8f9da3edcb47.0": "Дфн Лъчезар Аврамов"
+    }
+   },
+   "note": "Only one Avramov in the file so we can collapse to a main name and family name only (see the viewer)",
+   "auto_verdict": "review",
+   "auto_reason": "different middle names: Лъчезар, Лъчезар Аспарухов",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 15:47:49",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "6ac06afb16ad",
+   "check": "same_name_split",
+   "subject": "Дфн Ангелова",
+   "title": "\"Дфн Ангелова\" may be more than one person",
+   "decision": "assign_rows",
+   "payload": {
+    "rows": {
+     "1d81f5b2c3b4.0": "Дфн Лиляна Ангелова",
+     "78155e95f41d.0": "Дфн Лиляна Ангелова"
+    }
+   },
+   "note": "Only one doctor of science in physics with that name exists in the NACID register. The other  individual Лилия Стоименова Ангелова holds only a phd",
+   "auto_verdict": "review",
+   "auto_reason": "different middle names: Лилия, Лилия Кирилова",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 15:49:08",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "eedf5789c12c",
+   "check": "same_name_split",
+   "subject": "Дфн Аврамов",
+   "title": "\"Дфн Аврамов\" may be more than one person",
+   "decision": "assign_rows",
+   "payload": {
+    "rows": {
+     "9c14ef4bd2ec.0": "Лъчезар Аврамов",
+     "8f9da3edcb47.0": "Лъчезар Аврамов"
+    }
+   },
+   "note": "Only one Lachezar Avramov in the database",
+   "auto_verdict": "review",
+   "auto_reason": "different middle names: Лъчезар, Лъчезар Аспарухов",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 15:50:00",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "a11aa2898db5",
+   "check": "same_name_split",
+   "subject": "Дфн Благоев",
+   "title": "\"Дфн Благоев\" may be more than one person",
+   "decision": "assign_rows",
+   "payload": {
+    "rows": {
+     "4fa44e47c8e3.0": "Кирил Благоев",
+     "9054ebe4dda5.0": "Кирил Благоев",
+     "370a4255ff04.0": "Кирил Благоев"
+    }
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "different middle names: Кирил, Кирил Борисов",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 15:51:30",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "ddefc2ad9e1f",
+   "check": "same_name_split",
+   "subject": "Дфн Заманов",
+   "title": "\"Дфн Заманов\" may be more than one person",
+   "decision": "assign_rows",
+   "payload": {
+    "rows": {
+     "ae4bf4800bde.0": "Дфн Радослав Заманов",
+     "6dbbff57786e.0": "Дфн Радослав Заманов",
+     "ab2d75274e60.0": "Дфн Радослав Заманов",
+     "dcc3e609dba8.0": "Дфн Радослав Заманов",
+     "980317b16450.0": "Дфн Радослав Заманов"
+    }
+   },
+   "note": "Only one such person in the faculty",
+   "auto_verdict": "review",
+   "auto_reason": "different middle names: Радослав, Радослав Костадинов",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 15:52:40",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "8095fbe27a4e",
+   "check": "same_name_split",
+   "subject": "Дфн Илиев",
+   "title": "\"Дфн Илиев\" may be more than one person",
+   "decision": "assign_rows",
+   "payload": {
+    "rows": {
+     "c78f19f6cf6a.0": "Дфн Милко Х. Илиев",
+     "f95be5bfa85d.0": "Дфн Милко Х. Илиев",
+     "d5bcaaf42a1c.0": "Дфн Милко Х. Илиев"
+    }
+   },
+   "note": "Only one such person exists in the database",
+   "auto_verdict": "review",
+   "auto_reason": "different middle names: Илиан Христов, Милко",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 15:54:01",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "41c13054d943",
+   "check": "same_name_split",
+   "subject": "Дфн Кюркчиева",
+   "title": "\"Дфн Кюркчиева\" may be more than one person",
+   "decision": "assign_rows",
+   "payload": {
+    "rows": {
+     "6ac3504caed1.0": "Дфн Диана Кюркчиева",
+     "09d6a2677cd9.0": "Дфн Диана Кюркчиева",
+     "372080089321.0": "Дфн Диана Кюркчиева",
+     "345be0a6c1e9.0": "Дфн Диана Кюркчиева",
+     "dad772c2dc45.0": "Дфн Диана Кюркчиева"
+    }
+   },
+   "note": "Only one such person exists in the NACID database",
+   "auto_verdict": "review",
+   "auto_reason": "different middle names: Диана, Диана Петрова",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 15:56:01",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "0993e92dd2af",
+   "check": "same_name_split",
+   "subject": "Дфн Нисимов",
+   "title": "\"Дфн Нисимов\" may be more than one person",
+   "decision": "assign_rows",
+   "payload": {
+    "rows": {
+     "4b2f76e9af0c.1": "Дфн Емил Нисимов",
+     "e3a84cf948b7.0": "Дфн Емил Нисимов",
+     "a370db6cf443.0": "Дфн Емил Нисимов",
+     "8aa8bfa0c842.0": "Дфн Емил Нисимов",
+     "909d9c94c416.0": "Дфн Емил Нисимов",
+     "6813cb1b2163.0": "Дфн Емил Нисимов",
+     "187e186869a0.0": "Дфн Емил Нисимов",
+     "6939211ce0a0.0": "Дфн Емил Нисимов"
+    }
+   },
+   "note": "Only one such person to hold doctor of science degree in the enitire NACID database",
+   "auto_verdict": "review",
+   "auto_reason": "different middle names: Емил, Емил Рафаелов",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:02:17",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "0993e92dd2af",
+   "check": "same_name_split",
+   "subject": "Дфн Нисимов",
+   "title": "\"Дфн Нисимов\" may be more than one person",
+   "decision": "assign_rows",
+   "payload": {
+    "rows": {
+     "4b2f76e9af0c.1": "дмн. Емил Хорозов",
+     "e3a84cf948b7.0": "дфн. Емил Р. Нисимов",
+     "a370db6cf443.0": "дфн. Емил Р. Нисимов",
+     "8aa8bfa0c842.0": "дфн. Емил Р. Нисимов",
+     "909d9c94c416.0": "дфн. Емил Р. Нисимов",
+     "6813cb1b2163.0": "дфн. Емил Р. Нисимов",
+     "187e186869a0.0": "дфн. Емил Р. Нисимов",
+     "6939211ce0a0.0": "дфн. Емил Р. Нисимов"
+    }
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "different middle names: Емил, Емил Рафаелов",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:03:57",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "3f8ad1416bde",
+   "check": "same_name_split",
+   "subject": "Дфн Сираков",
+   "title": "\"Дфн Сираков\" may be more than one person",
+   "decision": "assign_rows",
+   "payload": {
+    "rows": {
+     "380d0c5bc86a.0": "Дфн Евгени Д. Сираков",
+     "f973aa637dd9.0": "Дфн Димитър Е. Сираков",
+     "2456f7075de0.0": "Дфн Димитър Е. Сираков",
+     "814b3cc3ed67.0": "Дфн Евгени Д. Сираков",
+     "fbe43c278700.0": "Дфн Димитър Е. Сираков",
+     "17387efa7364.0": "Дфн Димитър Е. Сираков",
+     "4e29f6ef3015.0": "Дфн Димитър Е. Сираков",
+     "82eb08135bf5.0": "Дфн Димитър Е. Сираков"
+    }
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "different middle names: Димитър Енчев, Евгени Данов",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:04:29",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "cbe25642077d",
+   "check": "same_name_split",
+   "subject": "Дфн Славов",
+   "title": "\"Дфн Славов\" may be more than one person",
+   "decision": "assign_rows",
+   "payload": {
+    "rows": {
+     "7f3f98cf32e6.0": "Дфн Славов",
+     "34e8001fe2f1.0": "Дфн Славов",
+     "795dee4aafe3.0": "Дфн Светослав Рашев Славов",
+     "a514ca5c90d2.0": "Дфн Славов",
+     "c9c068fe94ee.0": "Дфн Славов"
+    }
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "different middle names: Борислав Динчев, Светослав Рашев",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:05:12",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "cbe25642077d",
+   "check": "same_name_split",
+   "subject": "Дфн Славов",
+   "title": "\"Дфн Славов\" may be more than one person",
+   "decision": "assign_rows",
+   "payload": {
+    "rows": {
+     "7f3f98cf32e6.0": "Дфн Борислав Д. Славов",
+     "34e8001fe2f1.0": "Дфн Борислав Д. Славов",
+     "795dee4aafe3.0": "Дфн Светослав Р. Славов",
+     "a514ca5c90d2.0": "Дфн Борислав Д. Славов",
+     "c9c068fe94ee.0": "Дфн Борислав Д. Славов"
+    }
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "different middle names: Борислав Динчев, Светослав Рашев",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:06:06",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "3051c686f1a9",
+   "check": "same_name_split",
+   "subject": "Дфн Стоянов",
+   "title": "\"Дфн Стоянов\" may be more than one person",
+   "decision": "assign_rows",
+   "payload": {
+    "rows": {
+     "f12072241f1f.0": "Дфн Чавдар П. Стоянов",
+     "bef0748683a5.0": "Дфн Димитър В. Стоянов"
+    }
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "different middle names: Димитър Василев, Чавдар Пенев",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:06:34",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "80e4bc77b2c0",
+   "check": "same_name_split",
+   "subject": "Дфн Христов",
+   "title": "\"Дфн Христов\" may be more than one person",
+   "decision": "assign_rows",
+   "payload": {
+    "rows": {
+     "9cdf44c41c90.0": "Дфн Иван Христов",
+     "1c6dea331e03.0": "Дфн Иван Христов",
+     "3730cc7845a4.0": "Дфн Иван Христов"
+    }
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "different middle names: Иван, Иван Петров",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:06:54",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "4cfb358e7d91",
+   "check": "same_name_split",
+   "subject": "Дхн Милева",
+   "title": "\"Дхн Милева\" may be more than one person",
+   "decision": "assign_rows",
+   "payload": {
+    "rows": {
+     "1a47342f721e.0": "Дхн Елена Д. Милева",
+     "2101378c6bbc.0": "Дхн Елена Д. Милева",
+     "aadb5047560d.0": "Дхн Елена Д. Милева"
+    }
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "different middle names: Елена, Елена Димитрова",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:13:03",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "fb5c546f601a",
+   "check": "same_name_split",
+   "subject": "Емил Нисимов",
+   "title": "\"Емил Нисимов\" may be more than one person",
+   "decision": "assign_rows",
+   "payload": {
+    "rows": {
+     "dc0932b35767.0": "Дфн. Емил Рафаелов Нисимов",
+     "68791f6b80ca.0": "Дфн. Емил Рафаелов Нисимов",
+     "d08ce8f35bbf.0": "Дфн. Емил Рафаелов Нисимов",
+     "d87b074209a2.0": "CONTRADICTION IN THE REGISTER",
+     "2c817dd3b4e4.0": "Дфн. Емил Рафаелов Нисимов"
+    }
+   },
+   "note": "Perhaps Емил Рафаелов not Радославов",
+   "auto_verdict": "review",
+   "auto_reason": "different middle names: Радославов, Рафаелов",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:13:58",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "46e3f1102bc8",
+   "check": "same_name_split",
+   "subject": "Иван Узунов",
+   "title": "\"Иван Узунов\" may be more than one person",
+   "decision": "assign_rows",
+   "payload": {
+    "rows": {
+     "3c4622b0b210.0": "Дфзн Иван М. Узунов",
+     "351fd865ad58.0": "д-р инж. Иван С. Узунов"
+    }
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "different middle names: Митев, Стефанов",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:16:50",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "7afb09455299",
+   "check": "same_name_split",
+   "subject": "Дфн Ванков",
+   "title": "\"Дфн Ванков\" may be more than one person",
+   "decision": "assign_rows",
+   "payload": {
+    "rows": {
+     "0bb097a8b62a.0": "Дфн Иван Д. Ванков",
+     "db894f428630.0": "Дфн Иван Д. Ванков"
+    }
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "different middle names: Иван, Иван Данилов",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:18:35",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "54516c223fce",
+   "check": "same_name_split",
+   "subject": "Николай Витанов",
+   "title": "\"Николай Витанов\" may be more than one person",
+   "decision": "assign_rows",
+   "payload": {
+    "rows": {
+     "7e0364eb8d75.0": "Дфзн Николай Витанов",
+     "47a99f2f4834.0": "Дфзн Николай Витанов",
+     "dee392d1f2c2.0": "Дфзн Николай Витанов",
+     "ad605ce40b3d.0": "Дфзн Николай Витанов",
+     "7adf876c1c94.0": "Дфзн Николай Витанов",
+     "5dd80b164b83.0": "Дфзн Николай Витанов",
+     "d28583513f9f.0": "Дфзн Николай Витанов",
+     "c1aa5cbf58cc.0": "Дфзн Николай Витанов",
+     "8b0291bc62f3.0": "Дфзн Николай Витанов",
+     "138103eb6de3.0": "Дфзн Николай Витанов",
+     "19f8faa491ac.0": "Дмн. Николай К. Витанов",
+     "5e48c81d52f1.0": "Дфзн Николай Витанов"
+    }
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "different middle names: Витанов, Колев",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:19:26",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "3500b8445c91",
+   "check": "same_name_split",
+   "subject": "Стефан Иванов",
+   "title": "\"Стефан Иванов\" may be more than one person",
+   "decision": "assign_rows",
+   "payload": {
+    "rows": {
+     "7316859b59b9.0": "Дфзн. Стефан Иванов",
+     "884363aa98d6.0": "Дфзн. Стефан Иванов",
+     "b1af236b91dc.0": "дмн. Стефан Петров Иванов"
+    }
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "different middle names: Петров, Трифонов",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:21:32",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "b5ae25798710",
+   "check": "name_harmonization",
+   "subject": "Александър Драйшу",
+   "title": "4 spellings that may be one person: Александър Драйшу / Дфн Драйшу",
+   "decision": "harmonize",
+   "payload": {
+    "variants": [
+     "Александър Александров Драйшу",
+     "Александър Драйшу",
+     "Дфн Александър Александров Драйшу",
+     "Дфн Александър Драйшу"
+    ],
+    "identity": "Дфн. Александър Драйшу"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "one record has no first name, middle and last name agree (0.95)",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:22:03",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "82210d2a18ed",
+   "check": "name_harmonization",
+   "subject": "А. Андреев",
+   "title": "2 spellings that may be one person: А. Андреев / Андрей Андреев",
+   "decision": "harmonize",
+   "payload": {
+    "variants": [
+     "А. Ф. Андреев",
+     "Андрей Андреев"
+    ],
+    "identity": "А. Андреев"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "initial matches the first name (0.90)",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:23:45",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "d5d47a94d224",
+   "check": "name_harmonization",
+   "subject": "Александър Петров",
+   "title": "6 spellings that may be one person: Александър Петров / Дфн Петков / Дфн Петров / Дхн Петков",
+   "decision": "harmonize",
+   "payload": {
+    "variants": [
+     "Александър Георгиев Петров",
+     "Александър Петров",
+     "Дфн Александър Георгиев Петров",
+     "Дфн Александър Петров"
+    ],
+    "identity": "Дфн Александър Г, Петров"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "names are almost identical (0.90); one record has no first name, middle and last name agree (0.95)",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:24:24",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "d5d47a94d224",
+   "check": "name_harmonization",
+   "subject": "Александър Петров",
+   "title": "6 spellings that may be one person: Александър Петров / Дфн Петков / Дфн Петров / Дхн Петков",
+   "decision": "harmonize",
+   "payload": {
+    "variants": [
+     "Дфн Павел Пенчев Петков"
+    ],
+    "identity": "Дфн Павел П. Петров"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "names are almost identical (0.90); one record has no first name, middle and last name agree (0.95)",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:24:42",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "d5d47a94d224",
+   "check": "name_harmonization",
+   "subject": "Александър Петров",
+   "title": "6 spellings that may be one person: Александър Петров / Дфн Петков / Дфн Петров / Дхн Петков",
+   "decision": "harmonize",
+   "payload": {
+    "variants": [
+     "Дхн Петко Петков"
+    ],
+    "identity": "Дхн Петко Петров"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "names are almost identical (0.90); one record has no first name, middle and last name agree (0.95)",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:25:34",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "d5d47a94d224",
+   "check": "name_harmonization",
+   "subject": "Александър Петров",
+   "title": "6 spellings that may be one person: Александър Петров / Дфн Петков / Дфн Петров / Дхн Петков",
+   "decision": "harmonize",
+   "payload": {
+    "variants": [
+     "Александър Георгиев Петров",
+     "Александър Петров",
+     "Дфн Александър Георгиев Петров",
+     "Дфн Александър Петров"
+    ],
+    "identity": "Дфн. Александър Г. Петров"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "names are almost identical (0.90); one record has no first name, middle and last name agree (0.95)",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:26:08",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "c4c8855dcf86",
+   "check": "name_harmonization",
+   "subject": "Андрей Апостолов",
+   "title": "2 spellings that may be one person: Андрей Апостолов / Дфн Апостолов",
+   "decision": "harmonize",
+   "payload": {
+    "variants": [
+     "Андрей Апостолов",
+     "Дфн Андрей Апостолов"
+    ],
+    "identity": "Дфн Андрей Апостолов"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "one record has no first name, middle and last name agree (0.95)",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:26:21",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "8b42cc798845",
+   "check": "name_harmonization",
+   "subject": "Антония Шиварова",
+   "title": "2 spellings that may be one person: Антония Шиварова / Дфн Шиварова",
+   "decision": "harmonize",
+   "payload": {
+    "variants": [
+     "Антония Шиварова",
+     "Дфн Антония Шиварова"
+    ],
+    "identity": "Дфн Антония Шиварова"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "one record has no first name, middle and last name agree (0.95)",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:27:05",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "edcf16863c7a",
+   "check": "name_harmonization",
+   "subject": "Асен Пашов",
+   "title": "4 spellings that may be one person: Асен Пашов / Дфн Пашов",
+   "decision": "harmonize",
+   "payload": {
+    "variants": [
+     "Асен Енев Пашов",
+     "Асен Пашов",
+     "Дфн Асен Енев Пашов",
+     "Дфн Асен Пашов"
+    ],
+    "identity": "Дфн. Асен Е. Пашов"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "one record has no first name, middle and last name agree (0.95)",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:28:05",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "3e5cf3833abf",
+   "check": "name_harmonization",
+   "subject": "Венцислав Янков",
+   "title": "2 spellings that may be one person: Венцислав Русанов / Венцислав Янков",
+   "decision": "harmonize",
+   "payload": {
+    "variants": [
+     "Венцислав Русанов Янков",
+     "Венцислав Янков Русанов"
+    ],
+    "identity": "Дфн. Венцислав Р. Янков"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "same words in a different order (1.00)",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:28:08",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "9aa3cc0a0f54",
+   "check": "name_harmonization",
+   "subject": "Веселин Дончев",
+   "title": "3 spellings that may be one person: Веселин Дончев / Веселин Тончев",
+   "decision": "harmonize",
+   "payload": {
+    "variants": [
+     "Веселин Дончев",
+     "Веселин Тодоров Дончев",
+     "Веселин Тончев"
+    ],
+    "identity": "Веселин Дончев"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "names are almost identical (0.93)",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:29:05",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "9aa3cc0a0f54",
+   "check": "name_harmonization",
+   "subject": "Веселин Дончев",
+   "title": "3 spellings that may be one person: Веселин Дончев / Веселин Тончев",
+   "decision": "harmonize",
+   "payload": {
+    "variants": [
+     "Веселин Тончев"
+    ],
+    "identity": "д-р Веселин Тончев"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "names are almost identical (0.93)",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:29:49",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "9aa3cc0a0f54",
+   "check": "name_harmonization",
+   "subject": "Веселин Дончев",
+   "title": "3 spellings that may be one person: Веселин Дончев / Веселин Тончев",
+   "decision": "harmonize",
+   "payload": {
+    "variants": [
+     "Веселин Дончев",
+     "Веселин Тодоров Дончев"
+    ],
+    "identity": "Дфн Веселин Т. Дончев"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "names are almost identical (0.93)",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:30:20",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "88f92279654c",
+   "check": "name_harmonization",
+   "subject": "Владимир Герджиков",
+   "title": "5 spellings that may be one person: Владимир Герджиков / Владимр Герджиков / Дфн Герджиков",
+   "decision": "harmonize",
+   "payload": {
+    "variants": [
+     "Владимир Герджиков",
+     "Владимир Стефанов Герджиков",
+     "Владимр Герджиков",
+     "Дфн Владимир Герджиков",
+     "Дфн Владимир Стефанов Герджиков"
+    ],
+    "identity": "Дфн Владимир Герджиков"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "first names differ by a letter or two (0.93); one record has no first name, middle and last name agree (0.95)",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-03 16:30:52",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "Fphys_careers_juries.xlsx",
+   "item_id": "5d8400e29660",
+   "check": "advisor_on_jury",
+   "subject": "Дфн. Асен Е. Пашов",
+   "title": "Светослав Славов, advisor of Дфн. Асен Е. Пашов, sits on the Професор jury of 2012-05-30",
+   "decision": "confirm_same_person",
+   "payload": {
+    "seat": "12fafaea19b5.0"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "one of the two records has no middle name, so the match rests on first and last name",
+   "app_version": "1.1"
+  }
+ ]
+}

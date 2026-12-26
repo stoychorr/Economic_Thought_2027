@@ -1,0 +1,279 @@
+{
+ "format": "nacid-audit-session",
+ "version": 1,
+ "app_version": "1.1",
+ "created_utc": "2026-10-02 14:12:01",
+ "saved_utc": "2026-10-04 01:18:50",
+ "source": {
+  "file_name": "FEBA_careers_juries.xlsx",
+  "path": "C:\\Users\\Stoycho\\Desktop\\FEBA_REVAMPED\\Data_cleaning\\FEBA_careers_juries.xlsx",
+  "sha1": "7cffdfc91c4ea51afe518f2f6074a3439ddf2576",
+  "size": 226901,
+  "events": 280,
+  "people": 86
+ },
+ "settings": {
+  "home": "Софийски университет",
+  "threshold": 0.9
+ },
+ "reviewer": "Stoycho Rusinov",
+ "view": {
+  "check": "phd_institution",
+  "show": "needs review + unsure",
+  "item_id": "a69b7eff7d2d",
+  "position": 4
+ },
+ "progress": {
+  "entries": 389,
+  "auto_passed": 240,
+  "decided": 13,
+  "needs_review": 136,
+  "unsure": 0
+ },
+ "decisions": [
+  {
+   "ts_utc": "2026-10-02 14:12:44",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "FEBA_careers_juries.xlsx",
+   "item_id": "dab49f387cc7",
+   "check": "advisor_on_jury",
+   "subject": "Ралица Симеонова-Ганева",
+   "title": "Георги Чобанов, advisor of Ралица Симеонова-Ганева, sits on the Доцент jury of 2013-06-19",
+   "decision": "confirm_same_person",
+   "payload": {
+    "seat": "54ca32325f71.0"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "one of the two records has no middle name, so the match rests on first and last name",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-02 14:12:47",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "FEBA_careers_juries.xlsx",
+   "item_id": "c4aef2eb6be8",
+   "check": "advisor_on_jury",
+   "subject": "Виктор Йоцов",
+   "title": "Гарабед Минасян, advisor of Виктор Йоцов, sits on the Доцент jury of 2015-04-28",
+   "decision": "confirm_same_person",
+   "payload": {
+    "seat": "49c2ec5b4f83.0"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "one of the two records has no middle name, so the match rests on first and last name",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-02 14:12:53",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "FEBA_careers_juries.xlsx",
+   "item_id": "232fac219276",
+   "check": "advisor_on_jury",
+   "subject": "Виктор Йоцов",
+   "title": "Гарабед Минасян, advisor of Виктор Йоцов, sits on the Професор jury of 2023-10-11",
+   "decision": "confirm_same_person",
+   "payload": {
+    "seat": "304f517f71c4.0"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "one of the two records has no middle name, so the match rests on first and last name",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-02 14:12:55",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "FEBA_careers_juries.xlsx",
+   "item_id": "1f10db843342",
+   "check": "advisor_on_jury",
+   "subject": "Мирослава Христова",
+   "title": "Анастасия Бънкова, advisor of Мирослава Христова, sits on the Доцент jury of 2011-12-22",
+   "decision": "confirm_same_person",
+   "payload": {
+    "seat": "01d59a74cd45.0"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "one of the two records has no middle name, so the match rests on first and last name",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-02 14:13:00",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "FEBA_careers_juries.xlsx",
+   "item_id": "d260277487d6",
+   "check": "advisor_on_jury",
+   "subject": "Соня Милева-Божанова",
+   "title": "Манол Рибов, advisor of Соня Милева-Божанова, sits on the Професор jury of 2017-01-10",
+   "decision": "confirm_same_person",
+   "payload": {
+    "seat": "7459a4b93c5a.0"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "one of the two records has no middle name, so the match rests on first and last name",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-02 14:13:02",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "FEBA_careers_juries.xlsx",
+   "item_id": "f469ef09515d",
+   "check": "advisor_on_jury",
+   "subject": "Димитър Златинов",
+   "title": "Мариела Ненова-Амар, advisor of Димитър Златинов, sits on the Главен асистент jury of 2016-10-05",
+   "decision": "confirm_same_person",
+   "payload": {
+    "seat": "d3309e2bbfb7.0"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "one of the two records has no middle name, so the match rests on first and last name",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-02 14:13:16",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "FEBA_careers_juries.xlsx",
+   "item_id": "7d02fc492ba8",
+   "check": "advisor_on_jury",
+   "subject": "Милен Велушев",
+   "title": "Стефан Петранов, advisor of Милен Велушев, sits on the Главен асистент jury of 2017-11-15",
+   "decision": "confirm_same_person",
+   "payload": {
+    "seat": "a2506e7ead97.0"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "one of the two records has no middle name, so the match rests on first and last name",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-02 14:14:30",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "FEBA_careers_juries.xlsx",
+   "item_id": "3253e0aea0d8",
+   "check": "same_name_split",
+   "subject": "Ангел Марчев",
+   "title": "\"Ангел Марчев\" may be more than one person",
+   "decision": "assign_rows",
+   "payload": {
+    "rows": {
+     "16fd917fcc18.0": "Ангел Марчев (2)",
+     "4cfb30b81819.0": "Ангел Марчев",
+     "cfaed4943d9f.0": "Ангел Марчев",
+     "d61e7df8f397.0": "Ангел Марчев",
+     "a9c282bc84d0.0": "Ангел Марчев",
+     "1286daff0484.0": "Ангел Марчев",
+     "c5a45d867802.0": "Ангел Марчев",
+     "54ce2d9b94c7.0": "Ангел Марчев",
+     "06ec814b0048.0": "Ангел Марчев",
+     "9de62a2c0844.0": "Ангел Марчев",
+     "3e6ce26523d2.0": "Ангел Марчев",
+     "9fc338ef0412.0": "Ангел Марчев",
+     "e0598198c789.0": "Ангел Марчев",
+     "ede84905fc2a.0": "Ангел Марчев",
+     "7c2c63bc6cef.0": "Ангел Марчев"
+    }
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "seated on a jury more than a year before their own PhD",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-02 14:14:42",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "FEBA_careers_juries.xlsx",
+   "item_id": "6f58782e6e50",
+   "check": "same_name_split",
+   "subject": "Андрей Захариев",
+   "title": "\"Андрей Захариев\" may be more than one person",
+   "decision": "assign_rows",
+   "payload": {
+    "rows": {
+     "302c07d75fc8.0": "Андрей Боянов Захариев",
+     "8fa0d8ec6c51.0": "Андрей Иванов Захариев"
+    }
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "different middle names: Боянов, Иванов",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-02 14:15:06",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "FEBA_careers_juries.xlsx",
+   "item_id": "e48b29bebe6b",
+   "check": "phd_institution",
+   "subject": "Банчо Банов",
+   "title": "Awarding institution unknown for Банчо Банов",
+   "decision": "set_institution",
+   "payload": {
+    "ek": "334f43892e",
+    "institution": "Софийски университет \"Св. Климент Охридски\""
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "the register gives \"ВАК\" or nothing as the awarding body",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-02 14:15:13",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "FEBA_careers_juries.xlsx",
+   "item_id": "2b1fb99bd534",
+   "check": "phd_institution",
+   "subject": "Боян Ломев",
+   "title": "Awarding institution unknown for Боян Ломев",
+   "decision": "set_institution",
+   "payload": {
+    "ek": "be6f6f33f2",
+    "institution": "Софийски университет \"Св. Климент Охридски\""
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "the register gives \"ВАК\" or nothing as the awarding body",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-04 01:16:30",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "FEBA_careers_juries.xlsx",
+   "item_id": "6d67eb886448",
+   "check": "phd_institution",
+   "subject": "Андрей Василев",
+   "title": "Awarding institution unknown for Андрей Василев",
+   "decision": "set_institution",
+   "payload": {
+    "ek": "de5efd8306",
+    "institution": "Софийски университет \"Св. Климент Охридски\""
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "the register gives \"ВАК\" or nothing as the awarding body",
+   "app_version": "1.1"
+  },
+  {
+   "ts_utc": "2026-10-04 01:16:58",
+   "reviewer": "Stoycho Rusinov",
+   "input_file": "FEBA_careers_juries.xlsx",
+   "item_id": "f035966b5afd",
+   "check": "phd_institution",
+   "subject": "Ваня Иванова",
+   "title": "Awarding institution unknown for Ваня Иванова",
+   "decision": "set_institution",
+   "payload": {
+    "ek": "98c81b633c",
+    "institution": "Университет за национално и световно стопанство"
+   },
+   "note": "",
+   "auto_verdict": "review",
+   "auto_reason": "the register gives \"ВАК\" or nothing as the awarding body",
+   "app_version": "1.1"
+  }
+ ]
+}

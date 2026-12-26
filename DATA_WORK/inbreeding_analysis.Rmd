@@ -1,0 +1,1235 @@
+---
+title: "Игри, надигравания и академичен инбридинг"
+subtitle: "Every number, table and figure of the manuscript, computed from the raw data"
+author: "Stoycho Rusinov"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 2
+    theme: readable
+params:
+  permutations: 200
+  permutations_robust: 100
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, comment = "", fig.align = "center", out.width = "95%")
+options(width = 130)
+# the data contain Cyrillic text, so the session must run in UTF-8
+if (!l10n_info()[["UTF-8"]]) for (loc in c("en_US.UTF-8", "C.UTF-8")) if (suppressWarnings(Sys.setlocale("LC_CTYPE", loc)) != "") break
+```
+
+# How this file works
+
+The file is knitted from top to bottom and follows the manuscript section by section. The heading of each chapter carries the number of the manuscript section it belongs to. The data are read from `3_data/`, the tables are written to `4_output/tables/` and the figures to `4_output/figures/`. About four minutes are needed, and most of that time is taken by the random juries of section 3.3.
+
+After each result the value printed in the manuscript is compared with the value computed here by the small function `check()`. All comparisons are collected in one table at the end of the file. When the text of the manuscript is edited, only the third argument of the respective `check()` line has to be changed.
+
+```{r packages}
+needed <- c("readxl", "dplyr", "ggplot2", "sandwich", "lmtest", "survival", "stargazer", "stringi", "knitr")
+missing <- needed[!needed %in% rownames(installed.packages())]
+if (length(missing) > 0) install.packages(missing)
+
+library(readxl)
+library(dplyr)
+library(ggplot2)
+library(sandwich)
+library(lmtest)
+library(survival)
+library(stargazer)
+
+dir.create("4_output/tables", recursive = TRUE, showWarnings = FALSE)
+dir.create("4_output/figures", recursive = TRUE, showWarnings = FALSE)
+```
+
+```{r check-function}
+# section, what is measured, value in the manuscript, value computed here, number of decimals
+ledger <- data.frame()
+# tolerance is used only for Table 4, where random draws can move the last decimal by one
+check <- function(section, what, manuscript, computed, digits = 0, tolerance = 0) {
+  computed <- round(unname(computed), digits)
+  ledger <<- rbind(ledger, data.frame(section, what, manuscript, computed, match = abs(computed - manuscript) < tolerance + 1e-9))
+}
+```
+
+# 3.1 The data
+
+## Sofia University, the NACID register
+
+In the register of the National Centre for Information and Documentation (NACID) a public profile is kept for every academic. All profiles of Sofia University staff were collected with the notebook in `1_scrapers/1_sofia_university/`, and the names on the juries were read again and corrected afterwards (section 3.5). In `events` each row is one degree or one position of one person. In `jury_long` each row is one person in one role on one jury.
+
+```{r read-su}
+SU_FILE <- "3_data/1_sofia_university/entire_su_corrected.xlsx"
+SU_OLD  <- "3_data/1_sofia_university/entire_su_original.xlsx"
+
+ev <- read_excel(SU_FILE, sheet = "events", guess_max = 1e5)
+jl <- read_excel(SU_FILE, sheet = "jury_long", guess_max = 1e5)
+
+table(ev$Section)
+table(jl$Role)
+
+check("3.1", "profiles in the register", 1737, n_distinct(ev$NACID_URL))
+check("3.1", "events", 5340, nrow(ev))
+check("3.1", "degrees", 1702, sum(ev$Section == "Degree"))
+check("3.1", "positions", 3638, sum(ev$Section != "Degree"))
+check("3.1", "rows in the jury table", 20864, nrow(jl))
+```
+
+A few names are fixed once. `SU` is the exact name of the university in the register, `DOC` holds the two names of the doctoral degree and `RANKS` the four academic positions.
+
+```{r constants}
+SU    <- 'Софийски университет "Св. Климент Охридски"'
+DOC   <- c('ОНС "доктор"', "кандидат на науките")
+RANKS <- c("Асистент", "Главен асистент", "Доцент", "Професор")
+```
+
+Dates are stored as text. The first date in each cell is extracted. For a position the start is the "считано от" date when it exists and the date of the act otherwise. An event gets the key `eid`, made of the profile link and the number of the event.
+
+```{r dates}
+to_date <- function(x) {
+  found <- regmatches(x, regexpr("[0-9]{1,2}\\.[0-9]{1,2}\\.[0-9]{4}", x))
+  out <- rep(as.Date(NA), length(x))
+  out[grepl("[0-9]{1,2}\\.[0-9]{1,2}\\.[0-9]{4}", x)] <- as.Date(found, format = "%d.%m.%Y")
+  out
+}
+
+ev <- ev %>%
+  mutate(date     = to_date(Event_Date),
+         eff      = to_date(Effective_From),
+         start    = coalesce(eff, date),
+         def_date = to_date(Defense_Date),
+         eid      = paste0(NACID_URL, "#", Event_Order))
+jl <- jl %>% mutate(eid = paste0(NACID_URL, "#", Event_Order))
+```
+
+## The other three sources
+
+The other sources are the hand collected sample of the Faculty of Economics (FEBA), the graduates and the doctoral flows of the Mannheim programme, and the member directory of the IZA network. Each of them is read where it is first used.
+
+# 3.2 Measures
+
+## One row per person
+
+The first doctoral degree of each person is kept with its date and its origin. Degrees of the former Higher Attestation Commission (ВАК) do not name the university of the defence, so they are kept apart.
+
+```{r degrees}
+deg <- ev %>%
+  filter(Section == "Degree", Rank_or_Degree %in% DOC) %>%
+  mutate(phd_date   = coalesce(def_date, date),
+         phd_origin = case_when(Defended_Abroad == "Yes" ~ "abroad",
+                                Institution == SU        ~ "SU",
+                                Institution == "ВАК"     ~ "VAK",
+                                TRUE                     ~ "other_BG")) %>%
+  arrange(phd_date) %>%
+  distinct(NACID_URL, .keep_all = TRUE)
+```
+
+The earliest start at SU, the rank of the first recorded position and the current position are collected next.
+
+```{r positions}
+su_pos <- ev %>% filter(Section != "Degree", Rank_or_Degree %in% RANKS, Institution == SU)
+
+first_su <- su_pos %>%
+  filter(!is.na(start)) %>%
+  group_by(NACID_URL) %>%
+  summarise(first_su = min(start))
+
+first_rank <- su_pos %>%
+  arrange(start) %>%
+  distinct(NACID_URL, .keep_all = TRUE) %>%
+  select(NACID_URL, first_rank = Rank_or_Degree)
+
+cur <- ev %>%
+  filter(Section == "Current position", Institution == SU) %>%
+  arrange(start) %>%
+  group_by(NACID_URL) %>% slice_tail(n = 1) %>% ungroup()
+```
+
+## The three measures
+
+The strict measure is 1 when the doctorate was awarded by SU. The faculty measure is 1 when it was awarded by the faculty in which the person works today. The silver cord measure is 1 when the SU career began before the doctorate or within one year after it,
+
+$$\text{SilverCord}_i = \mathbf{1}\left[\text{first\_su}_i - \text{phd\_date}_i \le 365\right].$$
+
+```{r person-table}
+P <- cur %>%
+  select(NACID_URL, Name, faculty = Faculty_or_Institute, cur_rank = Rank_or_Degree) %>%
+  left_join(deg %>% select(NACID_URL, phd_date, phd_origin, phd_faculty = Faculty_or_Institute), by = "NACID_URL") %>%
+  left_join(first_su, by = "NACID_URL") %>%
+  left_join(first_rank, by = "NACID_URL") %>%
+  mutate(gap_days      = as.numeric(first_su - phd_date),
+         inbred_strict = case_when(phd_origin == "SU" ~ 1, phd_origin %in% c("abroad", "other_BG") ~ 0),
+         inbred_fac    = case_when(phd_origin == "SU" ~ as.numeric(!is.na(phd_faculty) & !is.na(faculty) & phd_faculty == faculty),
+                                   phd_origin %in% c("abroad", "other_BG") ~ 0),
+         inbred_cord   = if_else(!is.na(gap_days), as.numeric(gap_days <= 365), NA_real_))
+
+nrow(P)
+table(P$phd_origin, useNA = "ifany")
+
+check("3.2", "people with a strict measure", 891, sum(!is.na(P$inbred_strict)))
+check("3.2", "people with a degree from the VAK era", 617, sum(P$phd_origin == "VAK", na.rm = TRUE))
+check("3.2", "people with a silver cord measure", 1496, sum(!is.na(P$inbred_cord)))
+```
+
+## The sample for the 2010 reform
+
+Positions before 2010 are incompletely recorded. The timing of the first appointment is therefore studied among people whose first recorded position is assistant or chief assistant, in faculties with at least 20 such people. Doctoral cohorts from 2000 to 2019 are compared over the same window of five years after the degree.
+
+```{r reform-sample}
+entry <- P %>%
+  filter(!is.na(phd_date), !is.na(faculty), first_rank %in% c("Асистент", "Главен асистент")) %>%
+  mutate(delay = as.numeric(first_su - phd_date) / 365.25, phd_year = as.numeric(format(phd_date, "%Y"))) %>%
+  group_by(faculty) %>% filter(n() >= 20) %>% ungroup()
+
+W <- entry %>%
+  filter(phd_year >= 2000, phd_year <= 2019, delay <= 5) %>%
+  mutate(post = phd_year >= 2010, before = as.numeric(delay < 0))
+
+check("3.2", "people who entered at an entry rank", 1186, nrow(entry))
+check("3.2", "people in the equal window sample", 774, nrow(W))
+```
+
+# 3.3 The random jury model
+
+Every seat on every jury, except the seat of the advisor, is one row of the table `J` inside the function below. Each jury is placed in a stratum, i.e. its professional field combined with its period. Within a stratum the evaluators are shuffled among the juries. The size of every jury and the number of seats of every evaluator are kept, and only the link between a particular evaluator and a particular candidate is destroyed. If someone lands on his own jury or twice on the same jury, the seat is swapped with another random seat.
+
+For each statistic the mean of the shuffles is the expected value under chance, and the interval runs from the 2.5th to the 97.5th percentile.
+
+The function is run twice. In the main run all identifications of people are trusted. In the robustness run every provisional identification (tiers C1 to C5) is treated as a separate person. The strata are put in a fixed alphabetical order with `stri_sort()`, so the same seed gives the same numbers on every computer.
+
+```{r network-function}
+run_network <- function(trusted_tiers, n_perm, seed = 2026) {
+  set.seed(seed)
+  jl2 <- jl %>% mutate(pid       = if_else(Match_Tier %in% trusted_tiers, Person_ID, paste0("row", row_number())),
+                       staff_url = if_else(Match_Tier %in% trusted_tiers, Staff_NACID_URL, NA_character_))
+  staff_of <- setNames(jl2$staff_url, jl2$pid)              # person -> own SU profile, NA if not SU staff
+
+  # doctoral advisors, scientific consultants are left out
+  adv <- jl2 %>% filter(Role == "Advisor", !Is_Consultant, Rank_or_Degree %in% DOC) %>% distinct(url = NACID_URL, a = pid)
+
+  # evaluator seats, a chair listed again as a member is counted once
+  J <- jl2 %>% filter(Role != "Advisor") %>% select(eid, pid) %>%
+    inner_join(ev %>% select(eid, url = NACID_URL, date, Field, Section, Rank_or_Degree, Institution), by = "eid") %>%
+    filter(!is.na(date)) %>%
+    mutate(per     = cut(as.numeric(format(date, "%Y")), c(1900, 2009, 2017, 2100), labels = c("pre2010", "2010_17", "2018p")),
+           stratum = paste(coalesce(Field, "?"), per, sep = "|")) %>%
+    distinct(eid, pid, .keep_all = TRUE)
+
+  juries <- J %>% group_by(eid) %>%
+    summarise(url = first(url), date = first(date), sec = first(Section), rank = first(Rank_or_Degree), inst = first(Institution)) %>%
+    arrange(date, eid) %>% mutate(order = row_number())
+
+  # appointment juries at SU, and candidates whose advisor is an SU academic
+  app <- juries %>% filter(sec != "Degree", rank %in% c("Главен асистент", "Доцент", "Професор"), inst == SU, url %in% adv$url)
+  eligible <- unique(adv$url[!is.na(staff_of[adv$a])])
+
+  statistics <- function(p) {
+    S <- data.frame(eid = J$eid, url = J$url, p = p, s = unname(staff_of[p]))
+    hit <- S %>% inner_join(app %>% select(eid), by = "eid") %>% inner_join(adv, by = c("url", "p" = "a")) %>% pull(eid)
+    a <- app %>% filter(url %in% eligible) %>% mutate(hit = eid %in% hit)
+    by_rank <- tapply(a$hit, a$rank, mean)
+    Si <- S %>% distinct(eid, url, p) %>% inner_join(juries %>% select(eid, order), by = "eid")
+    repeated <- Si %>% filter(eid %in% app$eid) %>%
+      inner_join(Si, by = c("url", "p"), suffix = c("", "_before"), relationship = "many-to-many") %>%
+      filter(order_before < order) %>% pull(eid)
+    E <- S %>% filter(!is.na(s), s != url) %>% distinct(from = s, to = url)          # arrows evaluator -> candidate
+    arrows <- paste(E$from, E$to)
+    steps <- inner_join(E, E, by = c("to" = "from"), suffix = c("", "_2"), relationship = "many-to-many") %>% filter(to_2 != from)
+    c(advisor_chief_assistant = by_rank[["Главен асистент"]],
+      advisor_docent          = by_rank[["Доцент"]],
+      advisor_professor       = by_rank[["Професор"]],
+      advisor_any_later_jury  = mean((a %>% group_by(url) %>% summarise(h = any(hit)))$h),
+      repeat_evaluator        = mean(app$eid %in% repeated),
+      arrows                  = nrow(E),
+      mutual_pairs            = sum(paste(E$to, E$from) %in% arrows) / 2,
+      rings_of_three          = sum(paste(steps$to_2, steps$from) %in% arrows) / 3,
+      hierarchical_triads     = sum(paste(steps$from, steps$to_2) %in% arrows))
+  }
+
+  strata <- split(seq_len(nrow(J)), factor(J$stratum, levels = stringi::stri_sort(unique(J$stratum), locale = "en_US")))
+  shuffle <- function() {
+    p <- J$pid
+    for (idx in strata) {
+      p[idx] <- p[idx][sample.int(length(idx))]
+      for (attempt in 1:20) {
+        pair <- paste(J$eid[idx], p[idx])
+        self <- !is.na(staff_of[p[idx]]) & staff_of[p[idx]] == J$url[idx]
+        bad <- idx[self | duplicated(pair) | duplicated(pair, fromLast = TRUE)]
+        if (length(bad) == 0) break
+        for (b in bad) {
+          s <- idx[sample.int(length(idx), 1)]
+          tmp <- p[b]; p[b] <- p[s]; p[s] <- tmp
+        }
+      }
+    }
+    p
+  }
+
+  observed <- statistics(J$pid)
+  random <- t(replicate(n_perm, statistics(shuffle())))
+  result <- data.frame(observed = observed, expected = colMeans(random),
+                       low = apply(random, 2, quantile, 0.025), high = apply(random, 2, quantile, 0.975))
+  result$ratio <- result$observed / result$expected
+  result$share_as_extreme <- sapply(names(observed), function(s)
+    if (s == "rings_of_three") mean(random[, s] <= observed[s]) else mean(random[, s] >= observed[s]))
+  list(result = result, random = random,
+       sizes = c(juries = nrow(juries), seats = nrow(J), strata = length(strata), appointment_juries = nrow(app),
+                 n_chief_assistant = sum(app$url %in% eligible & app$rank == "Главен асистент"),
+                 n_docent = sum(app$url %in% eligible & app$rank == "Доцент"),
+                 n_professor = sum(app$url %in% eligible & app$rank == "Професор"),
+                 n_people = length(intersect(eligible, app$url))))
+}
+```
+
+```{r network-run}
+ALL_TIERS   <- c("A1", "A2", "B1", "B2", "B3", "C1", "C2", "C3", "C4", "C5", "D1", "D2", "D3", "D4", "D5")
+PROVISIONAL <- c("C1", "C2", "C3", "C4", "C5")
+
+main   <- run_network(ALL_TIERS, n_perm = params$permutations)
+robust <- run_network(setdiff(ALL_TIERS, PROVISIONAL), n_perm = params$permutations_robust)
+
+main$sizes
+round(main$result, 3)
+round(robust$result, 3)
+
+write.csv(main$result, "4_output/tables/juries_against_random.csv")
+write.csv(robust$result, "4_output/tables/juries_against_random_without_provisional.csv")
+
+check("3.3", "juries with at least one evaluator", 3402, main$sizes["juries"])
+check("3.3", "strata", 101, main$sizes["strata"])
+check("3.3", "evaluator seats", 17227, main$sizes["seats"])
+check("3.3", "shuffles", 200, params$permutations)
+```
+
+# 3.4 The samples of the Faculty of Economics and of Mannheim
+
+## Faculty of Economics (FEBA)
+
+The Scopus counts and the SciVal collaboration shares of the staff were collected by hand. `AI` is 1 when the doctorate is from the faculty. `AI_corr` applies the silver cord correction and is 0 for people who returned more than a year after the defence.
+
+```{r read-feba}
+f <- read_excel("3_data/2_feba/inbreeding_at_FEBA.xlsx", sheet = "main_database", .name_repair = "unique_quiet") %>%
+  filter(!is.na(AI)) %>%
+  mutate(log_pubs   = log(Scopus_all + 1),
+         title      = factor(trimws(Academic_title), levels = c("Ас.", "Гл. ас.", "Доц.", "Проф."),
+                             labels = c("assistant", "chief_assistant", "docent", "professor")),
+         department = factor(Department),
+         days       = suppressWarnings(as.numeric(Time_from_phd_to_FEBA)),
+         fast       = as.numeric(!is.na(days) & days > -365))
+
+check("3.4", "FEBA staff in the sample", 83, nrow(f))
+check("3.4", "internal staff, %", 55.4, 100 * mean(f$AI), 1)
+check("3.4", "internal staff after the silver cord correction, %", 41.0, 100 * mean(f$AI_corr), 1)
+```
+
+## Mannheim
+
+The graduates of 2018 to 2026 with their first positions come from the official placement list, and their works come from OpenAlex after a manual review of the name matches (`review_candidates.csv`). The yearly numbers of running, new and finished doctorates were provided by the university on request.
+
+```{r read-mannheim}
+g     <- read.csv("3_data/3_mannheim/graduates_publications.csv", encoding = "UTF-8")
+works <- read.csv("3_data/3_mannheim/works_all.csv", encoding = "UTF-8")
+flows <- read.csv("3_data/3_mannheim/cdse_flows_2012_2025.csv")
+flows
+
+check("3.4", "Mannheim graduates", 93, nrow(g))
+check("3.4", "reliable OpenAlex profiles", 71, sum(g$matched & !g$merged_profile))
+```
+
+# 3.5 What the correction of the names changed
+
+## The errors of the first reading
+
+For every wrong row of the first version of the jury table a record is kept in the sheet `old_parser_issues`.
+
+```{r parser-issues}
+issues  <- read_excel(SU_FILE, sheet = "old_parser_issues")
+persons <- read_excel(SU_FILE, sheet = "persons", guess_max = 1e5)
+old_jl  <- read_excel(SU_OLD, sheet = "jury_long", guess_max = 1e5)
+
+kinds <- table(issues$Issue)
+sort(kinds, decreasing = TRUE)
+tiers <- 100 * prop.table(table(substr(jl$Match_Tier, 1, 1)))
+round(tiers, 1)
+
+check("3.5", "rows in the first jury table", 19064, nrow(old_jl))
+check("3.5", "rows read wrongly", 4737, nrow(issues))
+check("3.5", "rows read wrongly, %", 24.8, 100 * nrow(issues) / nrow(old_jl), 1)
+check("3.5", "title or degree taken for a first name", 2644, kinds["Title or degree used as the first name in the key"])
+check("3.5", "affiliation or note taken for a surname", 1568, kinds["Affiliation, degree or note used as the surname in the key"])
+check("3.5", "several people merged in one entry", 197, kinds["Several people merged into one entry"])
+check("3.5", "fragments recorded as a person", 326, kinds["Title or degree fragment stored as a person"] + kinds["Non-person text stored as a person"])
+check("3.5", "people identified", 6222, nrow(persons))
+check("3.5", "people on juries or as advisors", 5193, n_distinct(jl$Person_ID))
+check("3.5", "spellings merged into one person", 280, nrow(read_excel(SU_FILE, sheet = "merged_names")))
+check("3.5", "groups of namesakes kept apart", 186, n_distinct(read_excel(SU_FILE, sheet = "homonyms")$Homonym_Group))
+check("3.5", "scientific consultants", 16, sum(jl$Is_Consultant))
+check("3.5", "rows identified with certainty, %", 88.3, tiers["A"] + tiers["B"], 1)
+check("3.5", "provisional rows, %", 3.1, tiers["C"], 1)
+check("3.5", "unresolved rows, %", 8.6, tiers["D"], 1)
+check("3.5", "rows linked to SU staff before", 3664, sum(old_jl$Is_Listed_Staff))
+check("3.5", "rows linked to SU staff after", 5215, sum(!is.na(jl$Staff_NACID_URL)))
+check("3.5", "cases left for review", 333, nrow(read_excel(SU_FILE, sheet = "review_queue")))
+```
+
+## The same statistics with the first reading
+
+The observed statistics are computed once more on the first version of the table with the first method, where candidates are identified by first and last name and advisors and jurors by the first initial and the surname.
+
+```{r original-parsing}
+name_key <- function(n) sapply(strsplit(trimws(n), "\\s+"), function(x) if (length(x) >= 2) paste(x[1], x[length(x)]) else x[1])
+initials <- function(k) sapply(strsplit(trimws(gsub(".", ". ", k, fixed = TRUE)), "\\s+"), function(x)
+  if (length(x) >= 2 && !is.na(x[1])) paste0(toupper(substr(x[1], 1, 1)), "|", tolower(x[length(x)])) else NA)
+
+old_ev <- read_excel(SU_OLD, sheet = "events", guess_max = 1e5) %>%
+  mutate(cand = name_key(Name), eid = paste0(NACID_URL, "#", Event_Order), date = to_date(Event_Date))
+ojl     <- old_jl %>% mutate(eid = paste0(NACID_URL, "#", Event_Order), i = initials(Person_Key))
+staff   <- unique(old_ev$cand)
+staff_i <- unique(na.omit(initials(staff)))
+
+oadv <- ojl %>% filter(Role == "Advisor", Rank_or_Degree %in% DOC, !is.na(i)) %>% distinct(NACID_URL, a_i = i)
+OJ <- ojl %>% filter(Role != "Advisor") %>% select(eid, NACID_URL, Person_Key, i) %>%
+  inner_join(old_ev %>% select(eid, cand, date, Section, Rank_or_Degree, Institution), by = "eid") %>%
+  filter(!is.na(date)) %>% distinct(eid, Person_Key, .keep_all = TRUE)
+ojur <- OJ %>% group_by(eid) %>%
+  summarise(cand = first(cand), url = first(NACID_URL), date = first(date), sec = first(Section),
+            rank = first(Rank_or_Degree), inst = first(Institution)) %>%
+  arrange(date, eid) %>% mutate(order = row_number())
+oapp  <- ojur %>% filter(sec != "Degree", rank %in% c("Главен асистент", "Доцент", "Професор"), inst == SU, url %in% oadv$NACID_URL)
+oelig <- unique(oadv$NACID_URL[oadv$a_i %in% staff_i])
+ohit  <- OJ %>% inner_join(oapp %>% select(eid, url), by = "eid") %>%
+  inner_join(oadv, by = c("url" = "NACID_URL", "i" = "a_i")) %>% pull(eid)
+oa    <- oapp %>% filter(url %in% oelig) %>% mutate(hit = eid %in% ohit)
+oSi   <- OJ %>% filter(!is.na(i)) %>% distinct(eid, cand, i) %>% inner_join(ojur %>% select(eid, order), by = "eid")
+orep  <- oSi %>% filter(eid %in% oapp$eid) %>%
+  inner_join(oSi, by = c("cand", "i"), suffix = c("", "_before"), relationship = "many-to-many") %>%
+  filter(order_before < order) %>% pull(eid)
+oE      <- OJ %>% filter(Person_Key %in% staff, Person_Key != cand) %>% distinct(from = Person_Key, to = cand)
+oarrows <- paste(oE$from, oE$to)
+osteps  <- inner_join(oE, oE, by = c("to" = "from"), suffix = c("", "_2"), relationship = "many-to-many") %>% filter(to_2 != from)
+obr     <- tapply(oa$hit, oa$rank, mean)
+
+original <- c(advisor_chief_assistant = obr[["Главен асистент"]], advisor_docent = obr[["Доцент"]], advisor_professor = obr[["Професор"]],
+              advisor_any_later_jury = mean((oa %>% group_by(url) %>% summarise(h = any(hit)))$h),
+              repeat_evaluator = mean(oapp$eid %in% orep), arrows = nrow(oE),
+              mutual_pairs = sum(paste(oE$to, oE$from) %in% oarrows) / 2,
+              rings_of_three = sum(paste(osteps$to_2, osteps$from) %in% oarrows) / 3,
+              hierarchical_triads = sum(paste(osteps$from, osteps$to_2) %in% oarrows))
+original_n <- c(sum(oa$rank == "Главен асистент"), sum(oa$rank == "Доцент"), sum(oa$rank == "Професор"), n_distinct(oa$url))
+```
+
+## Table 2
+
+```{r table2}
+share <- 1:5                                      # the first five rows are shares, the rest are counts
+table2 <- data.frame(original = original, n_original = c(original_n, rep(NA, 5)),
+                     corrected = main$result$observed,
+                     n_corrected = c(main$sizes[c("n_chief_assistant", "n_docent", "n_professor", "n_people")], rep(NA, 5)),
+                     random = main$result$expected)
+table2[share, c("original", "corrected", "random")] <- 100 * table2[share, c("original", "corrected", "random")]
+round(table2, 1)
+write.csv(round(table2, 3), "4_output/tables/table2_juries.csv")
+
+manuscript2 <- data.frame(
+  original  = c(44.2, 33.0, 19.2, 42.7, 56.4, 2819, 67, 18, 1007),
+  corrected = c(59.4, 46.0, 15.4, 59.7, 70.4, 3516, 90, 29, 1657),
+  random    = c(8.9, 10.2, 4.9, 11.0, 20.6, 4196, 47.1, 55.9, 1123))
+decimals <- c(1, 1, 1, 1, 1, 0, 1, 1, 0)
+for (r in 1:9) for (k in c("original", "corrected", "random"))
+  check("Table 2", paste(rownames(table2)[r], k, sep = ", "), manuscript2[r, k], table2[r, k], decimals[r])
+for (r in 1:4) {
+  check("Table 2", paste(rownames(table2)[r], "n original", sep = ", "), c(269, 109, 26, 323)[r], table2$n_original[r])
+  check("Table 2", paste(rownames(table2)[r], "n corrected", sep = ", "), c(271, 87, 13, 300)[r], table2$n_corrected[r])
+}
+
+rb <- robust$result
+check("3.5", "robustness, advisor on the chief assistant jury, %", 58.2, 100 * rb["advisor_chief_assistant", "observed"], 1)
+check("3.5", "robustness, repeat evaluator, %", 68.8, 100 * rb["repeat_evaluator", "observed"], 1)
+check("3.5", "robustness, mutual pairs against chance", 1.9, rb["mutual_pairs", "ratio"], 1)
+check("3.5", "robustness, rings against chance", 0.5, rb["rings_of_three", "ratio"], 1)
+```
+
+# 4 The games (Figures 1 to 4)
+
+No data are needed for the game trees. The equilibrium path is drawn with a solid blue line. The payoffs are obtained as a special case of the parametric model in the chapter on Appendix A.
+
+```{r figure-tools}
+BLUE <- "#2a78d6"; ORANGE <- "#eb6834"; GREY <- "#b9b8b2"; INK <- "#1f1f1e"; MUTED <- "#6b6a66"
+dec <- function(x, k = 0) gsub(".", ",", formatC(x, format = "f", digits = k), fixed = TRUE)      # Bulgarian decimal comma
+num <- function(z) gsub("-", "−", gsub(".", ",", as.character(z), fixed = TRUE))
+pay <- function(a, b) paste0("(", num(a), "; ", num(b), ")")
+
+# two plots side by side in one file
+side_by_side <- function(file, p1, p2, width, height, widths = c(1, 1)) {
+  png(file, width = width, height = height, units = "in", res = 220)
+  grid::grid.newpage()
+  grid::pushViewport(grid::viewport(layout = grid::grid.layout(1, 2, widths = grid::unit(widths, "null"))))
+  print(p1, vp = grid::viewport(layout.pos.row = 1, layout.pos.col = 1))
+  print(p2, vp = grid::viewport(layout.pos.row = 1, layout.pos.col = 2))
+  invisible(dev.off())
+}
+
+# one game tree, nodes and leaves are placed by hand
+tree <- function(nodes, edges, leaves, title = NULL) {
+  edges <- edges %>% mutate(lx = (x + xend) / 2 + ifelse(side == "l", -0.2, 0.25), ly = (y + yend) / 2, hj = ifelse(side == "l", 1, 0))
+  ggplot() +
+    geom_segment(data = edges, aes(x, y, xend = xend, yend = yend, colour = spe, linetype = spe, linewidth = spe)) +
+    geom_text(data = edges, aes(lx, ly, label = lab, hjust = hj, colour = spe), size = 3, lineheight = 0.9) +
+    geom_point(data = nodes, aes(x, y), shape = 21, size = 10, fill = "white", colour = INK, stroke = 0.9) +
+    geom_text(data = nodes, aes(x, y, label = lab), size = 3.6, fontface = "bold", colour = INK) +
+    geom_label(data = leaves, aes(x, y - 0.25, label = lab, fill = spe), size = 3.1, label.size = 0.3,
+               colour = INK, label.r = unit(0.12, "lines")) +
+    scale_colour_manual(values = c(`TRUE` = BLUE, `FALSE` = MUTED), guide = "none") +
+    scale_linetype_manual(values = c(`TRUE` = "solid", `FALSE` = "22"), guide = "none") +
+    scale_linewidth_manual(values = c(`TRUE` = 1.2, `FALSE` = 0.5), guide = "none") +
+    scale_fill_manual(values = c(`TRUE` = "#eaf2fc", `FALSE` = "#f3f3f1"), guide = "none") +
+    coord_fixed(clip = "off") + theme_void() + labs(title = title) +
+    theme(plot.title = element_text(size = 10, colour = INK), plot.margin = margin(8, 12, 8, 12))
+}
+```
+
+```{r figure1}
+f1a <- tree(
+  nodes = data.frame(x = c(2.2, 1.0), y = c(3.4, 1.9), lab = c("А", "Б")),
+  edges = data.frame(x = c(2.2, 2.2, 1.0, 1.0), y = c(3.4, 3.4, 1.9, 1.9), xend = c(1.0, 3.4, 0.0, 2.0),
+                     yend = c(1.9, 1.9, 0.4, 0.4), lab = c("подкрепя Б", "оценява\nнезависимо", "връща\nуслугата", "не връща"),
+                     spe = c(FALSE, TRUE, FALSE, TRUE), side = c("l", "r", "l", "r")),
+  leaves = data.frame(x = c(3.4, 0.0, 2.0), y = c(1.9, 0.4, 0.4), lab = c("(0; 0)", "(2; 2)", "(−1; 3)"), spe = c(TRUE, FALSE, FALSE)),
+  title = "а) Размяна с известен край")
+
+ring <- data.frame(id = c("А", "Б", "А", "Б", "В"),
+                   x = c(0, 0, 2.6, 2.6 + 0.9 * cos(pi / 2 + 2 * pi / 3), 2.6 + 0.9 * cos(pi / 2 + 4 * pi / 3)),
+                   y = c(3.1, 1.3, 3.1, 2.2 + 0.9 * sin(pi / 2 + 2 * pi / 3), 2.2 + 0.9 * sin(pi / 2 + 4 * pi / 3)))
+arrows_df <- rbind(data.frame(x = 0, y = 3.1, xend = 0, yend = 1.3, col = BLUE),
+                   data.frame(x = 0, y = 1.3, xend = 0, yend = 3.1, col = BLUE),
+                   data.frame(x = ring$x[3:5], y = ring$y[3:5], xend = ring$x[c(4, 5, 3)], yend = ring$y[c(4, 5, 3)], col = ORANGE))
+shrink <- 0.3                                                # the arrows stop at the edge of the circles
+len <- sqrt((arrows_df$xend - arrows_df$x)^2 + (arrows_df$yend - arrows_df$y)^2)
+arrows_df <- arrows_df %>% mutate(dx = (xend - x) / len, dy = (yend - y) / len,
+                                  x = x + shrink * dx, y = y + shrink * dy, xend = xend - shrink * dx, yend = yend - shrink * dy)
+f1b <- ggplot() +
+  geom_curve(data = arrows_df, aes(x, y, xend = xend, yend = yend), colour = arrows_df$col, curvature = 0.25,
+             linewidth = 0.7, arrow = arrow(length = unit(0.12, "inches"), type = "closed")) +
+  geom_point(data = ring, aes(x, y), shape = 21, size = 9, fill = "white", colour = INK) +
+  geom_text(data = ring, aes(x, y, label = id), fontface = "bold", size = 3.5) +
+  annotate("text", x = c(0, 2.6), y = 0.55, size = 2.9, colour = MUTED, lineheight = 0.9,
+           label = c("двойка\nизмаменият наказва сам", "пръстен\nизмаменият не може да\nнакаже измамника")) +
+  coord_fixed(xlim = c(-1.2, 3.8), ylim = c(-0.1, 3.5), clip = "off") + theme_void() +
+  labs(title = "б) Двойка и пръстен") + theme(plot.title = element_text(size = 10, colour = INK))
+
+side_by_side("4_output/figures/figure1_exchange.png", f1a, f1b, 9.2, 3.9, c(1.45, 1))
+knitr::include_graphics("4_output/figures/figure1_exchange.png")
+```
+
+```{r figure2}
+v <- 3; kappa <- 1; d <- 2; ell <- 1; w3 <- 1.5             # value of a position, cost of support, value and cost of loyalty, own value at the top
+accR <- c(0, 1, 2); accK <- c(0, 2, 4)                       # payoffs collected before each step on the equilibrium path
+nodes <- data.frame(x = c(0, 1.6, 3.8, 5.4, 7.6, 9.2), y = 2.6, lab = rep(c("Р", "К"), 3))
+edges <- rbind(
+  data.frame(x = nodes$x[c(1, 3, 5)], y = 2.6, xend = nodes$x[c(2, 4, 6)], yend = 2.6, lab = "", spe = TRUE, side = "l"),
+  data.frame(x = nodes$x[c(2, 4)], y = 2.6, xend = nodes$x[c(3, 5)], yend = 2.6, lab = "", spe = TRUE, side = "l"),
+  data.frame(x = 9.2, y = 2.6, xend = 10.8, yend = 2.6, lab = "", spe = FALSE, side = "l"),
+  data.frame(x = nodes$x[c(1, 3, 5)], y = 2.6, xend = nodes$x[c(1, 3, 5)], yend = 1.05, lab = "", spe = FALSE, side = "l"),
+  data.frame(x = nodes$x[c(2, 4, 6)], y = 2.6, xend = nodes$x[c(2, 4, 6)], yend = 1.05, lab = "", spe = c(FALSE, FALSE, TRUE), side = "r"))
+leaves <- data.frame(x = c(nodes$x[c(1, 3, 5)], nodes$x[c(2, 4, 6)], 11.1), y = c(rep(1.05, 6), 2.95),
+                     lab = c(pay(accR, accK), pay(accR - kappa + c(0, 0, w3), accK + v), pay(accR[3] - kappa + w3 + d, accK[3] + v - ell)),
+                     spe = c(rep(FALSE, 5), TRUE, FALSE))
+f2 <- tree(nodes, edges, leaves) +
+  annotate("text", x = c(0.8, 4.6, 8.4), y = 3.25, label = c("гл. асистент", "доцент", "професор"), size = 3.1, colour = INK) +
+  annotate("text", x = c(0.8, 4.6, 8.4, 2.7, 6.5), y = 2.78, size = 2.8, colour = BLUE, label = c(rep("подкрепя", 3), "лоялен", "лоялен")) +
+  annotate("text", x = 10.0, y = 2.78, label = "лоялен", size = 2.8, colour = MUTED) +
+  annotate("text", x = nodes$x[c(1, 3, 5)] - 0.12, y = 1.8, label = "блокира", hjust = 1, size = 2.8, colour = MUTED) +
+  annotate("text", x = nodes$x[c(2, 4, 6)] + 0.12, y = 1.8, label = "независим", hjust = 0, size = 2.8, colour = c(MUTED, MUTED, BLUE))
+ggsave("4_output/figures/figure2_ladder.png", f2, width = 9.6, height = 3.4, dpi = 220, bg = "white")
+knitr::include_graphics("4_output/figures/figure2_ladder.png")
+```
+
+```{r figure3}
+f3 <- tree(
+  nodes = data.frame(x = c(3.0, 1.3, 4.7), y = c(3.2, 1.7, 1.7), lab = c("К", "Ж", "Ж")),
+  edges = data.frame(x = c(3, 3, 1.3, 1.3, 4.7, 4.7), y = c(3.2, 3.2, 1.7, 1.7, 1.7, 1.7),
+                     xend = c(1.3, 4.7, 0.5, 2.1, 3.9, 5.5), yend = c(1.7, 1.7, 0.25, 0.25, 0.25, 0.25),
+                     lab = c("сериозно изследване\n(скъпо, бавно)", "бързи текстове\nточно до прага", "приема", "отхвърля", "приема", "отхвърля"),
+                     spe = c(FALSE, TRUE, FALSE, FALSE, TRUE, FALSE), side = c("l", "r", "l", "r", "l", "r")),
+  leaves = data.frame(x = c(0.5, 2.1, 3.9, 5.5), y = 0.25, lab = c("(5; 1)", "(−5; −1)", "(9; 1)", "(−1; −2)"), spe = c(FALSE, FALSE, TRUE, FALSE))) +
+  annotate("text", x = 6.4, y = 3.0, hjust = 0, vjust = 1, size = 2.9, colour = MUTED, lineheight = 0.95,
+           label = "Журито проверява само\nминималните изисквания.\nОтхвърляне на кандидат,\nкойто ги покрива, носи\nобжалване и конфликт.") +
+  coord_fixed(xlim = c(-0.4, 9), clip = "off")
+ggsave("4_output/figures/figure3_threshold.png", f3, width = 8.6, height = 3.6, dpi = 220, bg = "white")
+knitr::include_graphics("4_output/figures/figure3_threshold.png")
+```
+
+```{r figure4}
+ban <- function(title, inv, notinv, spe_inv) tree(
+  nodes = data.frame(x = 2, y = 2.4, lab = "Ф"),
+  edges = data.frame(x = 2, y = 2.4, xend = c(0.9, 3.1), yend = 0.9, lab = c("инвестира\nв докторанта", "не\nинвестира"),
+                     spe = c(spe_inv, !spe_inv), side = c("l", "r")),
+  leaves = data.frame(x = c(0.9, 3.1), y = 0.9, lab = c(inv, notinv), spe = c(spe_inv, !spe_inv)), title = title) +
+  coord_fixed(xlim = c(-0.6, 4.6), ylim = c(0.2, 3), clip = "off")
+side_by_side("4_output/figures/figure4_ban.png",
+             ban("а) Собствените докторанти могат да останат", "(2; 0)", "(1; 0)", TRUE),
+             ban("б) Забрана, всички напускат", "(−1; 4)", "(0; 1)", FALSE), 9.0, 3.1)
+knitr::include_graphics("4_output/figures/figure4_ban.png")
+```
+
+# 5.1 How inbred Sofia University is (Figure 5)
+
+The share of internal staff is the mean of each measure over the people for whom it is known.
+
+```{r inbreeding}
+by_faculty <- P %>%
+  group_by(faculty) %>%
+  summarise(strict = 100 * mean(inbred_strict, na.rm = TRUE), n = sum(!is.na(inbred_strict)),
+            same_faculty = 100 * mean(inbred_fac, na.rm = TRUE),
+            silver_cord = 100 * mean(inbred_cord, na.rm = TRUE), n_silver_cord = sum(!is.na(inbred_cord))) %>%
+  arrange(desc(strict))
+large <- by_faculty %>% filter(n >= 18)
+print(as.data.frame(large), digits = 3)
+write.csv(by_faculty, "4_output/tables/inbreeding_by_faculty.csv", row.names = FALSE, fileEncoding = "UTF-8")
+
+check("5.1", "doctorate from SU, %", 78.8, 100 * mean(P$inbred_strict, na.rm = TRUE), 1)
+check("5.1", "doctorate from the same faculty, %", 71.4, 100 * mean(P$inbred_fac, na.rm = TRUE), 1)
+check("5.1", "silver cord, %", 54.5, 100 * mean(P$inbred_cord, na.rm = TRUE), 1)
+check("5.1", "faculties with 100%", 2, sum(large$strict == 100))
+check("5.1", "other faculties with 90% or more", 5, sum(large$strict >= 90 & large$strict < 100))
+check("5.1", "Faculty of Economics, %", 69, large$strict[grepl("Стопански", large$faculty)])
+check("5.1", "Faculty of Mathematics and Informatics, %", 60, large$strict[grepl("математика", large$faculty)])
+check("5.1", "Faculty of Medicine, %", 28, large$strict[grepl("Медицински", large$faculty)])
+```
+
+```{r figure5}
+f5d <- large %>%
+  mutate(lab = trimws(gsub("Факултет по |факултет", "", faculty)),
+         lab = paste0(toupper(substr(lab, 1, 1)), substr(lab, 2, nchar(lab))),
+         lab = reorder(lab, strict), feba = grepl("Стопански", faculty))
+f5 <- ggplot(f5d, aes(strict, lab, fill = feba)) +
+  geom_col(width = 0.62) +
+  geom_text(aes(label = paste0(round(strict), "%  (n=", n, ")")), hjust = -0.08, size = 2.8, colour = INK) +
+  scale_fill_manual(values = c(`FALSE` = BLUE, `TRUE` = ORANGE), guide = "none") +
+  scale_x_continuous(limits = c(0, 118), breaks = c(0, 25, 50, 75, 100), expand = c(0, 0)) +
+  labs(x = "Дял на преподавателите с докторска степен от СУ, %", y = NULL) +
+  theme_minimal(base_size = 9) + theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank())
+ggsave("4_output/figures/figure5_faculties.png", f5, width = 7.6, height = 4.6, dpi = 220, bg = "white")
+knitr::include_graphics("4_output/figures/figure5_faculties.png")
+```
+
+# 5.2 Appointments before the doctorate and fast docents (Table 1)
+
+A person is counted as hired before the doctorate when the first SU appointment is earlier than the degree. People who work at SU without a doctorate were certainly hired before one, so they are added in the second share.
+
+```{r before-phd}
+with_phd <- P %>% filter(!is.na(gap_days))
+H <- P %>% filter(!is.na(first_su)) %>% mutate(before = (!is.na(gap_days) & gap_days < 0) | is.na(phd_date))
+no_phd <- H %>% filter(is.na(phd_date))
+table(no_phd$cur_rank)
+
+check("5.2", "hired before the doctorate, staff with a degree, %", 37.4, 100 * mean(with_phd$gap_days < 0), 1)
+check("5.2", "staff without a recorded degree", 179, nrow(no_phd))
+check("5.2", "of these, assistants", 167, sum(no_phd$cur_rank == "Асистент"))
+check("5.2", "hired before the doctorate, all staff, %", 44.1, 100 * mean(H$before), 1)
+```
+
+## Table 1
+
+The first column groups people by the year of their first SU appointment. The other two columns group docents by the year of their appointment and measure the time since the doctorate.
+
+```{r table1}
+period <- function(year) cut(year, c(1900, 2009, 2017, 2100), labels = c("до 2009", "2010 до 2017", "от 2018"))
+
+t1a <- H %>%
+  mutate(period = period(as.numeric(format(first_su, "%Y")))) %>%
+  group_by(period) %>%
+  summarise(before_phd = 100 * mean(before), n = n())
+
+docents <- su_pos %>%
+  filter(Rank_or_Degree == "Доцент") %>%
+  arrange(start) %>%
+  distinct(NACID_URL, .keep_all = TRUE) %>%
+  inner_join(P %>% select(NACID_URL, phd_date), by = "NACID_URL") %>%
+  mutate(years = as.numeric(start - phd_date) / 365.25, period = period(as.numeric(format(start, "%Y"))))
+t1b <- docents %>%
+  filter(!is.na(period)) %>%
+  group_by(period) %>%
+  summarise(n_docents = n(), within_2 = sum(years >= 0 & years < 2, na.rm = TRUE), share_within_2 = 100 * within_2 / n_docents,
+            within_1 = sum(years >= 0 & years < 1, na.rm = TRUE), median_years = median(years, na.rm = TRUE))
+
+table1 <- as.data.frame(left_join(t1a, t1b, by = "period"))
+print(table1, digits = 3)
+write.csv(table1, "4_output/tables/table1_timing.csv", row.names = FALSE, fileEncoding = "UTF-8")
+
+for (r in 1:3) {
+  p <- c("up to 2009", "2010 to 2017", "from 2018")[r]
+  check("Table 1", paste("hired before the doctorate, %,", p), c(66.3, 24.5, 43.3)[r], table1$before_phd[r], 1)
+  check("Table 1", paste("first appointments,", p), c(520, 571, 584)[r], table1$n[r])
+  check("Table 1", paste("docents within two years,", p), c(0, 25, 6)[r], table1$within_2[r])
+  check("Table 1", paste("docents,", p), c(85, 313, 348)[r], table1$n_docents[r])
+  check("Table 1", paste("docents within two years, %,", p), c(0, 8.0, 1.7)[r], table1$share_within_2[r], 1)
+  check("Table 1", paste("median years to docent,", p), c(7.5, 7.1, 9.0)[r], table1$median_years[r], 1)
+}
+check("5.2", "docents within one year, 2010 to 2017", 7, table1$within_1[2])
+```
+
+## The 2010 reform
+
+The change is estimated with a linear probability model with a separate intercept for each faculty,
+
+$$\text{before}_i = \alpha + \beta\,\text{Post}_i + \gamma_{f(i)} + \varepsilon_i ,$$
+
+where $\text{Post}_i$ is 1 for doctorates from 2010 onwards. Standard errors are clustered by faculty.
+
+```{r reform-ols}
+W %>% group_by(post) %>% summarise(n = n(), before = 100 * mean(before))
+
+reform <- lm(before ~ post + factor(faculty), data = W)
+reform_ct <- coeftest(reform, vcov = vcovCL(reform, cluster = ~faculty, type = "HC1"))
+summary(reform)
+reform_ct
+
+check("5.2", "hired before the doctorate, cohorts 2000 to 2009, %", 51.8, 100 * mean(W$before[!W$post]), 1)
+check("5.2", "hired before the doctorate, cohorts 2010 to 2019, %", 43.2, 100 * mean(W$before[W$post]), 1)
+check("5.2", "effect of the reform, percentage points", -10.1, 100 * reform_ct["postTRUE", 1], 1)
+check("5.2", "standard error, percentage points", 3.5, 100 * reform_ct["postTRUE", 2], 1)
+```
+
+Among people hired after the doctorate the speed of hiring is compared with a Cox model stratified by faculty.
+
+```{r reform-cox}
+Q <- W %>% filter(delay >= 0) %>% mutate(time = delay + 1 / 365, hired = 1)
+cox <- coxph(Surv(time, hired) ~ post + strata(faculty), data = Q)
+summary(cox)
+
+check("5.2", "hazard ratio after the reform", 0.99, summary(cox)$conf.int[1, 1], 2)
+check("5.2", "hazard ratio, lower bound", 0.78, summary(cox)$conf.int[1, 3], 2)
+check("5.2", "hazard ratio, upper bound", 1.26, summary(cox)$conf.int[1, 4], 2)
+```
+
+# 5.3 Sponsorship along the ladder (Figure 6)
+
+The shares of appointment juries with the candidate's own advisor and with a repeat evaluator were computed in section 3.3. The presence of the advisor on the doctoral jury itself is counted here by the year of the defence.
+
+```{r advisor-on-doctoral-jury}
+phd_events <- ev %>%
+  filter(Section == "Degree", Rank_or_Degree == 'ОНС "доктор"', Institution == SU) %>%
+  mutate(year = as.numeric(format(coalesce(def_date, date), "%Y")))
+advisors <- jl %>% filter(Role == "Advisor", !Is_Consultant) %>% distinct(eid, Person_ID)
+jurors   <- jl %>% filter(Role != "Advisor") %>% distinct(eid, Person_ID)
+hits     <- inner_join(advisors, jurors, by = c("eid", "Person_ID")) %>% distinct(eid)
+
+doctoral <- phd_events %>%
+  filter(eid %in% advisors$eid, eid %in% jurors$eid) %>%
+  mutate(hit = eid %in% hits$eid, period = cut(year, c(2009, 2012, 2015, 2018, 2021, 2026))) %>%
+  filter(!is.na(period)) %>%
+  group_by(period) %>%
+  summarise(advisor_on_jury = 100 * mean(hit), n = n())
+doctoral
+write.csv(doctoral, "4_output/tables/advisor_on_doctoral_jury.csv", row.names = FALSE)
+
+check("5.3", "advisor on the doctoral jury up to 2021, lowest period, %", 87, min(doctoral$advisor_on_jury[1:4]))
+check("5.3", "advisor on the doctoral jury up to 2021, highest period, %", 97, max(doctoral$advisor_on_jury[1:4]))
+check("5.3", "advisor on the doctoral jury from 2022, %", 30, doctoral$advisor_on_jury[5])
+```
+
+```{r figure6}
+r <- main$result
+k6 <- c("advisor_chief_assistant", "advisor_docent", "advisor_professor", "repeat_evaluator")
+l6 <- c("ръководител\nгл. асистент", "ръководител\nдоцент", "ръководител\nпрофесор", "повторен\nоценител")
+f6a_d <- data.frame(x = factor(l6, levels = l6), 100 * r[k6, c("observed", "expected", "low", "high")])
+f6a <- ggplot(f6a_d, aes(x)) +
+  geom_col(aes(y = observed, fill = "наблюдавано"), width = 0.36, position = position_nudge(x = -0.19)) +
+  geom_col(aes(y = expected, fill = "случайно жури"), width = 0.36, position = position_nudge(x = 0.19)) +
+  geom_errorbar(aes(ymin = low, ymax = high), width = 0.08, colour = MUTED, position = position_nudge(x = 0.19)) +
+  geom_text(aes(y = observed + 2, label = paste0(round(observed), "%")), size = 2.8, position = position_nudge(x = -0.19)) +
+  scale_fill_manual(values = c("наблюдавано" = BLUE, "случайно жури" = GREY), name = NULL) +
+  scale_y_continuous(limits = c(0, 84), expand = c(0, 0)) +
+  labs(x = NULL, y = "Дял на журитата, %", title = "а) Ръководители и повторни оценители") +
+  theme_minimal(base_size = 9) +
+  theme(legend.position = c(0.32, 0.95), legend.direction = "horizontal", legend.key.size = unit(0.35, "cm"),
+        panel.grid.major.x = element_blank(), panel.grid.minor = element_blank(), plot.title = element_text(size = 9.5))
+
+k6b <- c("mutual_pairs", "rings_of_three", "hierarchical_triads")
+l6b <- c("взаимни\nдвойки", "пръстени\nот трима", "йерархични\nтриади")
+f6b_d <- data.frame(x = factor(l6b, levels = l6b), ratio = r[k6b, "ratio"],
+                    low = r[k6b, "low"] / r[k6b, "expected"], high = r[k6b, "high"] / r[k6b, "expected"])
+f6b <- ggplot(f6b_d, aes(x)) +
+  geom_hline(yintercept = 1, linetype = "33", colour = MUTED) +
+  geom_linerange(aes(ymin = low, ymax = high), linewidth = 5, colour = GREY) +
+  geom_point(aes(y = ratio, colour = ratio < 1), size = 3) +
+  geom_text(aes(y = ratio, label = paste0(dec(ratio, 1), "×")), nudge_x = 0.22, size = 2.9) +
+  scale_colour_manual(values = c(`FALSE` = BLUE, `TRUE` = ORANGE), guide = "none") +
+  scale_y_continuous(limits = c(0, 2.4), labels = function(x) dec(x, 1)) +
+  labs(x = NULL, y = "Наблюдавано / очаквано", title = "б) Мрежови мотиви спрямо случайния модел") +
+  theme_minimal(base_size = 9) +
+  theme(panel.grid.major.x = element_blank(), panel.grid.minor = element_blank(), plot.title = element_text(size = 9.5))
+
+side_by_side("4_output/figures/figure6_juries.png", f6a, f6b, 9.4, 3.6, c(1.25, 1))
+knitr::include_graphics("4_output/figures/figure6_juries.png")
+```
+
+# 5.4 Exchange between colleagues and the absence of rings
+
+An arrow runs from an evaluator to a candidate when both are SU academics. A mutual pair is a direct exchange, a ring of three is an exchange repaid by a third person, and a hierarchical triad is a senior person who evaluates two people, one of whom evaluates the other.
+
+```{r motifs}
+round(main$result[k6b, ], 2)
+
+check("5.4", "mutual pairs, lower bound of chance", 35, r["mutual_pairs", "low"])
+check("5.4", "mutual pairs, upper bound of chance", 59, r["mutual_pairs", "high"])
+check("5.4", "mutual pairs against chance", 1.9, r["mutual_pairs", "ratio"], 1)
+check("5.4", "rings of three, lower bound of chance", 43, r["rings_of_three", "low"])
+check("5.4", "rings of three, upper bound of chance", 74, r["rings_of_three", "high"])
+check("5.4", "rings of three against chance", 0.5, r["rings_of_three", "ratio"], 1)
+check("5.4", "hierarchical triads, lower bound of chance", 1039, r["hierarchical_triads", "low"])
+check("5.4", "hierarchical triads, upper bound of chance", 1225, r["hierarchical_triads", "high"])
+check("5.4", "hierarchical triads against chance", 1.5, r["hierarchical_triads", "ratio"], 1)
+```
+
+# 5.5 Scientometrics as a threshold (Figure 7, Table 3)
+
+## Declared points
+
+```{r points}
+pts    <- ev %>% filter(!is.na(Total_Points), Total_Points > 0)
+doctor <- pts$Total_Points[pts$Rank_or_Degree == 'ОНС "доктор"']
+docent <- pts$Total_Points[pts$Rank_or_Degree == "Доцент" & pts$Section != "Degree"]
+summary(doctor)
+summary(docent)
+
+# which fields are behind the docents below 400 points
+sort(table((pts %>% filter(Rank_or_Degree == "Доцент", Section != "Degree", Total_Points < 400))$Field), decreasing = TRUE)
+
+check("5.5", "doctorates with declared points", 1059, length(doctor))
+check("5.5", "doctorates with 80 to 89 points, %", 71.1, 100 * mean(doctor >= 80 & doctor < 90), 1)
+check("5.5", "median points of a doctorate", 80, median(doctor))
+check("5.5", "docents with declared points", 668, length(docent))
+check("5.5", "docents with 400 to 439 points, %", 61.2, 100 * mean(docent >= 400 & docent < 440), 1)
+```
+
+```{r figure7}
+points_plot <- function(x, width, threshold, lab, title, cap) ggplot(data.frame(x = pmin(x, cap)), aes(x)) +
+  geom_histogram(binwidth = width, boundary = 0, closed = "left", fill = BLUE, colour = "white", linewidth = 0.2) +
+  geom_vline(xintercept = threshold, colour = ORANGE, linewidth = 0.8) +
+  annotate("text", x = threshold * 0.96, y = Inf, vjust = 1.5, hjust = 1, label = lab, colour = ORANGE, size = 3) +
+  labs(x = "Декларирани точки", y = "Брой", title = title) +
+  theme_minimal(base_size = 9) +
+  theme(panel.grid.minor = element_blank(), panel.grid.major.x = element_blank(), plot.title = element_text(size = 9.5))
+side_by_side("4_output/figures/figure7_points.png",
+             points_plot(doctor, 5, 80, "праг 80 т.", paste0("а) Докторска степен (n=", length(doctor), ")"), 200),
+             points_plot(docent, 25, 400, "праг 400 т.", paste0("б) Доцент (n=", length(docent), ")"), 1200), 9.2, 3.3)
+knitr::include_graphics("4_output/figures/figure7_points.png")
+```
+
+## Table 3, publications at the Faculty of Economics
+
+The outcome is $\ln(1 + \text{publications})$. The controls are added one at a time, and the full model is
+
+$$\ln(1 + \text{Pubs}_i) = \alpha + \beta\,\text{Internal}_i + \sum_r \theta_r\,\text{Rank}_{ri} + \delta_{d(i)} + \lambda'\,\text{Collab}_i + \varepsilon_i .$$
+
+Standard errors are robust to unequal variances (HC1), and the p-values use the t distribution.
+
+```{r table3}
+m1 <- lm(log_pubs ~ AI, data = f)
+m2 <- lm(log_pubs ~ AI + title, data = f)
+m3 <- lm(log_pubs ~ AI + title + department, data = f)
+m4 <- lm(log_pubs ~ AI + title + department + International_collaboration + Only_national_collab + Only_institutional_collaboration, data = f)
+m5 <- lm(log_pubs ~ AI_corr + title + department + International_collaboration + Only_national_collab + Only_institutional_collaboration, data = f)
+
+ct1 <- coeftest(m1, vcov = vcovHC(m1, type = "HC1"))
+ct2 <- coeftest(m2, vcov = vcovHC(m2, type = "HC1"))
+ct3 <- coeftest(m3, vcov = vcovHC(m3, type = "HC1"))
+ct4 <- coeftest(m4, vcov = vcovHC(m4, type = "HC1"))
+ct5 <- coeftest(m5, vcov = vcovHC(m5, type = "HC1"))
+
+stargazer(m1, m2, m3, m4, m5, type = "text", title = "Table 3. Scopus publications and internal origin, HC1 standard errors",
+          se = list(ct1[, 2], ct2[, 2], ct3[, 2], ct4[, 2], ct5[, 2]),
+          p = list(ct1[, 4], ct2[, 4], ct3[, 4], ct4[, 4], ct5[, 4]),
+          dep.var.labels = "ln(1 + publications)", star.cutoffs = c(0.1, 0.05, 0.01), digits = 3,
+          out = "4_output/tables/table3_feba.txt")
+```
+
+```{r table3-check}
+m3_numbers <- data.frame(
+  row = c("AI", "AI", "AI", "AI", "AI_corr", rep("titlechief_assistant", 4), rep("titledocent", 4), rep("titleprofessor", 4)),
+  model = c(1, 2, 3, 4, 5, rep(2:5, 3)),
+  b  = c(-0.691, -0.045, -0.101, -0.278, -0.183, 0.972, 0.673, 0.399, 0.407, 1.326, 0.932, 0.375, 0.400, 2.295, 2.017, 1.121, 1.213),
+  se = c(0.264, 0.263, 0.222, 0.220, 0.192, 0.274, 0.294, 0.221, 0.221, 0.270, 0.250, 0.197, 0.194, 0.315, 0.287, 0.355, 0.323))
+cts <- list(ct1, ct2, ct3, ct4, ct5)
+for (i in 1:nrow(m3_numbers)) {
+  x <- m3_numbers[i, ]
+  check("Table 3", paste0(x$row, ", model ", x$model, ", coefficient"), x$b, cts[[x$model]][x$row, 1], 3)
+  check("Table 3", paste0(x$row, ", model ", x$model, ", standard error"), x$se, cts[[x$model]][x$row, 2], 3)
+}
+r2 <- c(summary(m1)$r.squared, summary(m2)$r.squared, summary(m3)$r.squared, summary(m4)$r.squared, summary(m5)$r.squared)
+for (i in 1:5) check("Table 3", paste0("R squared, model ", i), c(0.080, 0.350, 0.549, 0.718, 0.713)[i], r2[i], 3)
+check("5.5", "raw gap in publications of internal staff, %", -50, 100 * (exp(coef(m1)["AI"]) - 1))
+```
+
+## Who is internal
+
+The probability of being internal is modelled with a logit. `fast` is 1 for people hired before the defence or within a year after it.
+
+```{r logit}
+logit <- glm(AI ~ log_pubs + fast + title + department, family = binomial, data = f)
+logit_ct <- coeftest(logit, vcov = vcovHC(logit, type = "HC1"))
+summary(logit)
+logit_ct
+
+check("5.5", "logit, hired before or within a year, coefficient", 2.15, logit_ct["fast", 1], 2)
+check("5.5", "logit, hired before or within a year, standard error", 0.64, logit_ct["fast", 2], 2)
+```
+
+# 5.6 A university without internal appointments (Figure 8, Table 4)
+
+## First positions and publications of the graduates
+
+```{r placements}
+place <- g$first_placement
+cat_share <- 100 * prop.table(table(g$category))
+round(cat_share, 1)
+
+check("5.6", "first position at the University of Mannheim", 0, sum(grepl("University of Mannheim|Universität Mannheim", place, ignore.case = TRUE)))
+check("5.6", "first position at ZEW", 6, sum(grepl("ZEW|European Economic Research", place)))
+check("5.6", "academia, %", 50.5, cat_share["Academia"], 1)
+check("5.6", "central banks and public institutions, %", 20.4, cat_share["Central bank / public"], 1)
+check("5.6", "research institutes, %", 10.8, cat_share["Research institute"], 1)
+check("5.6", "private sector, %", 18.3, cat_share["Other private / consulting"] + cat_share["Private finance"], 1)
+```
+
+The kinds of positions are read from the text of the placement. Two placements name both a postdoc and an assistant professor position, and they are counted in both groups.
+
+```{r positions-kind}
+postdoc      <- grepl("postdoc", place, ignore.case = TRUE)
+tenure_track <- grepl("assistant professor|junior professor|tenure track", place, ignore.case = TRUE)
+in_usa       <- grepl("Princeton|Cornell|Boston College|Texas", place)
+table(postdoc, tenure_track)
+place[in_usa]
+
+check("5.6", "postdoc positions", 37, sum(postdoc))
+check("5.6", "tenure track or junior professor positions", 20, sum(tenure_track))
+check("5.6", "first positions at an institution in the USA", 5, sum(in_usa))
+```
+
+Journal articles are counted once per graduate, and an article counts as written after the doctorate when its year is later than the year of graduation.
+
+```{r articles}
+old <- g %>% filter(cohort <= 2021)
+articles <- works %>%
+  inner_join(g %>% select(name, cohort, merged_profile), by = c("grad_name" = "name")) %>%
+  filter(!merged_profile, source_type == "journal", type == "article") %>%
+  distinct(grad_name, title, .keep_all = TRUE) %>%
+  mutate(after = year > cohort)
+
+check("5.6", "cohorts 2018 to 2021 with a top article, %", 47, 100 * mean(coalesce(old$top5, 0) + coalesce(old$top_field, 0) > 0))
+check("5.6", "cohorts 2018 to 2021 without a journal article, %", 29, 100 * mean(coalesce(old$journal_articles, 0) == 0))
+check("5.6", "journal articles", 182, nrow(articles))
+check("5.6", "articles published after the defence, %", 74.2, 100 * mean(articles$after), 1)
+check("5.6", "top articles published after the defence, %", 79, 100 * mean(articles$after[articles$tier != "other"]))
+```
+
+## Flows of the programme
+
+The number of people who leave without a degree is reported only as fewer than ten a year. The total is recovered from the balance of the stock. If $L_t$ is the number of running doctorates, $N_t$ of new and $G_t$ of finished ones, the number of leavers $D_t$ follows from $L_t = L_{t-1} - G_{t-1} - D_{t-1} + N_t$.
+
+```{r flows}
+n <- nrow(flows)
+flows$left <- c(flows$running[-n] - flows$completed[-n] + flows$new_entrants[-1] - flows$running[-1], NA)
+flows
+
+leavers    <- sum(flows$left, na.rm = TRUE)
+graduates  <- sum(flows$completed[-n])
+completion <- graduates / (graduates + leavers)
+
+check("5.6", "new entrants per year", 17.3, mean(flows$new_entrants), 1)
+check("5.6", "degrees per year", 11.8, mean(flows$completed), 1)
+check("5.6", "running doctorates in 2012", 80, flows$running[1])
+check("5.6", "running doctorates in 2025", 104, flows$running[n])
+check("5.6", "average number of running doctorates", 93.5, mean(flows$running), 1)
+check("5.6", "left without a degree, 2012 to 2024", 49, leavers)
+check("5.6", "probability of completion, %", 74.3, 100 * completion, 1)
+check("4.4", "left without a degree, %", 25.7, 100 * (1 - completion), 1)
+check("5.6", "years with ten or more leavers", 0, sum(flows$left >= 10, na.rm = TRUE))
+```
+
+The average stay follows from the law of Little (1961) as the stock divided by the flow. Measured by the entries it is the lower bound and measured by the exits the upper bound. People who leave are assumed to stay for two years, and the time of those who finish is recovered from the average of the two groups. The same two assumptions give the stock that would be observed if everybody finished in five years.
+
+```{r durations}
+stay  <- c(entries = mean(flows$running) / mean(flows$new_entrants), exits = mean(flows$running) / ((graduates + leavers) / (n - 1)))
+years <- (stay - (1 - completion) * 2) / completion
+five_year_stock <- mean(flows$new_entrants) * (completion * 5 + (1 - completion) * 2)
+stay
+years
+five_year_stock
+
+check("5.6", "years to the degree, lower bound", 6.6, years["entries"], 1)
+check("5.6", "years to the degree, upper bound", 7.9, years["exits"], 1)
+check("5.6", "running doctorates beyond five years", 20, mean(flows$running) - five_year_stock)
+check("Figure 8", "stock expected with a five year programme", 73, five_year_stock)
+```
+
+```{r figure8}
+axis_years <- c(2012, 2015, 2018, 2021, 2024)
+clean <- theme_minimal(base_size = 9) +
+  theme(panel.grid.minor = element_blank(), panel.grid.major.x = element_blank(), plot.title = element_text(size = 9.5))
+f8a <- ggplot(flows, aes(year, running)) +
+  geom_hline(yintercept = five_year_stock, linetype = "42", colour = MUTED, linewidth = 0.7) +
+  geom_line(colour = BLUE, linewidth = 1.1) + geom_point(shape = 21, size = 2.4, fill = BLUE, colour = "white") +
+  geom_text(data = flows[c(1, n), ], aes(label = running), vjust = -1.1, size = 2.9, colour = INK) +
+  annotate("text", x = 2018.7, y = 65.5, label = paste0("очаквани при петгодишен срок (", round(five_year_stock), ")"), size = 2.8, colour = MUTED) +
+  scale_y_continuous(limits = c(0, 120), breaks = seq(0, 120, 20)) + scale_x_continuous(breaks = axis_years) +
+  labs(x = NULL, y = "Брой докторанти", title = "а) Текущи докторанти") + clean
+both <- rbind(data.frame(year = flows$year, count = flows$new_entrants, series = "новоприети"),
+              data.frame(year = flows$year, count = flows$completed, series = "завършили"))
+both$series <- factor(both$series, levels = c("новоприети", "завършили"))
+f8b <- ggplot(both, aes(year, count, colour = series, fill = series)) +
+  geom_line(linewidth = 1.1) + geom_point(shape = 21, size = 2.4, colour = "white") +
+  annotate("text", x = c(2012.6, 2025), y = c(27, 24.6), label = c("27", "23"), size = 2.9, colour = INK) +
+  scale_colour_manual(values = c("новоприети" = GREY, "завършили" = BLUE), name = NULL) +
+  scale_fill_manual(values = c("новоприети" = GREY, "завършили" = BLUE), name = NULL) +
+  scale_y_continuous(limits = c(0, 30), breaks = seq(0, 30, 5)) + scale_x_continuous(breaks = axis_years) +
+  labs(x = NULL, y = NULL, title = "б) Новоприети и завършили") + clean +
+  theme(legend.position = c(0.64, 0.96), legend.direction = "horizontal", legend.key.size = unit(0.45, "cm"))
+side_by_side("4_output/figures/figure8_cdse_flows.png", f8a, f8b, 7.8, 3.45)
+knitr::include_graphics("4_output/figures/figure8_cdse_flows.png")
+```
+
+## Table 4, outcomes of one admitted student
+
+Four shares are combined. The first is the probability of completion. The second is the coverage of the placement list, i.e. listed graduates divided by degrees between 2018 and 2025. The third and the fourth are the shares of graduates with a top article and with no journal article in the cohorts from 2018 to 2021. The share with a top five article is taken from all cohorts. People who leave and graduates missing from the list are assumed to have published nothing. Each share is drawn 400,000 times from its Beta distribution, and the mean and the 90% interval of the draws are reported.
+
+```{r table4}
+top_any   <- coalesce(g$top5, 0) + coalesce(g$top_field, 0) > 0
+listed    <- sum(g$cohort <= 2025)
+degrees   <- sum(flows$completed[flows$year >= 2018])
+old_top   <- sum(top_any[g$cohort <= 2021])
+old_none  <- sum(coalesce(g$journal_articles, 0)[g$cohort <= 2021] == 0)
+old_n     <- sum(g$cohort <= 2021)
+top5_n    <- sum(coalesce(g$top5, 0) > 0)
+
+set.seed(2026)
+draws <- 400000
+s    <- rbeta(draws, graduates + 0.5, leavers + 0.5)
+cov  <- rbeta(draws, listed + 0.5, degrees - listed + 0.5)
+top  <- rbeta(draws, old_top + 0.5, old_n - old_top + 0.5)
+none <- rbeta(draws, old_none + 0.5, old_n - old_none + 0.5)
+t5   <- rbeta(draws, top5_n + 0.5, nrow(g) - top5_n + 0.5)
+t5   <- pmin(t5, top)                         # a top five article is also a top article
+none <- pmin(none, 1 - top)                   # the two shares cannot exceed one together
+
+outcome <- cbind(
+  "leaves without a degree"                  = 1 - s,
+  "finishes without a journal article"       = s * (1 - cov) + s * cov * none,
+  "finishes with articles outside the top"   = s * cov * (1 - top - none),
+  "finishes with a top field article"        = s * cov * (top - t5),
+  "finishes with a top five article"         = s * cov * t5,
+  "finishes with a degree (total)"           = s,
+  "publishes a top article (total)"          = s * cov * top,
+  "finishes without a top article (total)"   = s - s * cov * top,
+  "publishes no journal article (total)"     = 1 - s + s * (1 - cov) + s * cov * none)
+table4 <- data.frame(probability = colMeans(outcome), low = apply(outcome, 2, quantile, 0.05), high = apply(outcome, 2, quantile, 0.95))
+round(table4, 3)
+write.csv(round(table4, 4), "4_output/tables/table4_cdse_outcomes.csv")
+
+manuscript4 <- data.frame(p    = c(0.258, 0.297, 0.146, 0.256, 0.044, 0.742, 0.299, 0.443, 0.555),
+                          low  = c(0.208, 0.217, 0.032, 0.167, 0.020, 0.689, 0.214, 0.353, 0.470),
+                          high = c(0.311, 0.382, 0.256, 0.347, 0.074, 0.792, 0.388, 0.533, 0.641))
+for (i in 1:9) {
+  check("Table 4", paste(rownames(table4)[i], "probability", sep = ", "), manuscript4$p[i], table4$probability[i], 3, tolerance = 0.001)
+  check("Table 4", paste(rownames(table4)[i], "lower bound", sep = ", "), manuscript4$low[i], table4$low[i], 3, tolerance = 0.001)
+  check("Table 4", paste(rownames(table4)[i], "upper bound", sep = ", "), manuscript4$high[i], table4$high[i], 3, tolerance = 0.001)
+}
+
+student_years <- sum(flows$running[flows$year >= 2018])
+check("5.6", "student years per top five author", 130, student_years / top5_n, -1)
+check("5.6", "student years per graduate with a top article", 25, student_years / sum(top_any))
+check("5.6", "graduates missing from the placement list, %", 15, 100 * (1 - listed / degrees))
+```
+
+# 5.7 Horizontal patronage, the IZA network
+
+The full analysis of the network is found in the companion paper (Rusinov, 2026a) and in the folder `5_iza_companion_paper/`. Only the three statements used in the manuscript are computed here. The list of countries and territories of the world is taken from the World Bank.
+
+```{r iza}
+members   <- read_excel("3_data/4_iza/IZA_members.xlsx", sheet = "Members")
+matches   <- read_excel("3_data/4_iza/IZA_advisor_membership_check.xlsx", sheet = "Advisor matches")
+economies <- readRDS("3_data/4_iza/wb_cache/raw_v2_economies_economies__2000_2025.rds")$data
+world     <- economies$id[economies$region$value != "Aggregates"]
+
+represented <- world %in% members$work_iso3
+c(economies = length(world), with_a_member = sum(represented), without_a_member_percent = round(100 * mean(!represented), 1))
+
+top_countries <- sort(table(members$work_iso3), decreasing = TRUE)[1:5]
+round(100 * top_countries / sum(!is.na(members$work_iso3)), 1)
+
+juniors   <- members$iza_id[members$membership == "Research Affiliate"]
+known     <- unique(matches$`Researcher IZA ID`[!is.na(matches$`Advisor as recorded`) & matches$`Researcher IZA ID` %in% juniors])
+connected <- unique(matches$`Researcher IZA ID`[matches$`Membership match` == "Matched" & matches$`Researcher IZA ID` %in% juniors])
+c(junior_members = length(juniors), advisor_known = length(known), advisor_in_network = length(connected),
+  share_of_known = round(100 * length(connected) / length(known), 1), share_of_all = round(100 * length(connected) / length(juniors), 1))
+
+check("5.7", "more than half of the world without a member (1 is yes)", 1, as.numeric(mean(!represented) > 0.5))
+check("5.7", "junior members with an advisor in the network, about, %", 60, 100 * length(connected) / length(known), 1)
+```
+
+# Appendix A The parametric games (Table A1, Figure A1)
+
+## A.1 Exchange and rings
+
+An exchange between two people lasts when the discount factor is at least $\delta_2^* = c / (c + g(b - c))$. In a ring of $n$ people the refusal has to travel $n - 2$ steps before it is punished, and the threshold is the root of equation (A2).
+
+```{r appendix-1}
+b <- 3; c0 <- 1; meet <- 0.2; lambda <- 0.2
+psi <- function(delta, n) {
+  phi <- lambda * delta / (1 - (1 - lambda) * delta)
+  delta * meet * (b * phi^(n - 2) - c0) - (1 - delta) * c0
+}
+threshold <- c(pair   = uniroot(psi, c(0.01, 0.9999), n = 2)$root,
+               ring_3 = uniroot(psi, c(0.01, 0.9999), n = 3)$root,
+               ring_4 = uniroot(psi, c(0.01, 0.9999), n = 4)$root)
+round(threshold, 3)
+
+check("A.1", "threshold for a pair", 0.71, threshold["pair"], 2)
+check("A.1", "threshold for a ring of three", 0.87, threshold["ring_3"], 2)
+check("A.1", "threshold for a ring of four", 0.92, threshold["ring_4"], 2)
+```
+
+## A.2 The ladder
+
+With the values of Table A1 the equations (A3) and (A4) are solved from the last step to the first. The total payoffs on the equilibrium path are the ones shown in Figure 2.
+
+```{r appendix-2}
+steps <- 3; v <- 3; kappa <- 1; w <- c(0, 0, 1.5); ell <- 1; d <- 2; p <- 1; p0 <- 0; delta <- 1
+U <- R <- S <- rep(0, steps + 1)
+loyal <- support <- rep(FALSE, steps)
+for (j in steps:1) {
+  loyal[j]   <- j < steps & delta * R[j + 1] >= ell
+  kappa_bar  <- p * (w[j] + loyal[j] * (d + delta * S[j + 1]))
+  support[j] <- kappa_bar >= kappa
+  U[j] <- p0 * (v + delta * U[j + 1])
+  R[j] <- support[j] * ((p - p0) * (v + delta * U[j + 1]) + p * max(delta * R[j + 1] - ell, 0))
+  S[j] <- max(kappa_bar - kappa, 0)
+}
+data.frame(step = c("chief assistant", "docent", "professor"), support, loyal, candidate = (U + R)[1:3], advisor = S[1:3])
+
+check("Figure 2", "payoff of the advisor on the equilibrium path", 2.5, S[1], 1)
+check("Figure 2", "payoff of the candidate on the equilibrium path", 7, U[1] + R[1])
+check("Figure 2", "steps with support", 3, sum(support))
+check("Figure 2", "steps with loyalty", 2, sum(loyal))
+```
+
+## A.3 The threshold
+
+```{r appendix-3}
+B <- 10; k_H <- 5; k_L <- 1; eta <- 1; f_H <- 1; f_L <- 2
+figure3 <- data.frame(path = c("serious research", "fast texts"), candidate_accepted = B - c(k_H, k_L), jury_accepts = eta,
+                      candidate_rejected = -c(k_H, k_L), jury_rejects = -c(f_H, f_L))
+figure3
+check("Figure 3", "candidate, serious research accepted", 5, figure3$candidate_accepted[1])
+check("Figure 3", "candidate, fast texts accepted", 9, figure3$candidate_accepted[2])
+check("Figure 3", "jury, fast texts rejected", -2, figure3$jury_rejects[2])
+```
+
+## A.4 Investment, the ban and the filter
+
+The gain from investing is $\alpha Y - I$ with $Y = y_H - y_L$ and $\alpha = \sigma + (1 - \sigma)\tau$. It equals the difference between the two leaves of the sending faculty in each panel of Figure 4.
+
+```{r appendix-4}
+I <- 2; y_H <- 4; y_L <- 1; tau <- 1 / 3
+Y <- y_H - y_L
+gain <- function(sigma) (sigma + (1 - sigma) * tau) * Y - I
+sigma_star <- (I / Y - tau) / (1 - tau)
+
+check("Figure 4", "gain from investing, graduates may stay (2 against 1)", 1, gain(1))
+check("Figure 4", "gain from investing under the ban (-1 against 0)", -1, gain(0))
+check("A.4", "share of stayers needed for investment", 0.5, sigma_star, 1)
+check("A.4", "completion probability used for the filter", 0.743, completion, 3)
+check("A.4", "fall of the variance of preparation, %", 45, 100 * (1 - completion^2))
+```
+
+## A.5 Capture, compensation and persistence
+
+When a channel with a share $u$ of the capacity is closed, the remaining influence is $(1-u)^{1-\omega}$ and the effort in the other channels grows by the factor $(1-u)^{-\omega}$. The share of the network in the staff moves according to equation (A11), in which the network controls a jury of five when it has at least three seats.
+
+```{r appendix-5}
+u <- 0.5; omega <- 0.8
+check("A.5", "fall of the influence, %", 13, 100 * (1 - (1 - u)^(1 - omega)))
+check("A.5", "growth of the other channels, %", 74, 100 * ((1 - u)^(-omega) - 1))
+
+majority <- function(y) pbinom(2, 5, y, lower.tail = FALSE)                # at least three of five seats
+closed <- round(mean(P$inbred_strict, na.rm = TRUE), 3); pi0 <- 0.15; mu <- 0.04
+pi1 <- pi0 + (closed - pi0) / majority(closed)
+Q   <- function(iota, e = 0, top = pi1) pi0 + (top - pi0) * majority((1 - e) * iota)
+iota_c    <- uniroot(function(x) Q(x) - x, c(0.3, 0.7))$root
+iota_open <- uniroot(function(x) Q(x) - x, c(0.1, 0.3))$root
+
+# for every share iota the equation Q(iota) = iota is solved for e, and the largest e with a solution is the critical share
+grid <- seq(0.3, 1, 0.0001)
+e_star <- function(top) { i <- grid[grid <= top]; max(1 - qbeta((i - pi0) / (top - pi0), 3, 3) / i) }
+
+# years until the share of the network falls below the threshold
+years_to_threshold <- function(e) { x <- closed; t <- 0; while (x > iota_c) { x <- (1 - mu) * x + mu * Q(x, e); t <- t + 1 }; t }
+
+c(pi1 = pi1, threshold = iota_c, open = iota_open, e_star = e_star(pi1), e_star_closed_faculty = e_star(1))
+
+check("A.5", "average number of evaluators on a jury", 5, main$sizes["seats"] / main$sizes["juries"])
+check("A.5", "closed equilibrium", 0.788, closed, 3)
+check("A.5", "probability of an internal appointment under control", 0.83, pi1, 2)
+check("A.5", "threshold share of the network", 0.53, iota_c, 2)
+check("A.5", "critical share of seats by lot", 0.035, e_star(pi1), 3)
+check("A.5", "critical share of seats by lot, closed faculty", 0.19, e_star(1), 2)
+check("A.5", "years to the threshold with external juries only", 13, years_to_threshold(1))
+check("A.5", "years to the threshold with one seat of five by lot", 49, years_to_threshold(0.2))
+```
+
+```{r figureA1}
+curve_u <- expand.grid(u = seq(0, 0.95, 0.005), omega = c(0, 0.5, 0.8))
+curve_u$left <- (1 - curve_u$u)^(1 - curve_u$omega)
+curve_u$lab <- factor(paste0("ω = ", dec(curve_u$omega, 1)))
+fA_a <- ggplot(curve_u, aes(u, left, colour = lab)) +
+  geom_hline(yintercept = 1, linetype = "42", colour = MUTED) + geom_line(linewidth = 1.1) +
+  annotate("text", x = 0.8, y = 1.04, label = "ω → 1", size = 2.8, colour = MUTED) +
+  scale_colour_manual(values = c("#8fbdf0", BLUE, "#143f7a"), name = NULL) +
+  scale_x_continuous(labels = function(x) dec(x, 1), breaks = seq(0, 1, 0.2), limits = c(0, 1)) +
+  scale_y_continuous(labels = function(x) dec(x, 1), breaks = seq(0, 1, 0.2), limits = c(0, 1.06)) +
+  labs(x = "Дял на затворения канал u", y = "Остатъчно влияние", title = "а) Влияние след затваряне на канал") + clean +
+  theme(legend.position = c(0.2, 0.2), legend.key.size = unit(0.45, "cm"))
+
+curve_q <- data.frame(iota = rep(seq(0, 1, 0.005), 2), e = rep(c(0, 0.2), each = 201))
+curve_q$Q <- Q(curve_q$iota, curve_q$e)
+curve_q$lab <- factor(ifelse(curve_q$e == 0, "без жребий", "жребий, e = 0,2"), levels = c("без жребий", "жребий, e = 0,2"))
+iota_lot <- uniroot(function(x) Q(x, 0.2) - x, c(0.1, 0.4))$root
+dots <- data.frame(x = c(iota_open, iota_c, closed, iota_lot), fill = c(BLUE, "white", BLUE, ORANGE), col = c("white", BLUE, "white", "white"))
+fA_b <- ggplot(curve_q, aes(iota, Q)) +
+  annotate("segment", x = 0, y = 0, xend = 1, yend = 1, colour = GREY) + geom_line(aes(colour = lab), linewidth = 1.1) +
+  geom_point(data = dots, aes(x, x), shape = 21, size = 3, fill = dots$fill, colour = dots$col, stroke = 0.9) +
+  annotate("text", x = c(0.12, 0.42, 0.90), y = c(0.32, 0.60, 0.53), size = 2.7, colour = MUTED, lineheight = 0.9,
+           label = c("отворено\nравновесие", "праг", "затворено\nравновесие")) +
+  scale_colour_manual(values = c(BLUE, ORANGE), name = NULL) +
+  scale_x_continuous(labels = function(x) dec(x, 1), breaks = seq(0, 1, 0.2)) +
+  scale_y_continuous(labels = function(x) dec(x, 1), breaks = seq(0, 1, 0.2), limits = c(0, 1.06)) +
+  labs(x = "Дял на мрежата днес", y = "Дял сред новите назначения Q", title = "б) Две устойчиви състояния") + clean +
+  theme(legend.position = c(0.24, 0.93), legend.key.size = unit(0.45, "cm"))
+side_by_side("4_output/figures/figureA1_capture.png", fA_a, fA_b, 7.8, 4.0)
+knitr::include_graphics("4_output/figures/figureA1_capture.png")
+```
+
+# All numbers at once
+
+Every value of the manuscript that was compared above is listed here with the value computed from the data.
+
+```{r ledger}
+write.csv(ledger, "4_output/tables/manuscript_numbers_check.csv", row.names = FALSE, fileEncoding = "UTF-8")
+table(ledger$match)
+ledger[!ledger$match, ]
+```
+
+```{r ledger-table, results = "asis"}
+shown <- data.frame(Section = ledger$section, Quantity = ledger$what, Manuscript = sapply(ledger$manuscript, format),
+                    Computed = sapply(ledger$computed, format), Match = ifelse(ledger$match, "yes", "no"))
+print(knitr::kable(shown, format = "html", table.attr = 'class="table table-condensed"', row.names = FALSE))
+```
+
+# Session
+
+```{r session}
+sessionInfo()
+```

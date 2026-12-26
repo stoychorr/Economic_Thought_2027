@@ -1,0 +1,10 @@
+"","original","n_original","corrected","n_corrected","random"
+"advisor_chief_assistant",44.238,269,59.41,271,8.948
+"advisor_docent",33.028,109,45.977,87,10.195
+"advisor_professor",19.231,26,15.385,13,4.923
+"advisor_any_later_jury",42.724,323,59.667,300,10.973
+"repeat_evaluator",56.376,NA,70.432,NA,20.57
+"arrows",2819,NA,3516,NA,4196.145
+"mutual_pairs",67,NA,90,NA,47.06
+"rings_of_three",18,NA,29,NA,55.905
+"hierarchical_triads",1007,NA,1657,NA,1123.445

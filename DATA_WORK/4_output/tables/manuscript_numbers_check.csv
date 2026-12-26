@@ -1,0 +1,258 @@
+"section","what","manuscript","computed","match"
+"3.1","profiles in the register",1737,1737,TRUE
+"3.1","events",5340,5340,TRUE
+"3.1","degrees",1702,1702,TRUE
+"3.1","positions",3638,3638,TRUE
+"3.1","rows in the jury table",20864,20864,TRUE
+"3.2","people with a strict measure",891,891,TRUE
+"3.2","people with a degree from the VAK era",617,617,TRUE
+"3.2","people with a silver cord measure",1496,1496,TRUE
+"3.2","people who entered at an entry rank",1186,1186,TRUE
+"3.2","people in the equal window sample",774,774,TRUE
+"3.3","juries with at least one evaluator",3402,3402,TRUE
+"3.3","strata",101,101,TRUE
+"3.3","evaluator seats",17227,17227,TRUE
+"3.3","shuffles",200,200,TRUE
+"3.4","FEBA staff in the sample",83,83,TRUE
+"3.4","internal staff, %",55.4,55.4,TRUE
+"3.4","internal staff after the silver cord correction, %",41,41,TRUE
+"3.4","Mannheim graduates",93,93,TRUE
+"3.4","reliable OpenAlex profiles",71,71,TRUE
+"3.5","rows in the first jury table",19064,19064,TRUE
+"3.5","rows read wrongly",4737,4737,TRUE
+"3.5","rows read wrongly, %",24.8,24.8,TRUE
+"3.5","title or degree taken for a first name",2644,2644,TRUE
+"3.5","affiliation or note taken for a surname",1568,1568,TRUE
+"3.5","several people merged in one entry",197,197,TRUE
+"3.5","fragments recorded as a person",326,326,TRUE
+"3.5","people identified",6222,6222,TRUE
+"3.5","people on juries or as advisors",5193,5193,TRUE
+"3.5","spellings merged into one person",280,280,TRUE
+"3.5","groups of namesakes kept apart",186,186,TRUE
+"3.5","scientific consultants",16,16,TRUE
+"3.5","rows identified with certainty, %",88.3,88.3,TRUE
+"3.5","provisional rows, %",3.1,3.1,TRUE
+"3.5","unresolved rows, %",8.6,8.6,TRUE
+"3.5","rows linked to SU staff before",3664,3664,TRUE
+"3.5","rows linked to SU staff after",5215,5215,TRUE
+"3.5","cases left for review",333,333,TRUE
+"Table 2","advisor_chief_assistant, original",44.2,44.2,TRUE
+"Table 2","advisor_chief_assistant, corrected",59.4,59.4,TRUE
+"Table 2","advisor_chief_assistant, random",8.9,8.9,TRUE
+"Table 2","advisor_docent, original",33,33,TRUE
+"Table 2","advisor_docent, corrected",46,46,TRUE
+"Table 2","advisor_docent, random",10.2,10.2,TRUE
+"Table 2","advisor_professor, original",19.2,19.2,TRUE
+"Table 2","advisor_professor, corrected",15.4,15.4,TRUE
+"Table 2","advisor_professor, random",4.9,4.9,TRUE
+"Table 2","advisor_any_later_jury, original",42.7,42.7,TRUE
+"Table 2","advisor_any_later_jury, corrected",59.7,59.7,TRUE
+"Table 2","advisor_any_later_jury, random",11,11,TRUE
+"Table 2","repeat_evaluator, original",56.4,56.4,TRUE
+"Table 2","repeat_evaluator, corrected",70.4,70.4,TRUE
+"Table 2","repeat_evaluator, random",20.6,20.6,TRUE
+"Table 2","arrows, original",2819,2819,TRUE
+"Table 2","arrows, corrected",3516,3516,TRUE
+"Table 2","arrows, random",4196,4196,TRUE
+"Table 2","mutual_pairs, original",67,67,TRUE
+"Table 2","mutual_pairs, corrected",90,90,TRUE
+"Table 2","mutual_pairs, random",47.1,47.1,TRUE
+"Table 2","rings_of_three, original",18,18,TRUE
+"Table 2","rings_of_three, corrected",29,29,TRUE
+"Table 2","rings_of_three, random",55.9,55.9,TRUE
+"Table 2","hierarchical_triads, original",1007,1007,TRUE
+"Table 2","hierarchical_triads, corrected",1657,1657,TRUE
+"Table 2","hierarchical_triads, random",1123,1123,TRUE
+"Table 2","advisor_chief_assistant, n original",269,269,TRUE
+"Table 2","advisor_chief_assistant, n corrected",271,271,TRUE
+"Table 2","advisor_docent, n original",109,109,TRUE
+"Table 2","advisor_docent, n corrected",87,87,TRUE
+"Table 2","advisor_professor, n original",26,26,TRUE
+"Table 2","advisor_professor, n corrected",13,13,TRUE
+"Table 2","advisor_any_later_jury, n original",323,323,TRUE
+"Table 2","advisor_any_later_jury, n corrected",300,300,TRUE
+"3.5","robustness, advisor on the chief assistant jury, %",58.2,58.2,TRUE
+"3.5","robustness, repeat evaluator, %",68.8,68.8,TRUE
+"3.5","robustness, mutual pairs against chance",1.9,1.9,TRUE
+"3.5","robustness, rings against chance",0.5,0.5,TRUE
+"5.1","doctorate from SU, %",78.8,78.8,TRUE
+"5.1","doctorate from the same faculty, %",71.4,71.4,TRUE
+"5.1","silver cord, %",54.5,54.5,TRUE
+"5.1","faculties with 100%",2,2,TRUE
+"5.1","other faculties with 90% or more",5,5,TRUE
+"5.1","Faculty of Economics, %",69,69,TRUE
+"5.1","Faculty of Mathematics and Informatics, %",60,60,TRUE
+"5.1","Faculty of Medicine, %",28,28,TRUE
+"5.2","hired before the doctorate, staff with a degree, %",37.4,37.4,TRUE
+"5.2","staff without a recorded degree",179,179,TRUE
+"5.2","of these, assistants",167,167,TRUE
+"5.2","hired before the doctorate, all staff, %",44.1,44.1,TRUE
+"Table 1","hired before the doctorate, %, up to 2009",66.3,66.3,TRUE
+"Table 1","first appointments, up to 2009",520,520,TRUE
+"Table 1","docents within two years, up to 2009",0,0,TRUE
+"Table 1","docents, up to 2009",85,85,TRUE
+"Table 1","docents within two years, %, up to 2009",0,0,TRUE
+"Table 1","median years to docent, up to 2009",7.5,7.5,TRUE
+"Table 1","hired before the doctorate, %, 2010 to 2017",24.5,24.5,TRUE
+"Table 1","first appointments, 2010 to 2017",571,571,TRUE
+"Table 1","docents within two years, 2010 to 2017",25,25,TRUE
+"Table 1","docents, 2010 to 2017",313,313,TRUE
+"Table 1","docents within two years, %, 2010 to 2017",8,8,TRUE
+"Table 1","median years to docent, 2010 to 2017",7.1,7.1,TRUE
+"Table 1","hired before the doctorate, %, from 2018",43.3,43.3,TRUE
+"Table 1","first appointments, from 2018",584,584,TRUE
+"Table 1","docents within two years, from 2018",6,6,TRUE
+"Table 1","docents, from 2018",348,348,TRUE
+"Table 1","docents within two years, %, from 2018",1.7,1.7,TRUE
+"Table 1","median years to docent, from 2018",9,9,TRUE
+"5.2","docents within one year, 2010 to 2017",7,7,TRUE
+"5.2","hired before the doctorate, cohorts 2000 to 2009, %",51.8,51.8,TRUE
+"5.2","hired before the doctorate, cohorts 2010 to 2019, %",43.2,43.2,TRUE
+"5.2","effect of the reform, percentage points",-10.1,-10.1,TRUE
+"5.2","standard error, percentage points",3.5,3.5,TRUE
+"5.2","hazard ratio after the reform",0.99,0.99,TRUE
+"5.2","hazard ratio, lower bound",0.78,0.78,TRUE
+"5.2","hazard ratio, upper bound",1.26,1.26,TRUE
+"5.3","advisor on the doctoral jury up to 2021, lowest period, %",87,87,TRUE
+"5.3","advisor on the doctoral jury up to 2021, highest period, %",97,97,TRUE
+"5.3","advisor on the doctoral jury from 2022, %",30,30,TRUE
+"5.4","mutual pairs, lower bound of chance",35,35,TRUE
+"5.4","mutual pairs, upper bound of chance",59,59,TRUE
+"5.4","mutual pairs against chance",1.9,1.9,TRUE
+"5.4","rings of three, lower bound of chance",43,43,TRUE
+"5.4","rings of three, upper bound of chance",74,74,TRUE
+"5.4","rings of three against chance",0.5,0.5,TRUE
+"5.4","hierarchical triads, lower bound of chance",1039,1039,TRUE
+"5.4","hierarchical triads, upper bound of chance",1225,1225,TRUE
+"5.4","hierarchical triads against chance",1.5,1.5,TRUE
+"5.5","doctorates with declared points",1059,1059,TRUE
+"5.5","doctorates with 80 to 89 points, %",71.1,71.1,TRUE
+"5.5","median points of a doctorate",80,80,TRUE
+"5.5","docents with declared points",668,668,TRUE
+"5.5","docents with 400 to 439 points, %",61.2,61.2,TRUE
+"Table 3","AI, model 1, coefficient",-0.691,-0.691,TRUE
+"Table 3","AI, model 1, standard error",0.264,0.264,TRUE
+"Table 3","AI, model 2, coefficient",-0.045,-0.045,TRUE
+"Table 3","AI, model 2, standard error",0.263,0.263,TRUE
+"Table 3","AI, model 3, coefficient",-0.101,-0.101,TRUE
+"Table 3","AI, model 3, standard error",0.222,0.222,TRUE
+"Table 3","AI, model 4, coefficient",-0.278,-0.278,TRUE
+"Table 3","AI, model 4, standard error",0.22,0.22,TRUE
+"Table 3","AI_corr, model 5, coefficient",-0.183,-0.183,TRUE
+"Table 3","AI_corr, model 5, standard error",0.192,0.192,TRUE
+"Table 3","titlechief_assistant, model 2, coefficient",0.972,0.972,TRUE
+"Table 3","titlechief_assistant, model 2, standard error",0.274,0.274,TRUE
+"Table 3","titlechief_assistant, model 3, coefficient",0.673,0.673,TRUE
+"Table 3","titlechief_assistant, model 3, standard error",0.294,0.294,TRUE
+"Table 3","titlechief_assistant, model 4, coefficient",0.399,0.399,TRUE
+"Table 3","titlechief_assistant, model 4, standard error",0.221,0.221,TRUE
+"Table 3","titlechief_assistant, model 5, coefficient",0.407,0.407,TRUE
+"Table 3","titlechief_assistant, model 5, standard error",0.221,0.221,TRUE
+"Table 3","titledocent, model 2, coefficient",1.326,1.326,TRUE
+"Table 3","titledocent, model 2, standard error",0.27,0.27,TRUE
+"Table 3","titledocent, model 3, coefficient",0.932,0.932,TRUE
+"Table 3","titledocent, model 3, standard error",0.25,0.25,TRUE
+"Table 3","titledocent, model 4, coefficient",0.375,0.375,TRUE
+"Table 3","titledocent, model 4, standard error",0.197,0.197,TRUE
+"Table 3","titledocent, model 5, coefficient",0.4,0.4,TRUE
+"Table 3","titledocent, model 5, standard error",0.194,0.194,TRUE
+"Table 3","titleprofessor, model 2, coefficient",2.295,2.295,TRUE
+"Table 3","titleprofessor, model 2, standard error",0.315,0.315,TRUE
+"Table 3","titleprofessor, model 3, coefficient",2.017,2.017,TRUE
+"Table 3","titleprofessor, model 3, standard error",0.287,0.287,TRUE
+"Table 3","titleprofessor, model 4, coefficient",1.121,1.121,TRUE
+"Table 3","titleprofessor, model 4, standard error",0.355,0.355,TRUE
+"Table 3","titleprofessor, model 5, coefficient",1.213,1.213,TRUE
+"Table 3","titleprofessor, model 5, standard error",0.323,0.323,TRUE
+"Table 3","R squared, model 1",0.08,0.08,TRUE
+"Table 3","R squared, model 2",0.35,0.35,TRUE
+"Table 3","R squared, model 3",0.549,0.549,TRUE
+"Table 3","R squared, model 4",0.718,0.718,TRUE
+"Table 3","R squared, model 5",0.713,0.713,TRUE
+"5.5","raw gap in publications of internal staff, %",-50,-50,TRUE
+"5.5","logit, hired before or within a year, coefficient",2.15,2.15,TRUE
+"5.5","logit, hired before or within a year, standard error",0.64,0.64,TRUE
+"5.6","first position at the University of Mannheim",0,0,TRUE
+"5.6","first position at ZEW",6,6,TRUE
+"5.6","academia, %",50.5,50.5,TRUE
+"5.6","central banks and public institutions, %",20.4,20.4,TRUE
+"5.6","research institutes, %",10.8,10.8,TRUE
+"5.6","private sector, %",18.3,18.3,TRUE
+"5.6","postdoc positions",37,37,TRUE
+"5.6","tenure track or junior professor positions",20,20,TRUE
+"5.6","first positions at an institution in the USA",5,5,TRUE
+"5.6","cohorts 2018 to 2021 with a top article, %",47,47,TRUE
+"5.6","cohorts 2018 to 2021 without a journal article, %",29,29,TRUE
+"5.6","journal articles",182,182,TRUE
+"5.6","articles published after the defence, %",74.2,74.2,TRUE
+"5.6","top articles published after the defence, %",79,79,TRUE
+"5.6","new entrants per year",17.3,17.3,TRUE
+"5.6","degrees per year",11.8,11.8,TRUE
+"5.6","running doctorates in 2012",80,80,TRUE
+"5.6","running doctorates in 2025",104,104,TRUE
+"5.6","average number of running doctorates",93.5,93.5,TRUE
+"5.6","left without a degree, 2012 to 2024",49,49,TRUE
+"5.6","probability of completion, %",74.3,74.3,TRUE
+"4.4","left without a degree, %",25.7,25.7,TRUE
+"5.6","years with ten or more leavers",0,0,TRUE
+"5.6","years to the degree, lower bound",6.6,6.6,TRUE
+"5.6","years to the degree, upper bound",7.9,7.9,TRUE
+"5.6","running doctorates beyond five years",20,20,TRUE
+"Figure 8","stock expected with a five year programme",73,73,TRUE
+"Table 4","leaves without a degree, probability",0.258,0.258,TRUE
+"Table 4","leaves without a degree, lower bound",0.208,0.208,TRUE
+"Table 4","leaves without a degree, upper bound",0.311,0.311,TRUE
+"Table 4","finishes without a journal article, probability",0.297,0.297,TRUE
+"Table 4","finishes without a journal article, lower bound",0.217,0.218,TRUE
+"Table 4","finishes without a journal article, upper bound",0.382,0.382,TRUE
+"Table 4","finishes with articles outside the top, probability",0.146,0.146,TRUE
+"Table 4","finishes with articles outside the top, lower bound",0.032,0.032,TRUE
+"Table 4","finishes with articles outside the top, upper bound",0.256,0.256,TRUE
+"Table 4","finishes with a top field article, probability",0.256,0.255,TRUE
+"Table 4","finishes with a top field article, lower bound",0.167,0.167,TRUE
+"Table 4","finishes with a top field article, upper bound",0.347,0.347,TRUE
+"Table 4","finishes with a top five article, probability",0.044,0.044,TRUE
+"Table 4","finishes with a top five article, lower bound",0.02,0.02,TRUE
+"Table 4","finishes with a top five article, upper bound",0.074,0.074,TRUE
+"Table 4","finishes with a degree (total), probability",0.742,0.742,TRUE
+"Table 4","finishes with a degree (total), lower bound",0.689,0.689,TRUE
+"Table 4","finishes with a degree (total), upper bound",0.792,0.792,TRUE
+"Table 4","publishes a top article (total), probability",0.299,0.299,TRUE
+"Table 4","publishes a top article (total), lower bound",0.214,0.214,TRUE
+"Table 4","publishes a top article (total), upper bound",0.388,0.388,TRUE
+"Table 4","finishes without a top article (total), probability",0.443,0.443,TRUE
+"Table 4","finishes without a top article (total), lower bound",0.353,0.353,TRUE
+"Table 4","finishes without a top article (total), upper bound",0.533,0.533,TRUE
+"Table 4","publishes no journal article (total), probability",0.555,0.555,TRUE
+"Table 4","publishes no journal article (total), lower bound",0.47,0.47,TRUE
+"Table 4","publishes no journal article (total), upper bound",0.641,0.641,TRUE
+"5.6","student years per top five author",130,130,TRUE
+"5.6","student years per graduate with a top article",25,25,TRUE
+"5.6","graduates missing from the placement list, %",15,15,TRUE
+"5.7","more than half of the world without a member (1 is yes)",1,1,TRUE
+"5.7","junior members with an advisor in the network, about, %",60,67.5,FALSE
+"A.1","threshold for a pair",0.71,0.71,TRUE
+"A.1","threshold for a ring of three",0.87,0.87,TRUE
+"A.1","threshold for a ring of four",0.92,0.92,TRUE
+"Figure 2","payoff of the advisor on the equilibrium path",2.5,2.5,TRUE
+"Figure 2","payoff of the candidate on the equilibrium path",7,7,TRUE
+"Figure 2","steps with support",3,3,TRUE
+"Figure 2","steps with loyalty",2,2,TRUE
+"Figure 3","candidate, serious research accepted",5,5,TRUE
+"Figure 3","candidate, fast texts accepted",9,9,TRUE
+"Figure 3","jury, fast texts rejected",-2,-2,TRUE
+"Figure 4","gain from investing, graduates may stay (2 against 1)",1,1,TRUE
+"Figure 4","gain from investing under the ban (-1 against 0)",-1,-1,TRUE
+"A.4","share of stayers needed for investment",0.5,0.5,TRUE
+"A.4","completion probability used for the filter",0.743,0.743,TRUE
+"A.4","fall of the variance of preparation, %",45,45,TRUE
+"A.5","fall of the influence, %",13,13,TRUE
+"A.5","growth of the other channels, %",74,74,TRUE
+"A.5","average number of evaluators on a jury",5,5,TRUE
+"A.5","closed equilibrium",0.788,0.788,TRUE
+"A.5","probability of an internal appointment under control",0.83,0.83,TRUE
+"A.5","threshold share of the network",0.53,0.53,TRUE
+"A.5","critical share of seats by lot",0.035,0.035,TRUE
+"A.5","critical share of seats by lot, closed faculty",0.19,0.19,TRUE
+"A.5","years to the threshold with external juries only",13,13,TRUE
+"A.5","years to the threshold with one seat of five by lot",49,49,TRUE

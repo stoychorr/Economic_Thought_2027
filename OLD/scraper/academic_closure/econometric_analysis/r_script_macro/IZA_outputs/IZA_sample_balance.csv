@@ -1,0 +1,11 @@
+variable,level,frame_pct,sample_pct
+membership,Emeritus Research Fellow,1.1130136986301369,0.3333333333333333
+membership,Research Affiliate,13.270547945205479,14
+membership,Research Fellow,85.61643835616438,85.66666666666667
+coding_method,Manual matching,3.4674657534246576,3.3333333333333335
+coding_method,OpenAlex close match,5.565068493150685,5
+coding_method,"OpenAlex weak match, verify",0.3424657534246575,0
+coding_method,"e-mail domain hint, verify",17.59417808219178,17.666666666666668
+coding_method,institution dictionary,69.2208904109589,67.66666666666667
+coding_method,international organisation (HQ country),3.767123287671233,6.333333333333333
+coding_method,,0.04280821917808219,0

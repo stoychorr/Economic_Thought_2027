@@ -1,0 +1,94 @@
+name,cohort,first_placement,openalex_ids,n_items,journal_articles,top5,top_field,top5_journals,top_field_journals,citations,h_index,first_pub_year,matched,category,years_since_phd,merged_profile
+Albrecht Bohne,2018,"Postdoc, Centre for European Economic Research (ZEW)",A5013447147,16,6,0,1,,American Economic Journal Economic Policy,82,5,2019,TRUE,Research institute,8,FALSE
+Chia-Yu Tsai,2018,"Tenure Track Assistant Professor, National University of Kaohsiung",A5160933751|A5129506573|A5059561209,8,2,0,0,,,18,3,2020,TRUE,Academia,8,FALSE
+Daria Khromenkova,2018,"Consultant, TWS Partners",A5074391218,1,0,0,0,,,2,1,,TRUE,Other private / consulting,8,FALSE
+Ekaterina Kazakova,2018,"Assistant Professor, Higher School of Economics Moscow",A5034215155|A5069831848,9,3,0,0,,,14,2,2022,TRUE,Academia,8,FALSE
+Francesco Paolo Conteduca,2018,"Research Fellow, Bank of Italy",A5065368769,19,9,0,0,,,178,7,2022,TRUE,Central bank / public,8,FALSE
+Laura Pohlan,2018,"Postdoc, ZEW",A5007465243,51,15,0,0,,,579,10,2016,TRUE,Research institute,8,FALSE
+Marcel Preuß,2018,"Assistant Professor of Economics, Cornell University",A5063200098,40,9,0,5,,Management Science; The RAND Journal of Economics; The Economic Journal; Journal of Political Economy Microeconomics; Journal of Public Economics,160,8,2019,TRUE,Academia,8,FALSE
+Mario Meier,2018,"Data Scientist, Deutsche Bundesbank",A5024458870|A5074030134,9,4,0,1,,The Economic Journal,90,3,2011,TRUE,Central bank / public,8,FALSE
+Niccolò Lomys,2018,"Postdoc, Toulouse School of Economics",A5081999044,11,0,0,0,,,9,2,,TRUE,Academia,8,FALSE
+Sebastian Merkel,2018,"Postdoc, Princeton University",A5016982599,20,3,1,1,Journal of Political Economy,Journal of Monetary Economics,281,8,2015,TRUE,Academia,8,FALSE
+Tobias Etzel,2018,"Senior Economist, Deutsche Bundesbank",A5033332231,6,1,0,1,,American Economic Journal Economic Policy,35,2,2025,TRUE,Central bank / public,8,FALSE
+Xiaodi Wang,2018,"Business Analyst, Global Legal Entity Identifier Foundation (GLEIF)",,,,,,,,,,,FALSE,Other private / consulting,8,FALSE
+Hanno Foerster,2019,Assistant Professor of Economics at Boston College and IZA Research Affiliate,A5061345019,13,1,1,0,The Review of Economic Studies,,20,3,2024,TRUE,Research institute,7,FALSE
+Justin Leduc,2019,"Assistant Professor, University of Vienna",A5072134435,1,0,0,0,,,0,0,,TRUE,Academia,7,FALSE
+Lukas Henkel,2019,"Ph.D. Trainee, European Central Bank",A5082551199,12,3,0,1,,Journal of Public Economics,113,6,2021,TRUE,Central bank / public,7,FALSE
+Ruben Hipp,2019,"Senior Economist, Bank of Canada",A5046042288,10,2,0,1,,Quantitative Economics,13,3,2023,TRUE,Central bank / public,7,FALSE
+Tim Obermeier,2019,"Postdoc, Institute for Fiscal Studies",A5032707540,18,4,0,1,,The Economic Journal,23,2,2014,TRUE,Academia,7,FALSE
+Vahe Krrikyan,2019,"Senior Quantitative Analyst, Scope Ratings AG",A5067722276,2,0,0,0,,,0,0,,TRUE,Private finance,7,FALSE
+Xin Gao,2019,"Assistant Professor, University of Birmingham",,,,,,,,,,,FALSE,Academia,7,FALSE
+Alessandra Allocca,2020,"Assistant Professor, LMU Munich",A5032894216,2,0,0,0,,,3,1,,TRUE,Academia,6,FALSE
+Alexander Rohlf,2020,"Postdoc, Mercator Research Institute on Global Commons and Climate Change",A5052564328,11,5,0,2,,American Economic Journal Economic Policy; Journal of Urban Economics,91,5,2016,TRUE,Research institute,6,FALSE
+Fabian Greimel,2020,"Assistant Professor of Economics, University of Amsterdam",A5033673514,2,1,0,1,,Review of Financial Studies,5,1,2025,TRUE,Academia,6,FALSE
+Niklas Garnadt,2020,"Secretary General, German Council of Economic Experts",A5008938041,15,5,0,0,,,31,3,2020,TRUE,Central bank / public,6,FALSE
+Robert Aue,2020,"Postdoc, ZEW",A5080339685|A5119005458,6,3,0,0,,,15,2,2024,TRUE,Research institute,6,FALSE
+Sebastian Camarero Garcia,2020,"Senior Policy Advisor, German Federal Chancellery",A5030013672,12,4,0,1,,The Journal of Human Resources,41,4,2018,TRUE,Central bank / public,6,FALSE
+Simona Helmsmüller,2020,"Lecturer, Bonn-Rhein-Sieg University of Applied Sciences",A5002426373,6,2,0,0,,,8,2,2021,TRUE,Academia,6,FALSE
+Yasemin Özdemir,2020,"Postdoc, Johannes-Gutenberg University Mainz",A5159191113,1,0,0,0,,,0,0,,TRUE,Academia,6,FALSE
+Yihan Yan,2020,"Postdoc, Düsseldorf Institute for Competition Economics (DICE)",,,,,,,,,,,FALSE,Academia,6,FALSE
+Andrey Alexandrov,2021,"(Postdoc, Bendheim Center for Finance at Princeton University), Assistant Professor, Tor Vergata University of Rome",A5092673022|A5157057470,4,4,0,0,,,0,0,2023,TRUE,Academia,5,FALSE
+Claudia Noack,2021,"Postdoctoral fellow, Nuffield College and the University of Oxford",A5117340433,1,0,0,0,,,0,0,,TRUE,Academia,5,FALSE
+Felix Holub,2021,"Postdoc, University of Frankfurt",A5018433827,15,5,0,2,,American Economic Journal Economic Policy; Journal of the European Economic Association,167,7,2020,TRUE,Academia,5,FALSE
+Johannes Wacks,2021,"Economist, Deutsche Bundesbank",A5088574193,4,1,0,0,,,10,1,2022,TRUE,Central bank / public,5,FALSE
+Majed Dodin,2021,Economist at Zalando SE,A5035069604|A5099497177,6,1,0,1,,Journal of Public Economics,36,1,2024,TRUE,Other private / consulting,5,FALSE
+Matthias Stelter,2021,"Junior Monitoring & Evaluation Specialist, Center for Evaluation and Development (C4ED), Mannheim",,,,,,,,,,,FALSE,Other private / consulting,5,FALSE
+Moritz Drechsel-Grau,2021,"Postdoc, University of Zurich",A5047507580,20,6,0,2,,Quantitative Economics; Review of Financial Studies,134,5,2014,TRUE,Academia,5,FALSE
+Nils Wehrhöfer,2021,"Research Economist, Deutsche Bundesbank",A5000539819,31,7,0,4,,Journal of Monetary Economics; American Economic Journal Economic Policy; Journal of Political Economy Macroeconomics; The Review of Economics and Statistics,443,10,2020,TRUE,Central bank / public,5,FALSE
+Raphael Epperson,2021,"Postdoc, University of Innsbruck",A5054822829,18,5,0,2,,Management Science; Management Science,72,4,2019,TRUE,Academia,5,FALSE
+Tomasz Olma,2021,"Postdoc, University College London",A5079920123,5,1,0,1,,Journal of Econometrics,41,2,2026,TRUE,Academia,5,FALSE
+Alexander Matusche,2022,"Postdoc, University of Konstanz",A5087948334,3,2,0,0,,,27,3,2022,TRUE,Academia,4,FALSE
+Daniil Larionov,2022,Postdoc at ZEW Mannheim,A5116067620|A5115616836|A5138329694,5,1,0,0,,,7,2,2025,TRUE,Research institute,4,FALSE
+Federico Innocenti,2022,"Postdoc, University of Verona",A5045359572,25,5,0,0,,,11,2,2021,TRUE,Academia,4,FALSE
+Jan Sun,2022,"Senior Economist, Oxford Economics",,,,,,,,,,,FALSE,Other private / consulting,4,FALSE
+Jasper Haller,2022,"Senior Economist, Compass Lexecon, Berlin & London",,,,,,,,,,,FALSE,Other private / consulting,4,FALSE
+Johannes Dittrich,2022,"Principal/Economist, Charles River Associates",A5114207275,7,2,0,0,,,3,1,2009,TRUE,Other private / consulting,4,FALSE
+Johannes Gönsch,2022,"Postdoc, Goethe University Frankfurt",,,,,,,,,,,FALSE,Academia,4,FALSE
+Karl Schulz,2022,"Postdoc, University of St. Gallen",A5110359387|A5123522779,7,3,0,2,,Theoretical Economics; Journal of Public Economics,45,3,2023,TRUE,Academia,4,FALSE
+Linnéa Rohde,2022,"Economic Analyst, NERA Economic Consulting",,,,,,,,,,,FALSE,Other private / consulting,4,FALSE
+Michaela Paffenholz,2022,"Assistant Professor, LMU Munich / Economist, ifo Institute",A5078775411,2,1,0,0,,,10,1,2021,TRUE,Research institute,4,FALSE
+Sebastian Seitz,2022,"Junior Professor, University of Manchester",A5011009263,75,67,1,1,Econometrica,American Economic Journal Economic Policy,,,2004,TRUE,Academia,4,TRUE
+Timo Reinelt,2022,"Economist Graduate Programme Participant, Europan Central Bank",A5057762632,24,5,0,3,,The Review of Economics and Statistics; Journal of Monetary Economics; Journal of the European Economic Association,195,8,2015,TRUE,Central bank / public,4,FALSE
+Tsung-Hsien Li,2022,"Assistant Research Fellow, Institute of Economics, Academia Sinica",,,,,,,,,,,FALSE,Other private / consulting,4,FALSE
+Anh Thi Dam,2023,"Data Scientist, Daimler Truck AG",A5022450046,1,0,0,0,,,11,1,,TRUE,Other private / consulting,3,FALSE
+Carl-Christian Groh,2023,"Postdoc, University of Bonn",A5053417647,12,1,0,1,,Journal of Economic Theory,12,2,2025,TRUE,Academia,3,FALSE
+Marco Reuter,2023,"Digital Money Economist, International Monetary Fund",A5030355404,14,3,0,0,,,70,4,2025,TRUE,Central bank / public,3,FALSE
+Mark Jeffrey Spils,2023,"Data Scientist/Economist, FME",,,,,,,,,,,FALSE,Other private / consulting,3,FALSE
+Martin Reinhard,2023,"Junior Economist, OECD Economics Department",,,,,,,,,,,FALSE,Central bank / public,3,FALSE
+Oliver Pfäuti,2023,"Assistant Professor, University of Texas, Austin",A5080669725,18,5,2,1,American Economic Review; The Quarterly Journal of Economics,Journal of Monetary Economics,178,6,2024,TRUE,Academia,3,FALSE
+Suzanne Bellue,2023,"Assistant Professor, CREST-ENSAE Paris",A5087124840,12,3,0,1,,Journal of Development Economics,266,4,2021,TRUE,Academia,3,FALSE
+Tommaso Gasparini,2023,"Research Economist, Banque de France",A5094174079,5,0,0,0,,,1,1,,TRUE,Central bank / public,3,FALSE
+Andrés Plúas-López,2024,"Postdoc/Lecturer, CUNEF Universidad Spain",,,,,,,,,,,FALSE,Academia,2,FALSE
+Giovanni Ballarin,2024,"Postdoc, University of St. Gallen",A5071967550,10,3,0,1,,The Review of Economics and Statistics,53,4,2023,TRUE,Academia,2,FALSE
+Jacopo Gambato,2024,"Postdoc, University of Vienna",A5092683157,16,1,0,0,,,14,3,2025,TRUE,Academia,2,FALSE
+Jonathan Stäbler,2024,"Assistant Professor, Masaryk University",A5068930366,8,2,0,0,,,3,1,2025,TRUE,Academia,2,FALSE
+Laura Montenbruck,2024,"Assistant Professor, Stockholm University",A5003319443,7,2,0,1,,Journal of the European Economic Association,28,2,2018,TRUE,Academia,2,FALSE
+Lukas Diebold,2024,"Assistant Professor, University Carlos III of Madrid",A5013777592,8,2,0,1,,Review of Financial Studies,35,2,2021,TRUE,Academia,2,FALSE
+Lukas Hack,2024,"Postdoc, ETH Zürich",A5106968855,22,3,0,1,,Journal of International Economics,9,2,2025,TRUE,Academia,2,FALSE
+Lukas Mahler,2024,"Postdoc/Assistant Professor, KU Leuven",,,,,,,,,,,FALSE,Academia,2,FALSE
+Andrii Tarasenko,2025,"Postdoctoral Researcher, BI Norwegian Business School",A5064950281|A5125471288,4,2,0,0,,,11,1,2020,TRUE,Academia,1,FALSE
+Chiara Malavasi,2025,"Postdoctoral Researcher, ZEW Mannheim – Labour Markets and Social Insurance",A5098934006,3,0,0,0,,,2,1,,TRUE,Research institute,1,FALSE
+Daniel Overbeck,2025,"Assistant Professor, National University of Singapore",A5023994301,11,2,0,2,,Journal of Public Economics; Journal of Public Economics,42,2,2022,TRUE,Academia,1,FALSE
+Daniel Runge,2025,"PhD Trainee, European Central Bank, Frankfurt",A5100281066,2,0,0,0,,,0,0,,TRUE,Central bank / public,1,FALSE
+David Müller,2025,"Economist, AMLA – Anti-Money Laundering Authority, Frankfurt",,,,,,,,,,,FALSE,Central bank / public,1,FALSE
+Felix Köhler,2025,"Referent, BaFin Wertpapieraufsicht, Bonn",,,,,,,,,,,FALSE,Other private / consulting,1,FALSE
+Felix Rusche,2025,"Postdoctoral Researcher, Max Planck Institute",A5028332272,12,3,1,0,The Quarterly Journal of Economics,,71,3,2022,TRUE,Research institute,1,FALSE
+Giacomo Ferraro,2025,"Postdoctoral Researcher, University of Göttingen",A5082292617,10,2,0,0,,,25,2,2020,TRUE,Academia,1,FALSE
+Hannes Twieling,2025,"Senior Economist, Bank of Canada",A5136981015,1,0,0,0,,,0,0,,TRUE,Central bank / public,1,FALSE
+Jakob von Ditfurth,2025,"Senior Associate, Charles River Associates, Munich",A5118635978,3,0,0,0,,,2,1,,TRUE,Other private / consulting,1,FALSE
+Johannes Gessner,2025,"Postdoctoral Researcher, Toulouse School of Economics (TSE)",A5068982979,31,12,0,0,,,,,1995,TRUE,Academia,1,TRUE
+Matilde Cappelletti,2025,"Assistant Professor, ISEG – Lisbon School of Economics and Management (University of Lisbon)",A5081052590,13,4,0,0,,,25,2,2024,TRUE,Academia,1,FALSE
+Max Riegel,2025,"Senior Economist, Simon-Kucher, Munich",,,,,,,,,,,FALSE,Other private / consulting,1,FALSE
+Sabine Stillger,2025,"Postdoctoral Researcher, University of Geneva",A5093400787,1,0,0,0,,,12,1,,TRUE,Academia,1,FALSE
+Sandra Kurniawati,2025,"Postdoctoral Researcher, Swedish University of Agricultural Sciences (SLU)",A5060169144,5,3,0,0,,,169,4,2018,TRUE,Academia,1,FALSE
+So Jin Lee,2025,"Assistant Professor, CUNEF Universidad Madrid",,,,,,,,,,,FALSE,Academia,1,FALSE
+Tania Guerra Rosero,2025,"Lecturer, CUNEF Universidad Madrid",,,,,,,,,,,FALSE,Academia,1,FALSE
+Thibault Cézanne,2025,"Economist Programme, International Monetary Fund",A5071972566,2,1,0,0,,,1,1,2026,TRUE,Central bank / public,1,FALSE
+Yann Müller,2025,"Data Scientist, AXA Data Innovation Lab",,,,,,,,,,,FALSE,Other private / consulting,1,FALSE
+Yulia Evsyukova,2025,"Postdoctoral Researcher, ZEW Mannheim – Market Design",A5114403452,5,1,1,0,The Quarterly Journal of Economics,,30,2,2024,TRUE,Research institute,1,FALSE
+Daniel Linnenbrink,2026,"PostDoc, University of Bonn",A5090253257,4,0,0,0,,,3,1,,TRUE,Academia,0,FALSE
+Jasmina Simon,2026,"Consultant, TWS Partners AG",A5143598805,1,0,0,0,,,0,0,,TRUE,Other private / consulting,0,FALSE
+Marina Hoch,2026,"Economist, Deutsche Bundesbank",A5148669271,1,0,0,0,,,0,0,,TRUE,Central bank / public,0,FALSE
+Michael Hilweg-Waldeck,2026,"PostDoc, Universität Würzburg",A5120489392,8,0,0,0,,,0,0,,TRUE,Academia,0,FALSE
+Paul Hild,2026,"PostDoc, HU Berlin",,,,,,,,,,,FALSE,Academia,0,FALSE
+Ursula Berresheim,2026,"Research Department, Norges Bank",A5128305217,2,0,0,0,,,0,0,,TRUE,Central bank / public,0,FALSE
